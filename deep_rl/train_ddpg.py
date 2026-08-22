@@ -15,8 +15,8 @@ class VanDerPolControlado:
         self.rng = np.random.default_rng(seed)
         self.estado = np.zeros(2, dtype=np.float32)
 
-        self.Q = np.diag([1.0, 1.0]).astype(np.float32)
-        self.R = 0.1
+        self.Q = np.diag([2.0, 1.0]).astype(np.float32)
+        self.R = 2
 
     def resetar(self, estado_inicial: Optional[np.ndarray] = None) -> np.ndarray:
         if estado_inicial is None:
@@ -62,7 +62,7 @@ def treinar_van_der_pol(
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(seed)
 
-    ambiente = VanDerPolControlado(dt=0.02, mu=1.0, seed=seed)
+    ambiente = VanDerPolControlado(dt=0.01, mu=.15, seed=seed)
     cfg = ConfiguracaoDDPG()
     agente = AgenteDDPG(
         dimensao_estado=2,
