@@ -1,4 +1,4 @@
-"""DDPG para controle continuo de horizonte infinito.
+"""Implementacao DDPG com suporte a transicoes terminais.
 
 A implementacao segue a arquitetura do artigo original de DDPG, sem a parte
 de processamento de imagens:
@@ -10,9 +10,9 @@ de processamento de imagens:
 * ruido de Ornstein-Uhlenbeck para exploracao;
 * batch normalization, como no artigo.
 
-O exemplo no final controla um oscilador de Van der Pol. O sistema nao possui
-estado terminal. Os "episodios" apenas limitam e reiniciam a simulacao; por
-isso o alvo de Bellman NAO possui o fator (1 - done).
+O replay buffer armazena o indicador ``done``. Em horizonte finito, a ultima
+transicao recebe ``done=True`` e nao faz bootstrap. Em horizonte infinito, os
+cortes usados para coleta recebem ``done=False`` e o bootstrap e preservado.
 """
 
 from __future__ import annotations
@@ -120,7 +120,7 @@ class Critico(nn.Module):
 
 
 class ReplayBuffer:
-    """Memoria circular de transicoes (s, a, r, s_proximo)."""
+    """Memoria circular de transicoes (s, a, r, s_proximo, done)."""
 
     def __init__(
         self,
@@ -135,6 +135,7 @@ class ReplayBuffer:
         )
         self.acoes = np.empty((capacidade, dimensao_acao), dtype=np.float32)
         self.recompensas = np.empty((capacidade, 1), dtype=np.float32)
+        self.terminais = np.empty((capacidade, 1), dtype=np.float32)
         self.proximos_estados = np.empty(
             (capacidade, dimensao_estado), dtype=np.float32
         )
@@ -152,18 +153,20 @@ class ReplayBuffer:
         acao: np.ndarray,
         recompensa: float,
         proximo_estado: np.ndarray,
+        done: bool,
     ) -> None:
         self.estados[self.posicao] = estado
         self.acoes[self.posicao] = acao
         self.recompensas[self.posicao] = recompensa
         self.proximos_estados[self.posicao] = proximo_estado
+        self.terminais[self.posicao] = float(done)
 
         self.posicao = (self.posicao + 1) % self.capacidade
         self.tamanho = min(self.tamanho + 1, self.capacidade)
 
     def amostrar(
         self, tamanho_lote: int, dispositivo: torch.device
-    ) -> Tuple[Tensor, Tensor, Tensor, Tensor]:
+    ) -> Tuple[Tensor, Tensor, Tensor, Tensor, Tensor]:
         if self.tamanho < tamanho_lote:
             raise ValueError("O replay buffer ainda nao possui amostras suficientes")
 
@@ -177,7 +180,8 @@ class ReplayBuffer:
         proximos_estados = torch.as_tensor(
             self.proximos_estados[indices]
         ).to(dispositivo)
-        return estados, acoes, recompensas, proximos_estados
+        terminais = torch.as_tensor(self.terminais[indices]).to(dispositivo)
+        return estados, acoes, recompensas, proximos_estados, terminais
 
 
 class RuidoOrnsteinUhlenbeck:
@@ -196,7 +200,7 @@ class RuidoOrnsteinUhlenbeck:
         dimensao: int,
         seed: int,
         theta: float = 0.15,
-        sigma: float = 0.20,
+        sigma: float = 1,
         mu: float = 0.0,
         dt: float = 1.0,
     ) -> None:
@@ -226,7 +230,7 @@ class RuidoOrnsteinUhlenbeck:
 
 @dataclass
 class ConfiguracaoDDPG:
-    gamma: float = 0.99
+    gamma: float = 1
     tau: float = 1e-3
     taxa_ator: float = 1e-4
     taxa_critico: float = 1e-3
@@ -298,17 +302,25 @@ class AgenteDDPG:
         return np.clip(acao, self.acao_minima, self.acao_maxima)
 
     def atualizar(self, replay: ReplayBuffer) -> Dict[str, float]:
-        estados, acoes, recompensas, proximos_estados = replay.amostrar(
-            self.cfg.tamanho_lote, self.dispositivo
-        )
+        (
+            estados,
+            acoes,
+            recompensas,
+            proximos_estados,
+            terminais,
+        ) = replay.amostrar(self.cfg.tamanho_lote, self.dispositivo)
 
         # ----- 1. Alvo de Bellman para o critico --------------------------
-        # no_grad impede a construcao do grafo das redes-alvo. Como o problema
-        # e continuado, y = r + gamma*Q'(s', mu'(s')) sem (1-done).
+        # Em transicoes terminais, (1-done)=0 elimina o bootstrap. Para um
+        # problema continuado, o chamador armazena done=False mesmo no corte
+        # numerico usado para reiniciar a coleta.
         with torch.no_grad():
             proximas_acoes = self.ator_alvo(proximos_estados)
             q_proximo = self.critico_alvo(proximos_estados, proximas_acoes)
-            alvo_q = recompensas + self.cfg.gamma * q_proximo
+            alvo_q = (
+                recompensas
+                + self.cfg.gamma * (1.0 - terminais) * q_proximo
+            )
 
         # ----- 2. Atualizacao do critico -----------------------------------
         self.critico.train()

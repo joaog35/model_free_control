@@ -57,10 +57,10 @@ def run_vdp(
     actor: torch.nn.Module,
     x_0,
     T: float,
-    dt: float = 0.02,
-    mu: float = 1.0,
+    dt: float = 0.01,
+    mu: float = .15,
     lim_act: float = 4.0,
-    gamma: float = 1.0,
+    gamma: float = .99,
     seed: int = 0,
     path_csv: str | Path = "simul_vdp.csv"
 ) -> np.ndarray:
@@ -78,7 +78,7 @@ def run_vdp(
         mu=mu,
         seed=seed
     )
-
+    
     x_0 = np.asarray(
         x_0,
         dtype=np.float32
@@ -88,6 +88,7 @@ def run_vdp(
 
     num_step = int(round(T / dt))
 
+    u_hist = np.zeros(num_step)
     if not np.isclose(num_step * dt, T):
         raise ValueError(
             "dt must divide T."
@@ -146,7 +147,7 @@ def run_vdp(
         x, reward = sys.passo(u_array)
 
         cost -= reward*gamma**k
-        
+        u_hist[k] = u
         data[k + 1] = [
             (k + 1) * sys.dt,
             x[0],
@@ -168,6 +169,23 @@ def run_vdp(
         comments="",
         fmt="%.10f"
     )
+
+    print("u mínimo:", np.min(u_hist))
+    print("u máximo:", np.max(u_hist))
+    print("|u| médio:", np.mean(np.abs(u_hist)))
+    
+    plt.figure()
+    plt.plot(u_hist)
+    plt.axhline(0, color="black", linewidth=0.8)
+    plt.xlabel("Tempo")
+    plt.ylabel("u(t)")
+    plt.grid()
+
+    caminho = Path("controle_u.png")
+    plt.savefig(caminho, dpi=300, bbox_inches="tight")
+    plt.close()
+
+    print("Figura salva em:", caminho.resolve())
 
     print(f"Simulation saved: {path_csv}")
 
@@ -247,7 +265,7 @@ def plot_simul_vdp(
     
 def main() -> None:
     # Configuration
-    checkpoint_path = Path("ddpg_vdp.pt")
+    checkpoint_path = Path("td3_vdp.pt")
     results_directory = Path("results")
 
     csv_path = results_directory / "vdp_simulation.csv"
@@ -265,7 +283,7 @@ def main() -> None:
 
     # Use the same gamma used during training if you want
     # the discounted cost optimized by DDPG.
-    gamma = 1.0
+    gamma = .99
 
     use_target_actor = False
 
