@@ -1,0 +1,28 @@
+{
+  "nominal": {
+    "mean_cost": 3.430588957265104,
+    "improvement_percent": 0.0,
+    "mean_final_norm": 0.0001228198678973058,
+    "wins_over_nominal": 0
+  },
+  "best": {
+    "mean_cost": 3.430588957265104,
+    "improvement_percent": 0.0,
+    "mean_final_norm": 0.0001228198678973058,
+    "wins_over_nominal": 0
+  },
+  "last": {
+    "mean_cost": 3.430588957265104,
+    "improvement_percent": 0.0,
+    "mean_final_norm": 0.0001228198678973058,
+    "wins_over_nominal": 0
+  },
+  "selection": {
+    "gamma": 0.99,
+    "best_episode": 0,
+    "best_is_initial_nominal": true,
+    "validation_mean_cost": 5.076107622880958,
+    "evaluation_time": 10.0,
+    "note": "Custos em janela finita; nao sao certificados de otimalidade ou estabilidade global."
+  }
+}
