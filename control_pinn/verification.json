@@ -1,0 +1,67 @@
+{
+  "tests_passed": 8,
+  "architecture": [
+    2,
+    64,
+    64,
+    64,
+    3
+  ],
+  "control": "Pointwise distributed u(x,t)",
+  "checkpoints": {
+    "format_version": 3,
+    "reload_cost_error": 0.0
+  },
+  "cost_comparison": {
+    "pinn_cost": 2.439488425782739,
+    "ipopt_cost": 2.063327497476462,
+    "cost_gap": 0.37616092830627723,
+    "relative_cost_gap": 0.1823079122273794,
+    "control_rms_error": 0.03519544456784138,
+    "state_rms_error": 0.022747092407094195,
+    "comparison": "Same distributed-control PDE, averaged state/control cost, discount and bounds; both controls evaluated in the same classical discrete plant"
+  },
+  "converged": false,
+  "max_scaled_residual": 0.6054415547691179,
+  "physical_problem": {
+    "length": 0.1,
+    "n_elements": 40,
+    "relative_permeability": 100.0,
+    "conductivity": 6000000.0,
+    "potential_scale": 0.001,
+    "magnetic_field_scale": 0.05,
+    "current_density_scale": 100000.0,
+    "T": 2.0,
+    "dt": 0.0025,
+    "gamma": 1.0,
+    "cost_convention": "sum",
+    "q_potential": 0.0,
+    "q_field": 1.0,
+    "r": 0.01,
+    "terminal_weight": 0.0,
+    "action_limit": 1.0,
+    "initial_modes": [
+      1.0,
+      0.25
+    ],
+    "forcing_amplitude": 0.0,
+    "forcing_mode": 1,
+    "forcing_frequency": 0.0,
+    "include_remaining_time": true,
+    "seed": 10,
+    "ipopt_tol": 1e-09,
+    "ipopt_max_iter": 1000,
+    "ipopt_print_level": 0
+  },
+  "versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "torch": "2.15.0+cpu",
+    "matplotlib": "3.10.8",
+    "casadi": "3.7.2"
+  },
+  "source_sha256": {
+    "magnetic_diffusion_ocp_pinn.py": "c8e77e2f2a106681e3229f2f58243d1f93da6c293a02363829cd4fa3ddbf6714",
+    "magnetic_diffusion_distributed_ipopt.py": "c52913b49f4374bccae6526c9c8c1b29736186df55edd1de1fe2706af83955f1"
+  }
+}
