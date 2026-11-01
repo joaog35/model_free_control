@@ -160,6 +160,7 @@ def compare_methods_single_x0(
     cheb_N,
     mu,
     omega,
+    gamma,
     dt,
     Q=None,
     R=None,
@@ -227,6 +228,7 @@ def compare_methods_single_x0(
         T=T,
         mu=mu,
         omega=omega,
+        gamma = gamma,
         x0=float(x0[0, 0]),
         v0=float(x0[1, 0]),
         Q=Q,
@@ -309,6 +311,12 @@ def plot_state_comparison_single_x0(result, state_idx=0):
     plt.grid(True)
     plt.legend()
     plt.tight_layout()
+    plt.savefig(
+        "vdp_gamma99.png",
+        dpi=300,
+        bbox_inches="tight"
+    )
+
 
 
 def plot_control_comparison_single_x0(result):
@@ -357,11 +365,12 @@ if __name__ == "__main__":
     T = 5.0
     mu = 0.15
     omega = 1.0
+    gamma  = .99
     cheb_N = 30
     dt = 1e-2
 
     _, _, Ad, Bd = linearize_discretize_vdp(dt, mu=mu, omega=omega)
-    Q = np.eye(2)
+    Q = 2*np.eye(2)
     R = np.array([[1.0]])
 
     x0 = np.array([.5, -.5])
@@ -372,6 +381,7 @@ if __name__ == "__main__":
         cheb_N=cheb_N,
         mu=mu,
         omega=omega,
+        gamma = gamma,
         dt=dt,
         Q=Q,
         R=R,
@@ -383,7 +393,7 @@ if __name__ == "__main__":
             "beta": 1e3,
             "mu": 1e-4,
             "tolerance": 1e-6,
-            "gamma": 1.0,
+            "gamma": .99,
             "noise_std": 10.0,
             # Se quiser começar o treino da mesma condição inicial:
             # "x0_train": x0,

@@ -1,27 +1,27 @@
 {
   "nominal": {
-    "mean_cost": 3.430588957265104,
+    "mean_cost": 6.381903189267363,
     "improvement_percent": 0.0,
     "mean_final_norm": 0.0001228198678973058,
     "wins_over_nominal": 0
   },
   "best": {
-    "mean_cost": 3.430588957265104,
+    "mean_cost": 6.381903189267363,
     "improvement_percent": 0.0,
     "mean_final_norm": 0.0001228198678973058,
     "wins_over_nominal": 0
   },
   "last": {
-    "mean_cost": 3.430588957265104,
-    "improvement_percent": 0.0,
-    "mean_final_norm": 0.0001228198678973058,
+    "mean_cost": 6.6048313961725,
+    "improvement_percent": -3.4931305018860526,
+    "mean_final_norm": 0.0005564206981034658,
     "wins_over_nominal": 0
   },
   "selection": {
-    "gamma": 0.99,
+    "gamma": 1.0,
     "best_episode": 0,
     "best_is_initial_nominal": true,
-    "validation_mean_cost": 5.076107622880958,
+    "validation_mean_cost": 9.065174765540585,
     "evaluation_time": 10.0,
     "note": "Custos em janela finita; nao sao certificados de otimalidade ou estabilidade global."
   }

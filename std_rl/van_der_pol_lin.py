@@ -317,7 +317,7 @@ if __name__ == "__main__":
             "beta": 1e3,
             "mu": 1e-4,
             "tolerance": 1e-5,
-            "gamma": 1.0,
+            "gamma": .99,
             "noise_std": 10,
             "x0_train": origin,
             "u_clip": None,

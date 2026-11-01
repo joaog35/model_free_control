@@ -265,7 +265,7 @@ def plot_simul_vdp(
     
 def main() -> None:
     # Configuration
-    checkpoint_path = Path("td3_vdp.pt")
+    checkpoint_path = Path("/home/joaog35/model_free_control/deep_rl/td3_vdp.pt")
     results_directory = Path("results")
 
     csv_path = results_directory / "vdp_simulation.csv"

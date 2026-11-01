@@ -1,0 +1,424 @@
+1787416333.077671 client started (29683): version 3.6a, socket /tmp/tmux-1002/default, protocol 8
+1787416333.077692 on Linux 7.0.0-30-generic #30-Ubuntu SMP PREEMPT_DYNAMIC Fri Jul 31 18:22:54 UTC 2026
+1787416333.077695 using libevent 2.1.12-stable poll
+1787416333.077696 using ncurses 6.5 20240427
+1787416333.077703 flags are 0x18010000
+1787416333.077705 socket is /tmp/tmux-1002/default
+1787416333.077713 trying connect
+1787416333.077724 connect failed: No such file or directory
+1787416333.077727 lock file is /tmp/tmux-1002/default.lock
+1787416333.077734 flock succeeded
+1787416333.077734 got lock (6)
+1787416333.077737 trying connect
+1787416333.077739 connect failed: No such file or directory
+1787416333.077833 add peer 0x5a616c928cd0: 7 ((nil))
+1787416333.077972 sending message 111 to peer 0x5a616c928cd0 (8 bytes)
+1787416333.077976 sending message 111 to peer 0x5a616c928cd0 (8 bytes)
+1787416333.077978 sending message 101 to peer 0x5a616c928cd0 (15 bytes)
+1787416333.077979 sending message 109 to peer 0x5a616c928cd0 (4 bytes)
+1787416333.077980 sending message 102 to peer 0x5a616c928cd0 (11 bytes)
+1787416333.077981 sending message 108 to peer 0x5a616c928cd0 (33 bytes)
+1787416333.077982 sending message 112 to peer 0x5a616c928cd0 (58 bytes)
+1787416333.077983 sending message 112 to peer 0x5a616c928cd0 (5 bytes)
+1787416333.077984 sending message 112 to peer 0x5a616c928cd0 (5 bytes)
+1787416333.077985 sending message 112 to peer 0x5a616c928cd0 (6 bytes)
+1787416333.077986 sending message 112 to peer 0x5a616c928cd0 (6 bytes)
+1787416333.077987 sending message 112 to peer 0x5a616c928cd0 (11 bytes)
+1787416333.077988 sending message 112 to peer 0x5a616c928cd0 (10 bytes)
+1787416333.077989 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.077990 sending message 112 to peer 0x5a616c928cd0 (14 bytes)
+1787416333.077991 sending message 112 to peer 0x5a616c928cd0 (19 bytes)
+1787416333.077992 sending message 112 to peer 0x5a616c928cd0 (11 bytes)
+1787416333.077993 sending message 112 to peer 0x5a616c928cd0 (10 bytes)
+1787416333.077995 sending message 112 to peer 0x5a616c928cd0 (15 bytes)
+1787416333.077996 sending message 112 to peer 0x5a616c928cd0 (21 bytes)
+1787416333.077997 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.077998 sending message 112 to peer 0x5a616c928cd0 (7 bytes)
+1787416333.077999 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078000 sending message 112 to peer 0x5a616c928cd0 (7 bytes)
+1787416333.078001 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078002 sending message 112 to peer 0x5a616c928cd0 (9 bytes)
+1787416333.078003 sending message 112 to peer 0x5a616c928cd0 (21 bytes)
+1787416333.078005 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078006 sending message 112 to peer 0x5a616c928cd0 (9 bytes)
+1787416333.078007 sending message 112 to peer 0x5a616c928cd0 (16 bytes)
+1787416333.078008 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078009 sending message 112 to peer 0x5a616c928cd0 (9 bytes)
+1787416333.078010 sending message 112 to peer 0x5a616c928cd0 (9 bytes)
+1787416333.078012 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078013 sending message 112 to peer 0x5a616c928cd0 (8 bytes)
+1787416333.078014 sending message 112 to peer 0x5a616c928cd0 (8 bytes)
+1787416333.078015 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078016 sending message 112 to peer 0x5a616c928cd0 (7 bytes)
+1787416333.078018 sending message 112 to peer 0x5a616c928cd0 (7 bytes)
+1787416333.078019 sending message 112 to peer 0x5a616c928cd0 (9 bytes)
+1787416333.078020 sending message 112 to peer 0x5a616c928cd0 (9 bytes)
+1787416333.078021 sending message 112 to peer 0x5a616c928cd0 (15 bytes)
+1787416333.078023 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078024 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078025 sending message 112 to peer 0x5a616c928cd0 (8 bytes)
+1787416333.078026 sending message 112 to peer 0x5a616c928cd0 (14 bytes)
+1787416333.078028 sending message 112 to peer 0x5a616c928cd0 (11 bytes)
+1787416333.078032 sending message 112 to peer 0x5a616c928cd0 (9 bytes)
+1787416333.078033 sending message 112 to peer 0x5a616c928cd0 (10 bytes)
+1787416333.078035 sending message 112 to peer 0x5a616c928cd0 (10 bytes)
+1787416333.078036 sending message 112 to peer 0x5a616c928cd0 (10 bytes)
+1787416333.078037 sending message 112 to peer 0x5a616c928cd0 (10 bytes)
+1787416333.078038 sending message 112 to peer 0x5a616c928cd0 (11 bytes)
+1787416333.078040 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078041 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078042 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078043 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078045 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078046 sending message 112 to peer 0x5a616c928cd0 (11 bytes)
+1787416333.078047 sending message 112 to peer 0x5a616c928cd0 (11 bytes)
+1787416333.078048 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078049 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078051 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078052 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078053 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078054 sending message 112 to peer 0x5a616c928cd0 (9 bytes)
+1787416333.078056 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078063 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078065 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078068 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078069 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078070 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078071 sending message 112 to peer 0x5a616c928cd0 (8 bytes)
+1787416333.078073 sending message 112 to peer 0x5a616c928cd0 (11 bytes)
+1787416333.078074 sending message 112 to peer 0x5a616c928cd0 (11 bytes)
+1787416333.078075 sending message 112 to peer 0x5a616c928cd0 (11 bytes)
+1787416333.078076 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078077 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078079 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078080 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078082 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078083 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078084 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078085 sending message 112 to peer 0x5a616c928cd0 (8 bytes)
+1787416333.078086 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078087 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078088 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078090 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078091 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078093 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078094 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078095 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078097 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078098 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078099 sending message 112 to peer 0x5a616c928cd0 (8 bytes)
+1787416333.078100 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078102 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078103 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078104 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078105 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078106 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078108 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078109 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078111 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078113 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078115 sending message 112 to peer 0x5a616c928cd0 (8 bytes)
+1787416333.078116 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078117 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078118 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078120 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078121 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078122 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078123 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078124 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078125 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078126 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078127 sending message 112 to peer 0x5a616c928cd0 (10 bytes)
+1787416333.078128 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078129 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078130 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078132 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078134 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078134 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078135 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078137 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078138 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078139 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078140 sending message 112 to peer 0x5a616c928cd0 (10 bytes)
+1787416333.078141 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078143 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078144 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078146 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078147 sending message 112 to peer 0x5a616c928cd0 (10 bytes)
+1787416333.078150 sending message 112 to peer 0x5a616c928cd0 (10 bytes)
+1787416333.078151 sending message 112 to peer 0x5a616c928cd0 (10 bytes)
+1787416333.078153 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078154 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078155 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078157 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078158 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078159 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078160 sending message 112 to peer 0x5a616c928cd0 (10 bytes)
+1787416333.078161 sending message 112 to peer 0x5a616c928cd0 (11 bytes)
+1787416333.078162 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078163 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078164 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078165 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078166 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078167 sending message 112 to peer 0x5a616c928cd0 (11 bytes)
+1787416333.078168 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078169 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078170 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078171 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078172 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078173 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078175 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078176 sending message 112 to peer 0x5a616c928cd0 (10 bytes)
+1787416333.078177 sending message 112 to peer 0x5a616c928cd0 (9 bytes)
+1787416333.078178 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078179 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078180 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078183 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078185 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078187 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078189 sending message 112 to peer 0x5a616c928cd0 (9 bytes)
+1787416333.078190 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078193 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078194 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078196 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078198 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078199 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078202 sending message 112 to peer 0x5a616c928cd0 (11 bytes)
+1787416333.078204 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078206 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078208 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078210 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078212 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078215 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078216 sending message 112 to peer 0x5a616c928cd0 (11 bytes)
+1787416333.078217 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078219 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078221 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078223 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078224 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078225 sending message 112 to peer 0x5a616c928cd0 (21 bytes)
+1787416333.078227 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078229 sending message 112 to peer 0x5a616c928cd0 (9 bytes)
+1787416333.078230 sending message 112 to peer 0x5a616c928cd0 (6 bytes)
+1787416333.078232 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078234 sending message 112 to peer 0x5a616c928cd0 (10 bytes)
+1787416333.078235 sending message 112 to peer 0x5a616c928cd0 (24 bytes)
+1787416333.078237 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078238 sending message 112 to peer 0x5a616c928cd0 (9 bytes)
+1787416333.078240 sending message 112 to peer 0x5a616c928cd0 (70 bytes)
+1787416333.078243 sending message 112 to peer 0x5a616c928cd0 (69 bytes)
+1787416333.078244 sending message 112 to peer 0x5a616c928cd0 (12 bytes)
+1787416333.078246 sending message 112 to peer 0x5a616c928cd0 (10 bytes)
+1787416333.078247 sending message 112 to peer 0x5a616c928cd0 (10 bytes)
+1787416333.078249 sending message 112 to peer 0x5a616c928cd0 (24 bytes)
+1787416333.078251 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078252 sending message 112 to peer 0x5a616c928cd0 (10 bytes)
+1787416333.078253 sending message 112 to peer 0x5a616c928cd0 (10 bytes)
+1787416333.078254 sending message 112 to peer 0x5a616c928cd0 (10 bytes)
+1787416333.078257 sending message 112 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078258 sending message 112 to peer 0x5a616c928cd0 (15 bytes)
+1787416333.078261 sending message 112 to peer 0x5a616c928cd0 (5 bytes)
+1787416333.078263 sending message 104 to peer 0x5a616c928cd0 (0 bytes)
+1787416333.078265 sending message 110 to peer 0x5a616c928cd0 (0 bytes)
+1787416333.078266 sending message 107 to peer 0x5a616c928cd0 (4 bytes)
+1787416333.078268 sending message 105 to peer 0x5a616c928cd0 (16 bytes)
+1787416333.078269 sending message 105 to peer 0x5a616c928cd0 (20 bytes)
+1787416333.078271 sending message 105 to peer 0x5a616c928cd0 (29 bytes)
+1787416333.078273 sending message 105 to peer 0x5a616c928cd0 (45 bytes)
+1787416333.078274 sending message 105 to peer 0x5a616c928cd0 (7 bytes)
+1787416333.078276 sending message 105 to peer 0x5a616c928cd0 (37 bytes)
+1787416333.078277 sending message 105 to peer 0x5a616c928cd0 (16 bytes)
+1787416333.078279 sending message 105 to peer 0x5a616c928cd0 (21 bytes)
+1787416333.078280 sending message 105 to peer 0x5a616c928cd0 (51 bytes)
+1787416333.078282 sending message 105 to peer 0x5a616c928cd0 (125 bytes)
+1787416333.078284 sending message 105 to peer 0x5a616c928cd0 (19 bytes)
+1787416333.078285 sending message 105 to peer 0x5a616c928cd0 (17 bytes)
+1787416333.078287 sending message 105 to peer 0x5a616c928cd0 (1764 bytes)
+1787416333.078289 sending message 105 to peer 0x5a616c928cd0 (33 bytes)
+1787416333.078290 sending message 105 to peer 0x5a616c928cd0 (139 bytes)
+1787416333.078292 sending message 105 to peer 0x5a616c928cd0 (55 bytes)
+1787416333.078294 sending message 105 to peer 0x5a616c928cd0 (31 bytes)
+1787416333.078295 sending message 105 to peer 0x5a616c928cd0 (35 bytes)
+1787416333.078297 sending message 105 to peer 0x5a616c928cd0 (46 bytes)
+1787416333.078299 sending message 105 to peer 0x5a616c928cd0 (34 bytes)
+1787416333.078301 sending message 105 to peer 0x5a616c928cd0 (37 bytes)
+1787416333.078302 sending message 105 to peer 0x5a616c928cd0 (23 bytes)
+1787416333.078304 sending message 105 to peer 0x5a616c928cd0 (20 bytes)
+1787416333.078305 sending message 105 to peer 0x5a616c928cd0 (11 bytes)
+1787416333.078307 sending message 105 to peer 0x5a616c928cd0 (32 bytes)
+1787416333.078309 sending message 105 to peer 0x5a616c928cd0 (13 bytes)
+1787416333.078311 sending message 105 to peer 0x5a616c928cd0 (64 bytes)
+1787416333.078312 sending message 105 to peer 0x5a616c928cd0 (14 bytes)
+1787416333.078315 sending message 105 to peer 0x5a616c928cd0 (8 bytes)
+1787416333.078317 sending message 105 to peer 0x5a616c928cd0 (19 bytes)
+1787416333.078318 sending message 105 to peer 0x5a616c928cd0 (53 bytes)
+1787416333.078319 sending message 105 to peer 0x5a616c928cd0 (31 bytes)
+1787416333.078321 sending message 105 to peer 0x5a616c928cd0 (36 bytes)
+1787416333.078323 sending message 105 to peer 0x5a616c928cd0 (26 bytes)
+1787416333.078324 sending message 105 to peer 0x5a616c928cd0 (47 bytes)
+1787416333.078326 sending message 105 to peer 0x5a616c928cd0 (24 bytes)
+1787416333.078328 sending message 105 to peer 0x5a616c928cd0 (156 bytes)
+1787416333.078329 sending message 105 to peer 0x5a616c928cd0 (82 bytes)
+1787416333.078330 sending message 105 to peer 0x5a616c928cd0 (127 bytes)
+1787416333.078333 sending message 105 to peer 0x5a616c928cd0 (291 bytes)
+1787416333.078334 sending message 105 to peer 0x5a616c928cd0 (54 bytes)
+1787416333.078336 sending message 105 to peer 0x5a616c928cd0 (40 bytes)
+1787416333.078337 sending message 105 to peer 0x5a616c928cd0 (20 bytes)
+1787416333.078339 sending message 105 to peer 0x5a616c928cd0 (88 bytes)
+1787416333.078340 sending message 105 to peer 0x5a616c928cd0 (49 bytes)
+1787416333.078342 sending message 106 to peer 0x5a616c928cd0 (0 bytes)
+1787416333.078369 sending message 200 to peer 0x5a616c928cd0 (4 bytes)
+1787416333.078372 client loop enter
+1787416333.078380 client_signal: Child exited
+1787416333.099765 peer 0x5a616c928cd0 message 207
+1787416333.099776 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787417510.815402 client_signal: Window changed
+1787417510.815451 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787417510.815495 client_signal: Window changed
+1787417510.815499 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787417510.815538 client_signal: Window changed
+1787417510.815542 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787417510.815561 client_signal: Window changed
+1787417510.815564 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787417510.815573 client_signal: Window changed
+1787417510.815579 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787417510.815585 client_signal: Window changed
+1787417510.815590 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787417510.815598 client_signal: Window changed
+1787417510.815601 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787417510.815606 client_signal: Window changed
+1787417510.815609 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787417510.860074 client_signal: Window changed
+1787417510.860111 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787417510.892732 client_signal: Window changed
+1787417510.892759 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787417510.945137 client_signal: Window changed
+1787417510.945171 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787417510.985101 client_signal: Window changed
+1787417510.985135 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787418289.807549 client_signal: Window changed
+1787418289.807592 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787418289.807617 client_signal: Window changed
+1787418289.807620 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787418289.807623 client_signal: Window changed
+1787418289.807625 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787418289.807628 client_signal: Window changed
+1787418289.807630 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787418289.807633 client_signal: Window changed
+1787418289.807635 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787418289.829483 client_signal: Window changed
+1787418289.829512 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787418289.845381 client_signal: Window changed
+1787418289.845390 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787418289.864347 client_signal: Window changed
+1787418289.864385 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787418289.881663 client_signal: Window changed
+1787418289.881679 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787418289.901602 client_signal: Window changed
+1787418289.901641 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787418289.918812 client_signal: Window changed
+1787418289.918819 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787418289.957675 client_signal: Window changed
+1787418289.957714 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787418289.979560 client_signal: Window changed
+1787418289.979589 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787418290.001282 client_signal: Window changed
+1787418290.001319 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787418348.305387 client_signal: Window changed
+1787418348.305448 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787418348.305472 client_signal: Window changed
+1787418348.305476 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787418348.305480 client_signal: Window changed
+1787418348.305483 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787418348.305485 client_signal: Window changed
+1787418348.305488 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787418348.329473 client_signal: Window changed
+1787418348.329510 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787418348.365453 client_signal: Window changed
+1787418348.365467 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787418348.393371 client_signal: Window changed
+1787418348.393400 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787418348.407367 client_signal: Window changed
+1787418348.407396 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787418348.434880 client_signal: Window changed
+1787418348.434906 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787418348.518103 client_signal: Window changed
+1787418348.518134 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787421119.114220 client_signal: Window changed
+1787421119.114256 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787421119.114273 client_signal: Window changed
+1787421119.114275 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787423571.422231 client_signal: Window changed
+1787423571.422275 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787423571.422299 client_signal: Window changed
+1787423571.422303 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787423571.422347 client_signal: Window changed
+1787423571.422353 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787423571.422374 client_signal: Window changed
+1787423571.422379 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787423571.422404 client_signal: Window changed
+1787423571.422409 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787423571.422445 client_signal: Window changed
+1787423571.422449 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787423571.471729 client_signal: Window changed
+1787423571.471760 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787423571.515412 client_signal: Window changed
+1787423571.515438 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787423571.545647 client_signal: Window changed
+1787423571.545677 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787423651.292598 client_signal: Window changed
+1787423651.292641 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787423651.292679 client_signal: Window changed
+1787423651.292683 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787423651.292702 client_signal: Window changed
+1787423651.292706 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787423651.292765 client_signal: Window changed
+1787423651.292771 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787423651.312070 client_signal: Window changed
+1787423651.312075 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787423651.354292 client_signal: Window changed
+1787423651.354331 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787423651.371863 client_signal: Window changed
+1787423651.371870 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787423651.394144 client_signal: Window changed
+1787423651.394181 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787423651.452409 client_signal: Window changed
+1787423651.452454 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787423651.452469 client_signal: Window changed
+1787423651.452471 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787423651.467841 client_signal: Window changed
+1787423651.467852 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787423659.279714 client_signal: Window changed
+1787423659.279753 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787423659.279794 client_signal: Window changed
+1787423659.279797 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787423659.280675 client_signal: Window changed
+1787423659.280685 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787423659.280929 client_signal: Window changed
+1787423659.280931 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787423698.272077 client_signal: Window changed
+1787423698.272121 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787423698.272227 client_signal: Window changed
+1787423698.272238 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787423698.272282 client_signal: Window changed
+1787423698.272287 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787423698.272360 client_signal: Window changed
+1787423698.272367 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787423698.272447 client_signal: Window changed
+1787423698.272451 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787423698.354023 client_signal: Window changed
+1787423698.354051 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787423698.395856 client_signal: Window changed
+1787423698.395872 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787423698.446025 client_signal: Window changed
+1787423698.446056 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787423698.533991 client_signal: Window changed
+1787423698.534021 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787423698.792348 client_signal: Window changed
+1787423698.792381 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787427060.311049 client_signal: Window changed
+1787427060.311094 sending message 208 to peer 0x5a616c928cd0 (0 bytes)
+1787427125.698702 peer 0x5a616c928cd0 message 203
+1787427125.698715 sending message 205 to peer 0x5a616c928cd0 (0 bytes)
+1787427125.698841 peer 0x5a616c928cd0 message 204
+1787427125.698850 client loop exit

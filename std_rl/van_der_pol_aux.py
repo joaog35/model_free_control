@@ -217,6 +217,7 @@ def solve_vdp_chebyshev(
     T=10.0,
     mu=1.0,
     omega=1.0,
+    gamma = .99,
     x0=1.0,
     v0=0.0,
     Q=None,
@@ -290,10 +291,23 @@ def solve_vdp_chebyshev(
         )
 
     def continuous_cost_from_arrays(x, u):
+        if not np.isfinite(gamma) or not 0.0 < gamma <= 1.0:
+            raise ValueError("gamma deve estar em (0, 1].")
+        if not np.isfinite(dt_for_discrete_cost) or dt_for_discrete_cost <= 0.0:
+            raise ValueError("dt_discount deve ser positivo.")
+
         xd = D @ x
-        integrand = running_cost(x, xd, u)
+
+        # Tempo físico de cada nó de Chebyshev.
+        tau = (T / 2.0) * (s + 1.0)
+
+        discount = gamma ** (tau / dt_for_discrete_cost)
+        integrand = discount * running_cost(x, xd, u)
+
         idx = np.argsort(s)
-        return float((T / 2.0) * np.trapezoid(integrand[idx], s[idx]))
+        return float(
+            (T / 2.0) * np.trapezoid(integrand[idx], s[idx])
+        )
 
     def objective(z):
         x, u = unpack(z)
