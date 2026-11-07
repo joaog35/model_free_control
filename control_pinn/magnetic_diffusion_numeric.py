@@ -1,4 +1,4 @@
-"""Distributed magnetic-diffusion control: classical FEM/Euler/IPOPT benchmark.
+"""Distributed magnetic-diffusion tracking: FEM/Euler/IPOPT benchmark.
 
 Physical model on 0 < x < length:
     sigma * a_t - (1 / mu) * a_xx = J_source,  a(0,t) = a(length,t) = 0
@@ -10,6 +10,24 @@ Controls are dimensionless current-density values, constant in each mesh cell
 and time interval in this numerical benchmark. There are no actuator profiles.
 The control cost is the spatial average r/L * integral u(x,t)^2 dx.
 Permeability is CONSTANT. This module does not supply PINN training labels.
+
+Initial data and reference are sine series for z = a / potential_scale:
+    z0(x) = sum b_j * sin(m_j * pi * x / length)
+    z_ref(x,t) = sum a_j * sin(n_j * pi * x / length)
+                         * sin(2 * pi * f_j * t + phase_j)
+Integer spatial modes satisfy both homogeneous potential boundaries.
+Empty mode-number lists mean consecutive modes 1, 2, ..., number of terms.
+Empty reference frequencies mean zero Hz; empty phases mean pi/2 radians,
+giving a static reference. reference_modes=() restores the zero target.
+The cost tracks e = z - z_ref: e.T @ Q @ e + u.T @ R @ u.
+The magnetic-field target is derived from the SAME potential reference:
+    By_ref = -potential_scale * d(z_ref)/dx.
+In the FEM problem this derivative is taken from the P1 interpolant, exactly
+as for the simulated magnetic field. It is generally a sum of cosines.
+
+Edit ProblemConfig below, or write and edit a complete JSON configuration:
+    python magnetic_diffusion_ipopt.py --write-default-config config.json
+    python magnetic_diffusion_ipopt.py --config config.json --out results_tracking
 """
 
 from __future__ import annotations
@@ -60,7 +78,15 @@ class ProblemConfig:
     r: float = 0.01
     terminal_weight: float = 0.0
     action_limit: float | None = 1.0
+    # Initial z(x,0): amplitudes and optional positive integer spatial modes.
     initial_modes: tuple[float, ...] = (1.0, 0.25)
+    initial_mode_numbers: tuple[int, ...] = (1,2)
+    # Reference z_ref(x,t): one amplitude, spatial mode, Hz value and phase
+    # per term. Empty optional tuples select the defaults described above.
+    reference_modes: tuple[float, ...] = (0.5, 0.15)
+    reference_mode_numbers: tuple[int, ...] = (1,2)
+    reference_frequencies: tuple[float, ...] = ()
+    reference_phases: tuple[float, ...] = ()
     forcing_amplitude: float = 0.0
     forcing_mode: int = 1
     forcing_frequency: float = 0.0
@@ -71,7 +97,8 @@ class ProblemConfig:
     ipopt_print_level: int = 0
 
     def __post_init__(self):
-        for name in ("initial_modes",):
+        for name in ("initial_modes", "initial_mode_numbers", "reference_modes",
+                     "reference_mode_numbers", "reference_frequencies", "reference_phases"):
             object.__setattr__(self, name, tuple(getattr(self, name)))
         positive = (
             "length", "relative_permeability", "conductivity", "potential_scale",
@@ -107,6 +134,24 @@ class ProblemConfig:
             raise ValueError("action_limit must be positive or null for no bounds.")
         if not self.initial_modes or not np.all(np.isfinite(self.initial_modes)):
             raise ValueError("initial_modes must be a nonempty finite sequence.")
+        if not np.all(np.isfinite(self.reference_modes)):
+            raise ValueError("reference_modes must contain finite amplitudes.")
+        for prefix in ("initial", "reference"):
+            amplitudes = getattr(self, f"{prefix}_modes")
+            modes = getattr(self, f"{prefix}_mode_numbers")
+            if modes and len(modes) != len(amplitudes):
+                raise ValueError(f"{prefix}_mode_numbers must have one entry per amplitude.")
+            if any(isinstance(mode, bool) or not isinstance(mode, int) or mode < 1
+                   for mode in modes):
+                raise ValueError(f"{prefix}_mode_numbers must be positive integers.")
+        for name in ("reference_frequencies", "reference_phases"):
+            values = getattr(self, name)
+            if values and len(values) != len(self.reference_modes):
+                raise ValueError(f"{name} must have one entry per reference amplitude.")
+            if not np.all(np.isfinite(values)):
+                raise ValueError(f"{name} must contain finite values.")
+        if any(frequency < 0 for frequency in self.reference_frequencies):
+            raise ValueError("reference_frequencies must be nonnegative (Hz).")
         if not math.isfinite(self.forcing_amplitude):
             raise ValueError("forcing_amplitude must be finite.")
         if self.n_steps < 1 or not np.isclose(
@@ -132,11 +177,36 @@ class ProblemConfig:
         path.write_text(json.dumps(asdict(self), indent=2) + "\n", encoding="utf-8")
 
 
-# These two functions define known initial data and exogenous forcing only.
+# Known initial data, desired trajectory and exogenous forcing are separate.
 def initial_profile(x, config):
     """Initial a(x,0) / potential_scale; sine modes satisfy both boundaries."""
-    return sum(amplitude * np.sin(k * np.pi * x / config.length)
-               for k, amplitude in enumerate(config.initial_modes, start=1))
+    x = np.asarray(x, dtype=float)
+    modes = config.initial_mode_numbers or tuple(range(1, len(config.initial_modes) + 1))
+    profile = np.zeros_like(x)
+    for amplitude, mode in zip(config.initial_modes, modes):
+        profile += amplitude * np.sin(mode * np.pi * x / config.length)
+    return profile
+
+
+def reference_profile(x, t, config):
+    """Desired normalized potential, with NumPy-broadcastable x and t.
+
+    Frequencies use Hz and phases use radians. For a static spatial sine sum,
+    leave reference_frequencies and reference_phases empty. To sample a full
+    trajectory, supply x[None, :] and t[:, None].
+    """
+    x, t = np.broadcast_arrays(np.asarray(x, dtype=float), np.asarray(t, dtype=float))
+    count = len(config.reference_modes)
+    modes = config.reference_mode_numbers or tuple(range(1, count + 1))
+    frequencies = config.reference_frequencies or (0.0,) * count
+    phases = config.reference_phases or (np.pi / 2,) * count
+    profile = np.zeros_like(x)
+    for amplitude, mode, frequency, phase in zip(
+        config.reference_modes, modes, frequencies, phases
+    ):
+        profile += (amplitude * np.sin(mode * np.pi * x / config.length) *
+                    np.sin(2 * np.pi * frequency * t + phase))
+    return profile
 
 
 def forcing_profile(x, t, config):
@@ -204,6 +274,10 @@ class LinearMagneticModel:
                                      config.magnetic_field_scale) ** 2 *
                   self.stiffness) / config.length
         self.R = config.r / config.n_elements * np.eye(self.m)
+        self.t = np.arange(config.n_steps + 1) * config.dt
+        self.reference_states = reference_profile(
+            self.x[None, 1:-1], self.t[:, None], config
+        )
         self.state_dim = self.n + int(config.include_remaining_time)
         self.action_dim = self.m
 
@@ -229,11 +303,13 @@ class LinearMagneticModel:
     def transition(self, z, action, step):
         return self.Ad @ z + self.Bd @ action + self.offsets[step]
 
-    def state_cost(self, z):
-        return float(z @ self.Q @ z)
+    def state_cost(self, z, step=0):
+        """Spatial tracking penalty at t = step * dt (including t = T)."""
+        error = np.asarray(z) - self.reference_states[step]
+        return float(error @ self.Q @ error)
 
-    def stage_cost(self, z, action):
-        return self.state_cost(z) + float(action @ self.R @ action)
+    def stage_cost(self, z, action, step=0):
+        return self.state_cost(z, step) + float(action @ self.R @ action)
 
 
 class MagneticDiffusionEnv:
@@ -242,6 +318,9 @@ class MagneticDiffusionEnv:
     resetar(x_0) -> observation; passo(action) -> next_observation, reward.
     Set done=env.done when adding a finite-horizon transition to ReplayBuffer.
     The optional time feature is remaining_time / T, appended to nodal states.
+    Observations retain the physical nodal state (not the tracking error).
+    For time-dependent targets, keep include_remaining_time=True so a policy
+    can distinguish different target times. Each environment has a fixed target.
     """
 
     def __init__(self, config=None, seed=None):
@@ -275,13 +354,13 @@ class MagneticDiffusionEnv:
             raise RuntimeError("The finite-horizon episode ended; call reset().")
         c = self.config
         action = self.model.bounded_action(action)
-        cost = c.stage_multiplier * self.model.stage_cost(self.state, action)
+        cost = c.stage_multiplier * self.model.stage_cost(self.state, action, self.step_index)
         self.state = self.model.transition(self.state, action, self.step_index)
         self.step_index += 1
         if self.done:
             # External gamma**k then gives gamma**N times the terminal penalty.
             cost += (c.gamma * c.stage_multiplier / c.dt * c.terminal_weight *
-                     self.model.state_cost(self.state))
+                     self.model.state_cost(self.state, self.step_index))
         return self.model.observe(self.state, self.step_index), -float(cost)
 
     # Only these compatibility aliases retain the original Portuguese names.
@@ -292,16 +371,21 @@ class MagneticDiffusionEnv:
 def _result(model, states, controls, **metadata):
     c = model.config
     states, controls = np.asarray(states), np.asarray(controls)
-    stage = np.array([model.stage_cost(z, u)
-                      for z, u in zip(states[:-1], controls)])
+    stage = np.array([model.stage_cost(z, u, k)
+                      for k, (z, u) in enumerate(zip(states[:-1], controls))])
     discount = c.gamma ** np.arange(c.n_steps)
     increments = stage * discount
     increments[-1] += (c.gamma ** c.n_steps * c.terminal_weight / c.dt *
-                       model.state_cost(states[-1]))
+                       model.state_cost(states[-1], c.n_steps))
     cumulative_sum = np.r_[0., np.cumsum(increments)]
     multiplier = c.stage_multiplier
     potential = c.potential_scale * np.pad(states, ((0, 0), (1, 1)))
     field = -np.diff(potential, axis=1) / model.h
+    reference_states = model.reference_states
+    reference_potential = c.potential_scale * np.pad(reference_states, ((0, 0), (1, 1)))
+    reference_field = -np.diff(reference_potential, axis=1) / model.h
+    state_error = states - reference_states
+    field_error = field - reference_field
     residual = states[1:] - (
         states[:-1] @ model.Ad.T + controls @ model.Bd.T + model.offsets
     )
@@ -311,6 +395,9 @@ def _result(model, states, controls, **metadata):
         X=states, U=controls, x=states, u=controls,
         x_grid=model.x, x_field=model.x_field, x_control=model.x_control,
         potential=potential, magnetic_field=field,
+        reference_states=reference_states, reference_potential=reference_potential,
+        reference_magnetic_field=reference_field,
+        tracking_error=state_error, magnetic_field_error=field_error,
         stage_cost=stage, cumulative_cost=multiplier * cumulative_sum,
         J_discrete=float(cumulative_sum[-1]),
         J_integral=float(c.dt * cumulative_sum[-1]),
@@ -320,6 +407,10 @@ def _result(model, states, controls, **metadata):
         cost=float(multiplier * cumulative_sum[-1]),
         max_dynamics_residual=float(np.max(np.abs(residual))),
         terminal_field_rms=float(np.sqrt(np.mean(field[-1] ** 2))),
+        terminal_field_tracking_rms=float(np.sqrt(np.mean(field_error[-1] ** 2))),
+        terminal_potential_tracking_rms=float(np.sqrt(
+            state_error[-1] @ model.mass @ state_error[-1] / c.length
+        ) * c.potential_scale),
         state_dim=model.state_dim, action_dim=model.m,
         permeability=model.permeability, diffusivity=model.diffusivity,
         control_representation="Independent current-density value per spatial cell/time interval",
@@ -383,12 +474,14 @@ def solve_magnetic_ipopt(config=None, x0=None, initial_controls=None):
     opti.subject_to(ca.vec(residual) == 0)
     if c.action_limit is not None:
         opti.subject_to(opti.bounded(-c.action_limit, U, c.action_limit))
-    state_costs = ca.sum1(X[:, :-1] * (dm(model.Q) @ X[:, :-1]))
+    error = X - ca.DM(model.reference_states.T)
+    state_costs = ca.sum1(error[:, :-1] * (dm(model.Q) @ error[:, :-1]))
     action_costs = ca.sum1(U * (dm(model.R) @ U))
     discount = ca.DM(c.gamma ** np.arange(c.n_steps))
     objective = c.stage_multiplier * ca.dot((state_costs + action_costs).T, discount)
     objective += (c.gamma ** c.n_steps * c.stage_multiplier / c.dt *
-                  c.terminal_weight * ca.mtimes([X[:, -1].T, dm(model.Q), X[:, -1]]))
+                  c.terminal_weight *
+                  ca.mtimes([error[:, -1].T, dm(model.Q), error[:, -1]]))
     opti.minimize(objective)
     opti.set_initial(X, guess["X"].T)
     opti.set_initial(U, guess["U"].T)
@@ -424,7 +517,7 @@ def solve_magnetic_ipopt(config=None, x0=None, initial_controls=None):
 
 
 def solve_magnetic_riccati(config=None, x0=None):
-    """Independent finite-horizon DP reference, including discount and forcing.
+    """Finite-horizon tracking DP, including discount, target and forcing.
 
     Requires no action bounds. This is NOT an infinite-horizon CARE.
     V_k(z) = z.T @ P_k @ z + 2 * p_k.T @ z + constant_k.
@@ -436,8 +529,9 @@ def solve_magnetic_riccati(config=None, x0=None):
     A, B, gamma = model.Ad, model.Bd, c.gamma
     Q, R = c.stage_multiplier * model.Q, c.stage_multiplier * model.R
     P = c.stage_multiplier / c.dt * c.terminal_weight * model.Q
-    p = np.zeros(model.n)
-    constant = 0.
+    terminal_reference = model.reference_states[-1]
+    p = -P @ terminal_reference
+    constant = float(terminal_reference @ P @ terminal_reference)
     gains = np.zeros((c.n_steps, model.m, model.n))
     feedforward = np.zeros((c.n_steps, model.m))
     for k in range(c.n_steps - 1, -1, -1):
@@ -449,8 +543,10 @@ def solve_magnetic_riccati(config=None, x0=None):
         v = solve(S, g, assume_a="pos")
         gains[k], feedforward[k] = K, v
         next_P = Q + gamma * A.T @ P @ A - G.T @ K
-        next_p = gamma * A.T @ (P @ d + p) - G.T @ v
-        constant = gamma * (d @ P @ d + 2 * p @ d + constant) - g @ v
+        target = model.reference_states[k]
+        next_p = -Q @ target + gamma * A.T @ (P @ d + p) - G.T @ v
+        constant = (target @ Q @ target +
+                    gamma * (d @ P @ d + 2 * p @ d + constant) - g @ v)
         P, p = 0.5 * (next_P + next_P.T), next_p
     states = np.zeros((c.n_steps + 1, model.n))
     controls = np.zeros((c.n_steps, model.m))
@@ -472,7 +568,7 @@ def check_riccati(config, x0=None):
     relative = error / max(abs(riccati["J"]), 1e-12)
     if error > 1e-7 * max(1., abs(riccati["J"])):
         raise RuntimeError(f"IPOPT/Riccati verification failed: relative error {relative:g}")
-    return dict(problem="same mesh, horizon, discount, forcing; no action bounds",
+    return dict(problem="same mesh, horizon, discount, forcing and target; no action bounds",
                 ipopt_cost=ipopt["J"], riccati_cost=riccati["J"],
                 absolute_cost_error=error, relative_cost_error=relative,
                 max_action_difference=float(np.max(np.abs(ipopt["U"] - riccati["U"]))))
@@ -520,11 +616,19 @@ def save_results(result, directory, plots=True):
             f"u{i + 1}" for i in range(result["U"].shape[1])),
         comments="", fmt="%.12e",
     )
+    np.savetxt(
+        directory / "reference.csv",
+        np.column_stack([result["t"], result["reference_states"]]),
+        delimiter=",", header="time," + ",".join(
+            f"z_ref{i + 1}" for i in range(result["X"].shape[1])),
+        comments="", fmt="%.12e",
+    )
     np.savez_compressed(
         directory / "solution.npz",
         **{name: result[name] for name in
            ("t", "X", "U", "x_grid", "x_field", "x_control", "potential", "magnetic_field",
-            "stage_cost", "cumulative_cost")},
+            "reference_states", "reference_potential", "reference_magnetic_field",
+            "tracking_error", "magnetic_field_error", "stage_cost", "cumulative_cost")},
         config_json=json.dumps(result["config"]),
     )
     summary = {key: value for key, value in result.items()
@@ -542,29 +646,48 @@ def plot_results(result, path):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    fig, axes = plt.subplots(2, 2, figsize=(11, 7))
-    field_limit = max(float(np.max(np.abs(result["magnetic_field"]))), 1e-12)
+    fig, axes = plt.subplots(2, 3, figsize=(15, 8))
+    field_limit = max(float(np.max(np.abs(result["magnetic_field"]))),
+                      float(np.max(np.abs(result["reference_magnetic_field"]))), 1e-12)
     image = axes[0, 0].pcolormesh(
         result["x_field"], result["t"], result["magnetic_field"],
         shading="auto", cmap="RdBu_r", vmin=-field_limit, vmax=field_limit,
     )
     fig.colorbar(image, ax=axes[0, 0], label="Magnetic flux density By (T)")
-    axes[0, 0].set(xlabel="Position (m)", ylabel="Time (s)")
+    axes[0, 0].set(title="Simulated magnetic field", xlabel="Position (m)", ylabel="Time (s)")
+    reference_image = axes[0, 1].pcolormesh(
+        result["x_field"], result["t"], result["reference_magnetic_field"],
+        shading="auto", cmap="RdBu_r", vmin=-field_limit, vmax=field_limit,
+    )
+    fig.colorbar(reference_image, ax=axes[0, 1], label="Target By (T)")
+    axes[0, 1].set(title="Magnetic-field reference", xlabel="Position (m)", ylabel="Time (s)")
+    error_limit = max(float(np.max(np.abs(result["magnetic_field_error"]))), 1e-12)
+    error_image = axes[0, 2].pcolormesh(
+        result["x_field"], result["t"], result["magnetic_field_error"],
+        shading="auto", cmap="RdBu_r", vmin=-error_limit, vmax=error_limit,
+    )
+    fig.colorbar(error_image, ax=axes[0, 2], label="By - By_ref (T)")
+    axes[0, 2].set(title="Magnetic-field tracking error",
+                   xlabel="Position (m)", ylabel="Time (s)")
     for index, label in ((0, "Initial"), (-1, "Final")):
-        axes[0, 1].plot(result["x_grid"], result["potential"][index], label=label)
-    axes[0, 1].set(xlabel="Position (m)", ylabel="Vector potential Az (T m)")
-    axes[0, 1].legend()
+        axes[1, 0].plot(result["x_grid"], result["potential"][index], label=label)
+        axes[1, 0].plot(result["x_grid"], result["reference_potential"][index],
+                         "--", label=f"{label} reference")
+    axes[1, 0].set(title="Potential profiles", xlabel="Position (m)",
+                   ylabel="Vector potential Az (T m)")
+    axes[1, 0].legend()
     control_limit = max(float(np.max(np.abs(result["U"]))), 1e-12)
-    control_image = axes[1, 0].pcolormesh(
+    control_image = axes[1, 1].pcolormesh(
         result["x_control"], result["t"][:-1], result["U"], shading="auto", cmap="RdBu_r",
         vmin=-control_limit, vmax=control_limit)
-    fig.colorbar(control_image, ax=axes[1, 0], label="Normalized current density u(x,t)")
-    axes[1, 0].set(xlabel="Position (m)", ylabel="Time (s)")
-    axes[1, 1].plot(result["t"], result["cumulative_cost"])
-    axes[1, 1].set(xlabel="Time (s)", ylabel="Accumulated discounted cost")
+    fig.colorbar(control_image, ax=axes[1, 1], label="Normalized current density u(x,t)")
+    axes[1, 1].set(title="Distributed control", xlabel="Position (m)", ylabel="Time (s)")
+    axes[1, 2].plot(result["t"], result["cumulative_cost"])
+    axes[1, 2].set(title="Tracking cost", xlabel="Time (s)",
+                   ylabel="Accumulated discounted cost")
     for ax in axes.ravel():
         ax.grid(alpha=0.2)
-    fig.suptitle(f"Distributed magnetic diffusion — {result.get('method', 'simulation')}")
+    fig.suptitle(f"Magnetic diffusion tracking — {result.get('method', 'simulation')}")
     fig.tight_layout()
     fig.savefig(path, dpi=180)
     plt.close(fig)
@@ -581,6 +704,18 @@ def main():
     parser.add_argument("--mu-r", type=float)
     parser.add_argument("--sigma", type=float)
     parser.add_argument("--gamma", type=float)
+    parser.add_argument("--initial-modes", type=float, nargs="+", metavar="AMPLITUDE",
+                        help="Amplitudes of the normalized-potential initial sine series.")
+    parser.add_argument("--initial-mode-numbers", type=int, nargs="+", metavar="MODE",
+                        help="Positive integer spatial modes for initial_modes.")
+    references = parser.add_mutually_exclusive_group()
+    references.add_argument("--reference-modes", type=float, nargs="+", metavar="AMPLITUDE",
+                            help="Amplitudes of the normalized-potential target sine series.")
+    references.add_argument("--zero-reference", action="store_true",
+                            help="Restore the original zero target.")
+    parser.add_argument("--reference-mode-numbers", type=int, nargs="+", metavar="MODE")
+    parser.add_argument("--reference-frequencies", type=float, nargs="+", metavar="HZ")
+    parser.add_argument("--reference-phases", type=float, nargs="+", metavar="RADIANS")
     bounds = parser.add_mutually_exclusive_group()
     bounds.add_argument("--action-limit", type=float)
     bounds.add_argument("--unbounded", action="store_true")
@@ -603,6 +738,13 @@ def main():
         updates["conductivity"] = args.sigma
     if args.unbounded:
         updates["action_limit"] = None
+    for name in ("initial_modes", "initial_mode_numbers", "reference_modes",
+                 "reference_mode_numbers", "reference_frequencies", "reference_phases"):
+        if getattr(args, name) is not None:
+            updates[name] = tuple(getattr(args, name))
+    if args.zero_reference:
+        updates.update(reference_modes=(), reference_mode_numbers=(),
+                       reference_frequencies=(), reference_phases=())
     c = replace(c, **updates)
     solver = solve_magnetic_ipopt if args.mode == "solve" else solve_magnetic_riccati
     result = solver(c)
@@ -619,6 +761,8 @@ def main():
           f"| action_dim={result['action_dim']}")
     print(f"J_sum={result['J_discrete']:.10g} | J_integral_approx={result['J_integral']:.10g}")
     print(f"Max discrete dynamics residual: {result['max_dynamics_residual']:.3e}")
+    print(f"Terminal magnetic-field tracking RMS (T): "
+          f"{result['terminal_field_tracking_rms']:.3e}")
     print(f"Results saved: {args.out.resolve()}")
 
 

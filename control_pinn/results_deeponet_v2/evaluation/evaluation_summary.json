@@ -1,0 +1,122 @@
+{
+  "example_cost": 5.93682077900932,
+  "feedback": false,
+  "example_inference_seconds": 0.0047418580002158706,
+  "checkpoint_selection": {
+    "best_epoch": 270,
+    "validation_mse": 0.0047701690991719566,
+    "dataset_signature": "80294c86f45620047675a91625009a5ddd6543f951f7f323d4d7b7fe26ca18bd",
+    "selection_metric": "mean_cost",
+    "selection_score": 9.152526696523031,
+    "validation_mean_cost": 9.152526696523031
+  },
+  "loss_config": {
+    "control_weight": 1.0,
+    "state_weight": 1.0,
+    "cost_weight": 0.25,
+    "warmup_epochs": 10,
+    "ramp_epochs": 30,
+    "rollout_batch_size": 4,
+    "cost_scale": null,
+    "scale_floor": 1e-06
+  },
+  "fourier_features": {
+    "enabled": true,
+    "include_coordinates": true,
+    "spatial_modes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "temporal_frequencies_hz": [
+      0.25,
+      0.5,
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ]
+  },
+  "example_comparison": {
+    "reference_method": "ipopt",
+    "operator_cost": 5.93682077900932,
+    "reference_cost": 0.7539279722978509,
+    "absolute_cost_gap": 5.182892806711469,
+    "relative_cost_gap": 6.874519844269535,
+    "control_rmse": 0.06596518283028668,
+    "state_rmse": 0.0837198018583388
+  },
+  "test_control_metrics": {
+    "mse": 0.005127077443691842,
+    "rmse": 0.07160361334242736,
+    "relative_l2": 0.8104971338633885,
+    "max_absolute_error": 1.615765842900799,
+    "cases": 12
+  },
+  "test_trajectory_metrics": {
+    "mse": 0.0051270775000254315,
+    "rmse": 0.0716036137357985,
+    "relative_l2": 0.8104971469151738,
+    "max_absolute_error": 1.6157658100128174,
+    "cases": 12,
+    "mean_cost": 8.997243563334147,
+    "mean_teacher_cost": 0.66452909953927,
+    "mean_cost_gap": 8.332714463794877,
+    "relative_mean_cost_gap": 12.539277015215886,
+    "control_loss": 0.0051270775000254315,
+    "state_loss": 7.952965907805952,
+    "cost_loss": 8.843892017852374,
+    "total_loss": 10.169065989769072
+  },
+  "test_rollouts": [
+    {
+      "reference_method": "ipopt",
+      "operator_cost": 16.743984685951595,
+      "reference_cost": 0.9664660963535925,
+      "absolute_cost_gap": 15.777518589598003,
+      "relative_cost_gap": 16.324958163690845,
+      "control_rmse": 0.08238386097276118,
+      "state_rmse": 0.17510135117990555,
+      "case_index": 63,
+      "dynamics_residual": 1.1102230246251565e-16
+    },
+    {
+      "reference_method": "ipopt",
+      "operator_cost": 7.0395871236447505,
+      "reference_cost": 0.40965241747260034,
+      "absolute_cost_gap": 6.6299347061721505,
+      "relative_cost_gap": 16.184292886824217,
+      "control_rmse": 0.06947601656325791,
+      "state_rmse": 0.057284995614355745,
+      "case_index": 27,
+      "dynamics_residual": 1.1102230246251565e-16
+    },
+    {
+      "reference_method": "ipopt",
+      "operator_cost": 15.53729300658588,
+      "reference_cost": 0.22169009220746363,
+      "absolute_cost_gap": 15.315602914378417,
+      "relative_cost_gap": 69.08564456748775,
+      "control_rmse": 0.08009778378636233,
+      "state_rmse": 0.1722412987250848,
+      "case_index": 47,
+      "dynamics_residual": 2.220446049250313e-16
+    },
+    {
+      "reference_method": "ipopt",
+      "operator_cost": 6.531372459400382,
+      "reference_cost": 1.4844930246265329,
+      "absolute_cost_gap": 5.0468794347738495,
+      "relative_cost_gap": 3.399732670379868,
+      "control_rmse": 0.0733818604677482,
+      "state_rmse": 0.09616950604539985,
+      "case_index": 73,
+      "dynamics_residual": 2.220446049250313e-16
+    }
+  ]
+}

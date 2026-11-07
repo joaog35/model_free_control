@@ -1,0 +1,15 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Logs
+*.log
+
+# Python environments
+.venv/
+venv/
+.env/
+
+# Temporary files
+*.tmp

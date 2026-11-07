@@ -1,6 +1,6 @@
 """Space-time OCP-PINN for linear magnetic diffusion, using PyTorch autograd.
 
-One joint MLP takes physical (x,t), normalized internally, and represents three
+One joint MLP takes physical (x,t), encoded internally, and represents three
 continuous fields: state z=a/potential_scale, current-value adjoint P, and
 distributed current-density control u(x,t). There are no fixed actuator shapes,
 modal/FEM field expansions, matrix dynamics, eigenproblems or free-decay
@@ -10,6 +10,16 @@ for feasible replay and comparison on the same DISTRIBUTED-control problem.
 Reference: Alla, Bertaglia & Calzola (2025), doi:10.1007/s10957-025-02686-5.
 The magnetic-field H1 cost, discount and terminal terms are documented in
 README.md. Pointwise optimality is u=clip(-beta*P/(2*r)).
+
+Initial and target profiles use arbitrarily many spatial sine terms, configured
+with the same JSON fields as the IPOPT benchmark. Reference terms may also
+oscillate in time. All tracking penalties use e=z-z_ref, including the H1
+adjoint source and terminal condition. Each training run solves one fixed
+initial/reference pair; changing that pair requires a new training run.
+
+Optional deterministic Fourier features enrich the normalized coordinates
+with spatial sin/cos pairs and temporal sin/cos pairs. Their frequencies are
+configured in TrainingConfig; physical derivatives include this encoding.
 """
 
 from __future__ import annotations
@@ -24,7 +34,7 @@ from pathlib import Path
 
 from magnetic_diffusion_numeric import (
     MU_0, LinearMagneticModel, ProblemConfig, forcing_profile,
-    initial_profile, rollout_controls, save_results, solve_magnetic_ipopt,
+    initial_profile, reference_profile, rollout_controls, save_results, solve_magnetic_ipopt,
 )
 
 import numpy as np
@@ -62,8 +72,33 @@ class TrainingConfig:
     cpu_threads: int = 1
     seed: int = 10
     residual_tolerance: float = 1e-3
+    fourier_features: bool = True
+    # None selects problem-dependent frequencies; an empty list disables that axis.
+    fourier_spatial_modes: tuple[int, ...] | None = None
+    fourier_temporal_frequencies: tuple[float, ...] | None = None  # Hz
 
     def __post_init__(self):
+        if not isinstance(self.fourier_features, bool):
+            raise ValueError("fourier_features must be a boolean.")
+        for name in ("fourier_spatial_modes", "fourier_temporal_frequencies"):
+            values = getattr(self, name)
+            if values is None:
+                continue
+            if not isinstance(values, (list, tuple)):
+                raise ValueError(f"{name} must be null or a list.")
+            for value in values:
+                if name == "fourier_spatial_modes":
+                    valid = isinstance(value, int) and not isinstance(value, bool) and value > 0
+                else:
+                    valid = (isinstance(value, (int, float)) and not isinstance(value, bool)
+                             and math.isfinite(value) and value > 0)
+                if not valid:
+                    kind = "positive integers" if name == "fourier_spatial_modes" else "finite positive Hz values"
+                    raise ValueError(f"{name} must contain {kind}.")
+            if len(set(values)) != len(values):
+                raise ValueError(f"{name} must not contain duplicate frequencies.")
+            normalized = tuple(values) if name == "fourier_spatial_modes" else tuple(float(v) for v in values)
+            object.__setattr__(self, name, normalized)
         for name in ("width", "hidden_layers", "lbfgs_history", "resample_every",
                      "log_every", "cpu_threads", "n_physics", "validation_physics"):
             value = getattr(self, name)
@@ -99,6 +134,64 @@ class TrainingConfig:
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(asdict(self), indent=2) + "\n", encoding="utf-8")
+
+
+class FourierFeatures(nn.Module):
+    """Differentiable coordinate encoding; the raw normalized inputs are retained.
+
+    Spatial pair k: sin(k*pi*x/L), cos(k*pi*x/L).
+    Temporal pair f: sin(2*pi*f*t), cos(2*pi*f*t), with f in physical Hz.
+    Auto spatial modes are the union of the initial/reference modes and an
+    active forcing mode. Auto temporal frequencies include 1/T, 2/T, 4/T and
+    the positive reference/active-forcing frequencies. Explicit [] adds no
+    periodic features on that axis; fourier_features=False restores two inputs.
+    Buffers are derived from the saved configuration and follow device/dtype
+    moves, but are nonpersistent to preserve legacy checkpoint state dicts.
+    """
+
+    def __init__(self, problem, training):
+        super().__init__()
+        self.length, self.horizon = problem.length, problem.T
+        self.enabled = training.fourier_features
+        spatial = training.fourier_spatial_modes
+        temporal = training.fourier_temporal_frequencies
+        if spatial is None:
+            initial = problem.initial_mode_numbers or tuple(range(1, len(problem.initial_modes) + 1))
+            reference = problem.reference_mode_numbers or tuple(range(1, len(problem.reference_modes) + 1))
+            spatial = set(initial) | set(reference)
+            if problem.forcing_amplitude != 0:
+                spatial.add(problem.forcing_mode)
+            spatial = tuple(sorted(spatial))
+        if temporal is None:
+            temporal = {multiple / problem.T for multiple in (1., 2., 4.)}
+            temporal.update(f for f in problem.reference_frequencies if f > 0)
+            if problem.forcing_amplitude != 0 and problem.forcing_frequency > 0:
+                temporal.add(problem.forcing_frequency)
+            temporal = tuple(sorted(temporal))
+        self.spatial_modes = tuple(spatial) if self.enabled else ()
+        self.temporal_frequencies = tuple(temporal) if self.enabled else ()
+        self.output_dim = 2 + 2 * (len(self.spatial_modes) + len(self.temporal_frequencies))
+        self.register_buffer("spatial_wavenumbers", torch.tensor(
+            [math.pi * k for k in self.spatial_modes], dtype=torch.float64), persistent=False)
+        self.register_buffer("temporal_wavenumbers", torch.tensor(
+            [2 * math.pi * f * problem.T for f in self.temporal_frequencies],
+            dtype=torch.float64), persistent=False)
+
+    def forward(self, coordinates):
+        x, t = coordinates[:, :1], coordinates[:, 1:2]
+        features = [2 * x / self.length - 1, 2 * t / self.horizon - 1]
+        if self.spatial_modes:
+            angles = (x / self.length) * self.spatial_wavenumbers
+            features.extend((torch.sin(angles), torch.cos(angles)))
+        if self.temporal_frequencies:
+            angles = (t / self.horizon) * self.temporal_wavenumbers
+            features.extend((torch.sin(angles), torch.cos(angles)))
+        return torch.cat(features, dim=1)
+
+    def description(self):
+        return dict(enabled=self.enabled, spatial_modes=list(self.spatial_modes),
+                    temporal_frequencies_hz=list(self.temporal_frequencies),
+                    include_raw_coordinates=True, mlp_input_dim=self.output_dim)
 
 
 class MLP(nn.Module):
@@ -148,10 +241,10 @@ def load_state_data(path):
 
 
 class OCPPINN(nn.Module):
-    """A joint two-input, three-output MLP for continuous z(x,t), P(x,t), u(x,t).
+    """A two-coordinate, three-output network for continuous z(x,t), P(x,t), u(x,t).
 
     The adjoint P is for J_continuous/T in normalized coordinates xi=x/L,
-    tau=t/T. Thus P_T=2*(terminal_weight/T)*(q*z-kappa*z_xixi).
+    tau=t/T. Thus P_T=2*(terminal_weight/T)*(q*e-kappa*e_xixi), e=z-z_ref.
     This normalization removes harmless overall cost constants consistently.
     """
 
@@ -175,7 +268,8 @@ class OCPPINN(nn.Module):
         if initial.size != self.n or not np.all(np.isfinite(initial)):
             raise ValueError(f"x0 must contain {self.n} finite nodal values.")
         self.register_buffer("initial_state", self._tensor(initial))
-        self.state_scale = max(1., float(np.max(np.abs(initial))))
+        reference_bound = sum(abs(value) for value in problem.reference_modes)
+        self.state_scale = max(1., float(np.max(np.abs(initial))), reference_bound)
         q_effective = problem.q_potential + self.kappa * np.pi ** 2
         self.adjoint_scale = max(
             2 * q_effective * self.state_scale / (self.alpha * np.pi ** 2 + self.discount + 1.),
@@ -197,7 +291,8 @@ class OCPPINN(nn.Module):
             raise ValueError("State measurements must lie inside [0,L] x [0,T].")
         self.register_buffer("data_coordinates", self._tensor(np.column_stack((arrays["x"], arrays["t"]))))
         self.register_buffer("data_values", self._tensor(arrays["z"][:, None]))
-        self.network = MLP(2, 2 + self.m, self.training_config.width,
+        self.feature_map = FourierFeatures(problem, self.training_config).to(device=device, dtype=dtype)
+        self.network = MLP(self.feature_map.output_dim, 2 + self.m, self.training_config.width,
                            self.training_config.hidden_layers).to(device=device, dtype=dtype)
         self.training_points = self.make_points(self.training_config.seed)
         self.validation_points = self.make_points(self.training_config.seed + 100000, validation=True)
@@ -205,12 +300,34 @@ class OCPPINN(nn.Module):
     def _tensor(self, values):
         return torch.as_tensor(values, device=self.reference.device, dtype=self.reference.dtype)
 
+    def reference_derivatives(self, coordinates):
+        """Analytic target and physical x derivatives on the PINN device.
+
+        z_ref=sum a_j*sin(n_j*pi*x/L)*sin(2*pi*f_j*t+phase_j).
+        Empty amplitudes give zero; omitted modes are 1..N, frequencies 0 Hz
+        and phases pi/2. No reference time derivative enters the adjoint,
+        because the network represents z itself, rather than tracking error.
+        """
+        c = self.problem
+        x, t = coordinates[:, :1], coordinates[:, 1:2]
+        count = len(c.reference_modes)
+        modes = c.reference_mode_numbers or tuple(range(1, count + 1))
+        frequencies = c.reference_frequencies or (0.,) * count
+        phases = c.reference_phases or (math.pi / 2,) * count
+        target, target_x, target_xx = (torch.zeros_like(x) for _ in range(3))
+        for amplitude, mode, frequency, phase in zip(c.reference_modes, modes, frequencies, phases):
+            wavenumber = mode * math.pi / c.length
+            envelope = amplitude * torch.sin(2 * math.pi * frequency * t + phase)
+            term = envelope * torch.sin(wavenumber * x)
+            target = target + term
+            target_x = target_x + wavenumber * envelope * torch.cos(wavenumber * x)
+            target_xx = target_xx - wavenumber ** 2 * term
+        return dict(state=target, state_x=target_x, state_xx=target_xx)
+
     def _raw(self, coordinates):
         if coordinates.ndim != 2 or coordinates.shape[1] != 2:
             raise ValueError("Coordinates must have shape (batch,2), with physical x and t.")
-        x, t = coordinates[:, :1], coordinates[:, 1:2]
-        features = torch.cat((2 * x / self.problem.length - 1, 2 * t / self.problem.T - 1), dim=1)
-        return self.network(features)
+        return self.network(self.feature_map(coordinates))
 
     def fields(self, coordinates):
         """Physical (x,t) input of shape (batch,2); output dimensionless z and P."""
@@ -282,20 +399,26 @@ class OCPPINN(nn.Module):
         points = (self.training_points if points is None else points).to(self.reference)
         c = self.problem
         f = self.field_derivatives(points.coordinates)
+        target = self.reference_derivatives(points.coordinates)
+        error = f["state"] - target["state"]
+        error_xx = f["state_xx"] - target["state_xx"]
         source = f["control"] + points.forcing
         # Dimensionless time residuals, using physical x/t derivatives.
         state = c.T * (f["state_t"] - self.diffusivity * f["state_xx"] - self.input_rate * source)
         adjoint = (-c.T * f["adjoint_t"] - self.diffusivity * c.T * f["adjoint_xx"] +
-                   self.discount * f["adjoint"] - 2 * c.q_potential * f["state"] +
-                   2 * self.kappa * c.length ** 2 * f["state_xx"])
+                   self.discount * f["adjoint"] - 2 * c.q_potential * error +
+                   2 * self.kappa * c.length ** 2 * error_xx)
         initial = self.fields(self.initial_coordinates)[0] - self.initial_values
         data = self.fields(self.data_coordinates)[0] - self.data_values if self.data_values.numel() else self.reference.new_empty((0, 1))
         terminal = self.reference.new_zeros((points.terminal_x.numel(), 1))
         if c.terminal_weight:
             xt = torch.stack((points.terminal_x, torch.full_like(points.terminal_x, c.T)), dim=1)
             final = self.field_derivatives(xt)
-            target = 2 * self.terminal_factor * (c.q_potential * final["state"] - self.kappa * c.length ** 2 * final["state_xx"])
-            terminal = final["adjoint"] - target
+            final_reference = self.reference_derivatives(xt)
+            terminal_target = 2 * self.terminal_factor * (
+                c.q_potential * (final["state"] - final_reference["state"]) -
+                self.kappa * c.length ** 2 * (final["state_xx"] - final_reference["state_xx"]))
+            terminal = final["adjoint"] - terminal_target
         return dict(state=state / self.state_residual_scale,
                     adjoint=adjoint / self.adjoint_residual_scale,
                     optimality=(f["control"] - self.projected_control(f["adjoint"])) / self.control_scale,
@@ -327,6 +450,12 @@ def train_one(problem=None, training=None, x0=None, out=None, verbose=True, data
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(training.seed)
     net = OCPPINN(problem, training, x0, data)
+    if verbose:
+        features = net.feature_map.description()
+        print(f"Device={net.reference.device} dtype={net.reference.dtype} | "
+              f"Fourier features={features['enabled']} MLP inputs={features['mlp_input_dim']} | "
+              f"spatial modes={features['spatial_modes']} "
+              f"temporal Hz={features['temporal_frequencies_hz']}", flush=True)
     started, history = time.perf_counter(), []
     best_loss, best_state, evaluations = float("inf"), None, 0
     best_evaluation = 0
@@ -460,10 +589,14 @@ def evaluate_pinn(net):
     max_residual = max(maxima.values())
     nodal = prediction[:, 1:-1]
     state_error = result["X"] - nodal
-    predicted_stage = np.einsum("ki,ij,kj->k", nodal[:-1], model.Q, nodal[:-1])
+    tracking_error = nodal - model.reference_states
+    predicted_stage = np.einsum("ki,ij,kj->k", tracking_error[:-1], model.Q, tracking_error[:-1])
     predicted_stage += np.einsum("ki,ij,kj->k", controls, model.R, controls)
     predicted_cost = c.stage_multiplier * float(c.gamma ** np.arange(c.n_steps) @ predicted_stage)
-    predicted_cost += c.gamma ** c.n_steps * c.stage_multiplier / c.dt * c.terminal_weight * model.state_cost(nodal[-1])
+    predicted_cost += c.gamma ** c.n_steps * c.stage_multiplier / c.dt * c.terminal_weight * model.state_cost(nodal[-1], c.n_steps)
+    x_field, t_field = np.meshgrid(model.x_field, times)
+    target_fields = net.reference_derivatives(net._tensor(np.column_stack((x_field.ravel(), t_field.ravel()))))
+    reference_field = -c.potential_scale * target_fields["state_x"].detach().cpu().numpy().reshape(x_field.shape)
     success = max_residual <= net.training_config.residual_tolerance
     result.update(
         method="ocp_pinn_spacetime", success=success,
@@ -472,6 +605,9 @@ def evaluate_pinn(net):
         pinn_X=nodal, adjoint=adjoint[:, 1:-1],
         pinn_potential=c.potential_scale * prediction,
         pinn_magnetic_field=-c.potential_scale * _field_gradient(net, model.x_field, times),
+        pinn_reference_potential=c.potential_scale * reference_profile(model.x[None, :], times[:, None], c),
+        pinn_reference_magnetic_field=reference_field,
+        pinn_tracking_error=tracking_error,
         pinn_control=_control_grid(net, model.x_control, times),
         J_predicted_state=float(predicted_cost),
         state_replay_rms_error=float(np.sqrt(np.mean(state_error ** 2))),
@@ -482,7 +618,8 @@ def evaluate_pinn(net):
         state_data_points=int(net.data_values.numel()),
         cost_evaluation="Feasible replay in original FEM/implicit-Euler plant",
         training_formulation="Continuous PDE/adjoint and pointwise optimality for distributed control",
-        feedback=False, representation="Joint (x,t)->(z,P,u) MLP; no modal basis or actuator profiles",
+        feedback=False, representation="Joint (x,t)->(z,P,u) MLP with optional Fourier coordinate features",
+        fourier_features=net.feature_map.description(),
         control_projection="Positive two-point Gauss cell average followed by original time-grid zero-order hold",
     )
     return result
@@ -497,7 +634,7 @@ def compare_with_ipopt(result):
         relative_cost_gap=gap / max(abs(reference["J"]), 1e-12),
         control_rms_error=float(np.sqrt(np.mean((result["U"] - reference["U"]) ** 2))),
         state_rms_error=float(np.sqrt(np.mean((result["X"] - reference["X"]) ** 2))),
-        comparison="Same distributed-control PDE, averaged state/control cost, discount and bounds; both controls evaluated in the same classical discrete plant",
+        comparison="Same initial condition, time-dependent target, distributed-control PDE, tracking/control cost, discount and bounds; both controls evaluated in the same classical discrete plant",
     )
 
 
@@ -507,8 +644,9 @@ def save_pinn_results(net, result, history, directory, plots=True):
     net.training_config.to_json(directory / "training_config.json")
     data = net.data_coordinates.detach().cpu().numpy()
     torch.save(dict(
-        format_version=3, architecture="spacetime_distributed", problem_config=asdict(net.problem),
+        format_version=5, architecture="spacetime_distributed", problem_config=asdict(net.problem),
         training_config=asdict(net.training_config), initial_source=net.initial_source,
+        fourier_features=net.feature_map.description(),
         initial_state=net.initial_state.detach().cpu().tolist(),
         state_data=dict(x=data[:, 0].tolist(), t=data[:, 1].tolist(), z=net.data_values.detach().cpu().flatten().tolist()),
         model_state_dict=_cpu_state_dict(net),
@@ -516,7 +654,11 @@ def save_pinn_results(net, result, history, directory, plots=True):
     np.savez_compressed(directory / "pinn_prediction.npz", t=result["t"], x_grid=result["x_grid"],
                         x_field=result["x_field"], X=result["pinn_X"], adjoint=result["adjoint"],
                         U=result["U"], control=result["pinn_control"], x_control=result["x_control"],
-                        potential=result["pinn_potential"], magnetic_field=result["pinn_magnetic_field"])
+                        potential=result["pinn_potential"], magnetic_field=result["pinn_magnetic_field"],
+                        reference_states=result["reference_states"],
+                        reference_potential=result["pinn_reference_potential"],
+                        reference_magnetic_field=result["pinn_reference_magnetic_field"],
+                        tracking_error=result["pinn_tracking_error"])
     if history:
         with (directory / "training_history.csv").open("w", newline="", encoding="utf-8") as file:
             writer = csv.DictWriter(file, fieldnames=list(history[0]))
@@ -526,10 +668,17 @@ def save_pinn_results(net, result, history, directory, plots=True):
 
 def load_pinn(path, device="auto"):
     checkpoint = torch.load(path, map_location="cpu", weights_only=True)
-    if checkpoint.get("format_version") != 3 or checkpoint.get("architecture") != "spacetime_distributed":
-        raise ValueError("This solver requires a distributed space-time (version 3) checkpoint. Old modal/fixed-actuator weights require their original implementation or retraining.")
-    problem = ProblemConfig(**checkpoint["problem_config"])
-    training = replace(TrainingConfig(**checkpoint["training_config"]), device=device)
+    if checkpoint.get("format_version") not in (3, 4, 5) or checkpoint.get("architecture") != "spacetime_distributed":
+        raise ValueError("This solver requires a distributed space-time (version 3, 4 or 5) checkpoint. Old modal/fixed-actuator weights require their original implementation or retraining.")
+    problem_values = dict(checkpoint["problem_config"])
+    # Version 3 files without target fields were trained for the zero target.
+    problem_values.setdefault("reference_modes", ())
+    problem = ProblemConfig(**problem_values)
+    training_values = dict(checkpoint["training_config"])
+    if checkpoint["format_version"] in (3, 4):
+        # These formats used only the two raw coordinates, regardless of new defaults.
+        training_values["fourier_features"] = False
+    training = replace(TrainingConfig(**training_values), device=device)
     initial = None if checkpoint["initial_source"] == "analytic" else checkpoint["initial_state"]
     net = OCPPINN(problem, training, initial, checkpoint["state_data"])
     net.load_state_dict(checkpoint["model_state_dict"])
@@ -563,6 +712,16 @@ def main():
                        ("action-limit", float), ("mu-r", float), ("sigma", float)):
         parser.add_argument("--" + name, type=kind)
     parser.add_argument("--unbounded", action="store_true")
+    initial = parser.add_mutually_exclusive_group()
+    initial.add_argument("--initial-modes", type=float, nargs="+", metavar="AMPLITUDE")
+    initial.add_argument("--zero-initial", action="store_true")
+    parser.add_argument("--initial-mode-numbers", type=int, nargs="+", metavar="MODE")
+    references = parser.add_mutually_exclusive_group()
+    references.add_argument("--reference-modes", type=float, nargs="+", metavar="AMPLITUDE")
+    references.add_argument("--zero-reference", action="store_true")
+    parser.add_argument("--reference-mode-numbers", type=int, nargs="+", metavar="MODE")
+    parser.add_argument("--reference-frequencies", type=float, nargs="+", metavar="HZ")
+    parser.add_argument("--reference-phases", type=float, nargs="+", metavar="RADIANS")
     parser.add_argument("--adam-epochs", type=int)
     parser.add_argument("--lbfgs-steps", type=int)
     parser.add_argument("--device")
@@ -581,8 +740,10 @@ def main():
         if args.checkpoint is None:
             parser.error("--mode evaluate requires --checkpoint.")
         overrides = (args.config, args.train_config, args.data, args.T, args.dt, args.n_elements,
-                     args.gamma, args.action_limit, args.mu_r, args.sigma, args.adam_epochs, args.lbfgs_steps)
-        if any(value is not None for value in overrides) or args.unbounded:
+                     args.gamma, args.action_limit, args.mu_r, args.sigma, args.adam_epochs, args.lbfgs_steps,
+                     args.initial_modes, args.initial_mode_numbers, args.reference_modes,
+                     args.reference_mode_numbers, args.reference_frequencies, args.reference_phases)
+        if any(value is not None for value in overrides) or args.unbounded or args.zero_initial or args.zero_reference:
             parser.error("Evaluation uses the saved problem/data; only --device may change.")
         net = load_pinn(args.checkpoint, args.device or "auto")
         result, history = evaluate_pinn(net), []
@@ -598,6 +759,15 @@ def main():
                 updates[name] = getattr(args, arg)
         if args.unbounded:
             updates["action_limit"] = None
+        for name in ("initial_modes", "initial_mode_numbers", "reference_modes",
+                     "reference_mode_numbers", "reference_frequencies", "reference_phases"):
+            if getattr(args, name) is not None:
+                updates[name] = tuple(getattr(args, name))
+        if args.zero_initial:
+            updates.update(initial_modes=(), initial_mode_numbers=())
+        if args.zero_reference:
+            updates.update(reference_modes=(), reference_mode_numbers=(),
+                           reference_frequencies=(), reference_phases=())
         problem = replace(problem, **updates)
         training = TrainingConfig() if args.train_config is None else TrainingConfig.from_json(args.train_config)
         training = replace(training, **{name: getattr(args, name) for name in ("adam_epochs", "lbfgs_steps", "device") if getattr(args, name) is not None})
