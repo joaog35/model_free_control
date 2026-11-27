@@ -1,0 +1,3 @@
+# Auditoria de arredondamento na primeira implementação
+
+A diferença entre os logits de duas linhas nulas em uma mesma avaliação float32 apresentou resíduo de arredondamento. O melhor checkpoint preliminar da seed 11 produziu u(0)=1,49×10⁻⁸ em execução escalar. O checkpoint de 250 mil dessa seed produziu 3,73×10⁻⁸. A seed 12 preliminar foi interrompida e seus artefatos parciais foram preservados. Estes artefatos estão fora da comparação final. A política final cancela o resíduo para entradas exatamente nulas e mantém os gradientes dos dois termos. As duas seeds afetadas foram programadas novamente com orçamento completo.

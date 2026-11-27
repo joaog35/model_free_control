@@ -1,0 +1,17 @@
+case,mode,critic,q_span,grad_span,negative_grad,positive_grad
+1,eval,critic2,0.0,0.0,12,0
+1,eval,critic2_target,0.0,0.0,12,0
+1,eval,critico,0.0,0.0,12,0
+1,eval,critico_alvo,0.0,0.0,0,12
+1,train,critic2,1.6822199821472168,0.029336128383874893,5,7
+1,train,critic2_target,2.0484495162963867,0.019730376079678535,6,6
+1,train,critico,2.563082218170166,0.06102623185142875,11,1
+1,train,critico_alvo,1.9232172966003418,0.056757554644718766,9,3
+4,eval,critic2,0.0,0.0,0,12
+4,eval,critic2_target,0.0,0.0,0,12
+4,eval,critico,0.0,0.0,12,0
+4,eval,critico_alvo,0.0,0.0,0,12
+4,train,critic2,2.9183197021484375,0.0,0,12
+4,train,critic2_target,3.4279823303222656,0.0,0,12
+4,train,critico,2.816908597946167,0.0695074312388897,10,2
+4,train,critico_alvo,2.468344211578369,0.056757554644718766,6,6

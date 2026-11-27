@@ -1,0 +1,2 @@
+variant,seed,checkpoint_kind,u_origin,map_origin_norm,equilibrium,du_dx1,du_dx2,jacobian,eig1_real,eig1_imag,eig2_real,eig2_imag,spectral_radius,rho_margin,sided64_error,classification
+prior_20k_origin,10,best,-0.0,0.0,1,0.0,0.0,"[[0.9999498333333333, 0.010049999583333333], [-0.010049999583333333, 1.0099998329166668]]",1.0049748331250001,-0.008703554947189567,1.0049748331250001,0.008703554947189567,1.0050125208589893,1e-06,0.009586885805262568,inconclusive

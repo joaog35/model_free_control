@@ -1,0 +1,33 @@
+{
+  "10": null,
+  "11": {
+    "seed": 11,
+    "kind": "last",
+    "transitions": 250000,
+    "path": "/home/joaog35/model_free_control/deep_rl/results_td3_full/full_C/11/last.pt",
+    "policy_id": "ef990f1e185b2566fc50c4054ae6f9779fe065ee1347121763ebfb47673cfe4e",
+    "eligible": 1,
+    "failures": 0,
+    "score": 14.409810761761506,
+    "classification": "locally_stable",
+    "domain_cost": 28.632211696177226,
+    "near_cost": 0.18726534146668583,
+    "domain_rate": 3.612146347962587e-05,
+    "near_rate": 6.295006884819597e-12
+  },
+  "12": {
+    "seed": 12,
+    "kind": "last",
+    "transitions": 250000,
+    "path": "/home/joaog35/model_free_control/deep_rl/results_td3_full/full_C/12/last.pt",
+    "policy_id": "3f4d2d7af56ee15edfc41e7a5bb204a36765f9c955702ee723b7d625f09358c9",
+    "eligible": 1,
+    "failures": 0,
+    "score": 359.368884496267,
+    "classification": "locally_stable",
+    "domain_cost": 684.1773915631048,
+    "near_cost": 0.02378327491581275,
+    "domain_rate": 8.634148538628343,
+    "near_rate": 9.672268198573514e-16
+  }
+}

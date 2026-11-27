@@ -1,0 +1,17 @@
+case,mode,critic,q_span,grad_span,negative_grad,positive_grad
+1,eval,critic2,0.0,0.0,0,12
+1,eval,critic2_target,0.0,0.0,0,12
+1,eval,critico,0.0,0.0,12,0
+1,eval,critico_alvo,0.0,0.0,12,0
+1,train,critic2,0.0,0.0,0,12
+1,train,critic2_target,0.0,0.0,0,12
+1,train,critico,0.0,0.0,12,0
+1,train,critico_alvo,0.0,0.0,12,0
+4,eval,critic2,0.0,0.0,0,12
+4,eval,critic2_target,0.0,0.0,0,12
+4,eval,critico,0.0,0.0,0,12
+4,eval,critico_alvo,0.0,0.0,0,12
+4,train,critic2,0.0,0.0,0,12
+4,train,critic2_target,0.0,0.0,0,12
+4,train,critico,0.0,0.0,0,12
+4,train,critico_alvo,0.0,0.0,0,12

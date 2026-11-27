@@ -1,0 +1,4 @@
+path,seed,transitions,actor_tensors_equal_to_primary,role
+deep_rl/results_td3_full/roundoff_audit/training/11/best.pt,11,245000,1,"pre-correction audit, excluded"
+deep_rl/results_td3_full/roundoff_audit/training/11/last.pt,11,250000,1,"pre-correction audit, excluded"
+deep_rl/results_td3_full/roundoff_audit/training/12/best.pt,12,35000,0,"pre-correction audit, excluded"

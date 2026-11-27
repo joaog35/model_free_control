@@ -1,0 +1,2 @@
+variant,seed,checkpoint_kind,u_origin,map_origin_norm,equilibrium,du_dx1,du_dx2,jacobian,eig1_real,eig1_imag,eig2_real,eig2_imag,spectral_radius,rho_margin,fd32_reference_step,sided64_error,classification
+full_C,12,last,0.0,0.0,1,-1.4025915183593696,-1.4911264248162768,"[[0.9998794699921623, 0.009975194741021718], [-0.024146043758431872, 0.995014012968566]]",0.997446741480364,-0.01532786093045843,0.997446741480364,0.01532786093045843,0.9975645068919101,1e-06,0.001,1.375699554273524e-11,locally_stable

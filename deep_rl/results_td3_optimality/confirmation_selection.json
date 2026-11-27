@@ -1,0 +1,46 @@
+{
+  "ranked": [
+    "slow",
+    "delay",
+    "near",
+    "odd"
+  ],
+  "runs": [
+    {
+      "variant": "slow",
+      "seed": 10,
+      "failures": 0,
+      "score": 5.767626626184864,
+      "transitions": 250000,
+      "stable_checkpoints": 16
+    },
+    {
+      "variant": "delay",
+      "seed": 10,
+      "failures": 0,
+      "score": 7.564698242741203,
+      "transitions": 250000,
+      "stable_checkpoints": 10
+    },
+    {
+      "variant": "near",
+      "seed": 10,
+      "failures": 0,
+      "score": 10.423731857198968,
+      "transitions": 120000,
+      "stable_checkpoints": 11
+    },
+    {
+      "variant": "odd",
+      "seed": 10,
+      "failures": 0,
+      "score": 20.32385706600634,
+      "transitions": 140000,
+      "stable_checkpoints": 1
+    }
+  ],
+  "chosen": [
+    "slow",
+    "delay"
+  ]
+}

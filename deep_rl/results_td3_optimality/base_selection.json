@@ -1,0 +1,57 @@
+{
+  "ranked": [
+    "fixed",
+    "reference"
+  ],
+  "runs": [
+    {
+      "variant": "reference",
+      "seed": 10,
+      "failures": 0,
+      "score": 152.50440113994566,
+      "transitions": 230000,
+      "stable_checkpoints": 4
+    },
+    {
+      "variant": "reference",
+      "seed": 11,
+      "failures": 0,
+      "score": 15.378865378256515,
+      "transitions": 250000,
+      "stable_checkpoints": 2
+    },
+    {
+      "variant": "reference",
+      "seed": 12,
+      "failures": 0,
+      "score": 343.17316245055554,
+      "transitions": 240000,
+      "stable_checkpoints": 3
+    },
+    {
+      "variant": "fixed",
+      "seed": 10,
+      "failures": 0,
+      "score": 7.478834837906931,
+      "transitions": 140000,
+      "stable_checkpoints": 14
+    },
+    {
+      "variant": "fixed",
+      "seed": 11,
+      "failures": 0,
+      "score": 6.592400885699214,
+      "transitions": 190000,
+      "stable_checkpoints": 13
+    },
+    {
+      "variant": "fixed",
+      "seed": 12,
+      "failures": 0,
+      "score": 6.684140884496146,
+      "transitions": 250000,
+      "stable_checkpoints": 9
+    }
+  ],
+  "chosen": "fixed"
+}

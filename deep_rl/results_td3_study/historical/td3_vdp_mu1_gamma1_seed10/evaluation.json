@@ -1,0 +1,78 @@
+{
+  "checkpoint": "deep_rl/td3_vdp_mu1_gamma1_seed10.pt",
+  "metadata": {
+    "dt": 0.01,
+    "mu": 1.0,
+    "gamma": 1.0,
+    "horizon": "finite",
+    "action_limit": 4.0,
+    "episodes": 500,
+    "steps_per_episode": 500,
+    "seed": 10,
+    "random_steps": 1000,
+    "learning_starts": 1000,
+    "exploration": "ou",
+    "exploration_noise": 0.1,
+    "ou_sigma": 0.5,
+    "ou_theta": 0.15
+  },
+  "config": {
+    "gamma": 1.0,
+    "tau": 0.001,
+    "actor_lr": 0.0001,
+    "critic_lr": 0.001,
+    "critic_weight_decay": 0.01,
+    "batch_size": 64,
+    "replay_capacity": 1000000,
+    "policy_noise": 0.2,
+    "noise_clip": 0.5,
+    "policy_delay": 2
+  },
+  "horizons": [
+    5.0,
+    10.0,
+    20.0
+  ],
+  "initials": [
+    [
+      0.5,
+      -0.5
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      -1.8,
+      -1.4
+    ],
+    [
+      1.8,
+      1.6
+    ],
+    [
+      -1.1,
+      1.8
+    ],
+    [
+      0.3,
+      -1.7
+    ],
+    [
+      0.03,
+      0.04
+    ],
+    [
+      -0.04,
+      -0.03
+    ],
+    [
+      0.01,
+      -0.01
+    ],
+    [
+      0,
+      0
+    ]
+  ]
+}
