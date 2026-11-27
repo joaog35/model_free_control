@@ -1,0 +1,17 @@
+[
+  {
+    "seed": 10,
+    "checkpoint": "vdp/B_g098/td3/10/best.pt",
+    "sha256": "71bf49ff70fbcfa5fcd28fc82eed8d7adb6ae8125e2945bbb4c1590213784e8c"
+  },
+  {
+    "seed": 11,
+    "checkpoint": "vdp/B_g098/td3/11/best.pt",
+    "sha256": "fb3bb1cf9286eb6e92d0cb5612715e2979333ef05c3c7749e605539afbca22c0"
+  },
+  {
+    "seed": 12,
+    "checkpoint": "vdp/B_g098/td3/12/best.pt",
+    "sha256": "77718dc77712e1ccad694dffb80129bb3190acdde4db2959515e95597b066237"
+  }
+]
