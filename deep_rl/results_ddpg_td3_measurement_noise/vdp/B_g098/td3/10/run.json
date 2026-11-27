@@ -1,0 +1,227 @@
+{
+  "metadata": {
+    "dt": 0.01,
+    "mu": 1.0,
+    "seed": 10,
+    "exploration": "ou",
+    "action_limit": 4.0,
+    "gamma": 0.98,
+    "steps_per_episode": 500,
+    "episodes": 500,
+    "horizon": "infinite",
+    "random_steps": 1000,
+    "learning_starts": 1000,
+    "ou_sigma": 0.5,
+    "ou_theta": 0.15,
+    "exploration_noise": 0.1,
+    "near_fraction": 0.0,
+    "exploration_end": 1.0,
+    "reward_scale": 1.0
+  },
+  "config": {
+    "gamma": 0.98,
+    "tau": 0.001,
+    "actor_lr": 3e-05,
+    "critic_lr": 0.001,
+    "critic_weight_decay": 0.0,
+    "batch_size": 64,
+    "replay_capacity": 1000000,
+    "policy_noise": 0.0,
+    "noise_clip": 0.5,
+    "policy_delay": 2,
+    "origin_radius": 0.0,
+    "noise_radius": 0.0,
+    "fixed_actor_bn": true,
+    "centered_actor": true,
+    "odd_actor": false,
+    "fixed_critic_scales": true
+  },
+  "budget": 250000,
+  "base": "fixed",
+  "variant": "slow",
+  "device": "cuda:0",
+  "torch_version": "2.12.1+cu130",
+  "hardware": "NVIDIA GeForce RTX 5090",
+  "validation_interval": 10000,
+  "validation_seconds": 80,
+  "validation": {
+    "seed": 65109,
+    "points": [
+      {
+        "group": "domain",
+        "x": [
+          0.7154175477561209,
+          -1.9048917549282192
+        ]
+      },
+      {
+        "group": "domain",
+        "x": [
+          1.9620788572048409,
+          -1.0544843004164237
+        ]
+      },
+      {
+        "group": "domain",
+        "x": [
+          1.5264303789304212,
+          -0.6903714513166843
+        ]
+      },
+      {
+        "group": "domain",
+        "x": [
+          1.9920107407449335,
+          1.7737092632917495
+        ]
+      },
+      {
+        "group": "domain",
+        "x": [
+          0.7532948262541903,
+          -0.3107001879327007
+        ]
+      },
+      {
+        "group": "domain",
+        "x": [
+          -1.094242962808151,
+          0.7388816826375666
+        ]
+      },
+      {
+        "group": "domain",
+        "x": [
+          1.3263878893827497,
+          1.2147287758972611
+        ]
+      },
+      {
+        "group": "domain",
+        "x": [
+          -0.9971893016137585,
+          -1.9648243803323364
+        ]
+      },
+      {
+        "group": "near",
+        "radius": 0.1,
+        "x": [
+          -0.09896447530725283,
+          -0.014353836670387017
+        ]
+      },
+      {
+        "group": "near",
+        "radius": 0.1,
+        "x": [
+          0.02942138319919282,
+          -0.0955739619909432
+        ]
+      },
+      {
+        "group": "near",
+        "radius": 0.1,
+        "x": [
+          -0.09961457170972832,
+          0.008771379771016323
+        ]
+      },
+      {
+        "group": "near",
+        "radius": 0.1,
+        "x": [
+          -0.05259669072486938,
+          -0.08505050337765463
+        ]
+      },
+      {
+        "group": "near",
+        "radius": 0.01,
+        "x": [
+          -0.008962255578274951,
+          -0.004435986355894204
+        ]
+      },
+      {
+        "group": "near",
+        "radius": 0.01,
+        "x": [
+          -0.007814772233934899,
+          -0.006239337699765911
+        ]
+      },
+      {
+        "group": "near",
+        "radius": 0.01,
+        "x": [
+          -0.00868452106295915,
+          -0.004957730721511495
+        ]
+      },
+      {
+        "group": "near",
+        "radius": 0.01,
+        "x": [
+          -0.0020164901819678897,
+          -0.00979457846699015
+        ]
+      },
+      {
+        "group": "near",
+        "radius": 0.001,
+        "x": [
+          0.0009948494826892342,
+          0.00010136324182346837
+        ]
+      },
+      {
+        "group": "near",
+        "radius": 0.001,
+        "x": [
+          0.0006176510702274228,
+          -0.0007864522588478713
+        ]
+      },
+      {
+        "group": "near",
+        "radius": 0.001,
+        "x": [
+          -0.0007477761699156005,
+          -0.0006639509015780873
+        ]
+      },
+      {
+        "group": "near",
+        "radius": 0.001,
+        "x": [
+          -0.000968448558503214,
+          -0.00024921354203382855
+        ]
+      },
+      {
+        "group": "origin",
+        "x": [
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  "condition": "B_g098",
+  "measurement": {
+    "enabled": true,
+    "sigma": [
+      0.02,
+      0.02
+    ],
+    "training_seed": 71010,
+    "validation_seed": 81021,
+    "test_seed": 91021,
+    "validation_replicates": 3,
+    "test_replicates": 12
+  },
+  "baseline": "results_ddpg_td3/vdp/td3/10",
+  "process_noise": false,
+  "algorithm": "TD3"
+}

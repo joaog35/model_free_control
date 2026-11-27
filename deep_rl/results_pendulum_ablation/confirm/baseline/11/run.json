@@ -1,0 +1,208 @@
+{
+  "plant": {
+    "m": 1.0,
+    "l": 1.0,
+    "g": 9.81,
+    "b": 0.1,
+    "u_max": 2.0,
+    "dt": 0.02,
+    "T": 10.0,
+    "q_theta": 1.0,
+    "q_omega": 0.1,
+    "r": 0.01,
+    "gamma": 1.0
+  },
+  "td3": {
+    "gamma": 1.0,
+    "tau": 0.001,
+    "actor_lr": 3e-05,
+    "critic_lr": 0.001,
+    "critic_weight_decay": 0.0,
+    "batch_size": 64,
+    "replay_capacity": 1000000,
+    "policy_noise": 0.0,
+    "noise_clip": 0.5,
+    "policy_delay": 2,
+    "origin_radius": 0.0,
+    "noise_radius": 0.0,
+    "fixed_actor_bn": true,
+    "centered_actor": true,
+    "odd_actor": false,
+    "fixed_critic_scales": true
+  },
+  "seed": 11,
+  "budget": 100000,
+  "device": "cuda:0",
+  "hardware": "NVIDIA GeForce RTX 5090",
+  "torch_version": "2.12.1+cu130",
+  "validation": [
+    [
+      0.04,
+      -0.02
+    ],
+    [
+      -0.04,
+      0.02
+    ],
+    [
+      0.16,
+      0.04
+    ],
+    [
+      -0.16,
+      -0.04
+    ],
+    [
+      0.33,
+      -0.5
+    ],
+    [
+      -0.33,
+      0.5
+    ],
+    [
+      0.68,
+      -0.8
+    ],
+    [
+      -0.68,
+      0.8
+    ],
+    [
+      1.15,
+      0.0
+    ],
+    [
+      -1.15,
+      0.0
+    ],
+    [
+      1.92,
+      0.75
+    ],
+    [
+      -1.92,
+      -0.75
+    ],
+    [
+      2.65,
+      -0.25
+    ],
+    [
+      -2.65,
+      0.25
+    ],
+    [
+      3.12,
+      1.25
+    ],
+    [
+      -3.12,
+      -1.25
+    ],
+    [
+      2.85,
+      -3.2
+    ],
+    [
+      -2.85,
+      3.2
+    ],
+    [
+      0.65,
+      -2.4
+    ],
+    [
+      -0.65,
+      2.4
+    ]
+  ],
+  "test": [
+    [
+      0.1,
+      0.0
+    ],
+    [
+      -0.1,
+      0.0
+    ],
+    [
+      0.5,
+      0.0
+    ],
+    [
+      -0.5,
+      0.0
+    ],
+    [
+      1.5,
+      0.0
+    ],
+    [
+      -1.5,
+      0.0
+    ],
+    [
+      3.041592653589793,
+      0.0
+    ],
+    [
+      -3.041592653589793,
+      0.0
+    ],
+    [
+      0.15,
+      -0.35
+    ],
+    [
+      -0.15,
+      0.35
+    ],
+    [
+      0.5,
+      -1.5
+    ],
+    [
+      -0.5,
+      1.5
+    ],
+    [
+      1.5,
+      1.0
+    ],
+    [
+      -1.5,
+      -1.0
+    ],
+    [
+      2.65,
+      -3.5
+    ],
+    [
+      -2.65,
+      3.5
+    ]
+  ],
+  "source": "results_td3_optimality/slow/11/run.json",
+  "steps_per_block": 500,
+  "random_steps": 1000,
+  "learning_starts": 1000,
+  "exploration": "ou",
+  "ou_sigma": 0.5,
+  "ou_theta": 0.15,
+  "ou_dt": 1.0,
+  "reset_theta": [
+    -3.141592653589793,
+    3.141592653589793
+  ],
+  "reset_omega": [
+    -2.0,
+    2.0
+  ],
+  "reward_scale": 1.0,
+  "validation_interval": 10000,
+  "horizon": "stationary",
+  "terminal_cost": 0.0,
+  "selection": "minimum deterministic mean validation cost at T",
+  "variant": {}
+}

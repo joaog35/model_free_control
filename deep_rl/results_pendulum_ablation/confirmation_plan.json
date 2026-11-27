@@ -1,0 +1,14 @@
+{
+  "variants": [
+    "baseline",
+    "tau_fast",
+    "rates"
+  ],
+  "seeds": [
+    10,
+    11,
+    12
+  ],
+  "selection": "two lowest mean validation costs among screen variants",
+  "confirmation_rule": "at least 2 paired seed gains and at least 1% mean gain over baseline"
+}

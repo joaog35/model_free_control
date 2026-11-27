@@ -1,0 +1,225 @@
+{
+  "variant": "tau_fast",
+  "selected": {
+    "variant": "tau_fast",
+    "seed": 12,
+    "checkpoint": "deep_rl/results_pendulum_ablation/confirm/tau_fast/12/best.pt",
+    "best_step": 50000,
+    "cost": 7.839934166207671,
+    "stabilization": 1.0,
+    "worst": 23.504843735633518,
+    "near_limit": 0.1597,
+    "mirror_gap": 0.7518657281094725,
+    "transitions": 100000,
+    "updates": 99001,
+    "elapsed_s": 191.15588422698784
+  },
+  "seeds": [
+    {
+      "variant": "tau_fast",
+      "seed": 10,
+      "checkpoint": "deep_rl/results_pendulum_ablation/screen/tau_fast/10/best.pt",
+      "best_step": 90000,
+      "cost": 11.079607007651912,
+      "stabilization": 0.85,
+      "worst": 39.963519792357836,
+      "near_limit": 0.23739999999999997,
+      "mirror_gap": 3.1750769226417774,
+      "transitions": 100000,
+      "updates": 99001,
+      "elapsed_s": 190.15695435897214
+    },
+    {
+      "variant": "tau_fast",
+      "seed": 11,
+      "checkpoint": "deep_rl/results_pendulum_ablation/confirm/tau_fast/11/best.pt",
+      "best_step": 80000,
+      "cost": 12.94820367755241,
+      "stabilization": 0.8,
+      "worst": 39.96348006297698,
+      "near_limit": 0.27749999999999997,
+      "mirror_gap": 1.9163376721097578,
+      "transitions": 100000,
+      "updates": 99001,
+      "elapsed_s": 189.68808457400883
+    },
+    {
+      "variant": "tau_fast",
+      "seed": 12,
+      "checkpoint": "deep_rl/results_pendulum_ablation/confirm/tau_fast/12/best.pt",
+      "best_step": 50000,
+      "cost": 7.839934166207671,
+      "stabilization": 1.0,
+      "worst": 23.504843735633518,
+      "near_limit": 0.1597,
+      "mirror_gap": 0.7518657281094725,
+      "transitions": 100000,
+      "updates": 99001,
+      "elapsed_s": 191.15588422698784
+    }
+  ],
+  "mean_validation": {
+    "baseline": 16.78757374440553,
+    "tau_fast": 10.62258161713733,
+    "rates": 13.488424427892312
+  },
+  "std_validation": {
+    "baseline": 1.0238317050162709,
+    "tau_fast": 2.584619605631515,
+    "rates": 2.098076848186449
+  },
+  "original": "/home/joaog35/model_free_control/deep_rl/results_pendulum/seed11/best.pt",
+  "eligible": [
+    "tau_fast",
+    "rates"
+  ],
+  "budget": 100000,
+  "validation": [
+    [
+      0.04,
+      -0.02
+    ],
+    [
+      -0.04,
+      0.02
+    ],
+    [
+      0.16,
+      0.04
+    ],
+    [
+      -0.16,
+      -0.04
+    ],
+    [
+      0.33,
+      -0.5
+    ],
+    [
+      -0.33,
+      0.5
+    ],
+    [
+      0.68,
+      -0.8
+    ],
+    [
+      -0.68,
+      0.8
+    ],
+    [
+      1.15,
+      0.0
+    ],
+    [
+      -1.15,
+      0.0
+    ],
+    [
+      1.92,
+      0.75
+    ],
+    [
+      -1.92,
+      -0.75
+    ],
+    [
+      2.65,
+      -0.25
+    ],
+    [
+      -2.65,
+      0.25
+    ],
+    [
+      3.12,
+      1.25
+    ],
+    [
+      -3.12,
+      -1.25
+    ],
+    [
+      2.85,
+      -3.2
+    ],
+    [
+      -2.85,
+      3.2
+    ],
+    [
+      0.65,
+      -2.4
+    ],
+    [
+      -0.65,
+      2.4
+    ]
+  ],
+  "test": [
+    [
+      2.65,
+      -3.5
+    ],
+    [
+      -2.65,
+      3.5
+    ],
+    [
+      0.085,
+      0.1
+    ],
+    [
+      -0.085,
+      -0.1
+    ],
+    [
+      0.24,
+      -0.38
+    ],
+    [
+      -0.24,
+      0.38
+    ],
+    [
+      0.85,
+      -0.64
+    ],
+    [
+      -0.85,
+      0.64
+    ],
+    [
+      1.8,
+      0.25
+    ],
+    [
+      -1.8,
+      -0.25
+    ],
+    [
+      2.37,
+      -2.0
+    ],
+    [
+      -2.37,
+      2.0
+    ],
+    [
+      2.99,
+      0.12
+    ],
+    [
+      -2.99,
+      -0.12
+    ],
+    [
+      1.15,
+      2.3
+    ],
+    [
+      -1.15,
+      -2.3
+    ]
+  ]
+}
