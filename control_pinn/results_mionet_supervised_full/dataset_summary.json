@@ -1,0 +1,3514 @@
+{
+  "signature": "31a9fcb50991eff56956449e7d2bd509684ba8ecfe01597e3192186ff198acfd",
+  "cases": [
+    {
+      "case_id": 0,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 1.3822276656583199e-14,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.12224312049589536,
+        0.15789442324749114,
+        0.19024894065470238
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_modes": [
+        -0.059536874525319416,
+        0.129104645308332,
+        -0.08723654877916494
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 1,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 5.551115123125783e-14,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.50808268531719,
+        0.10620414499616715
+      ],
+      "initial_mode_numbers": [
+        1,
+        2
+      ],
+      "reference_modes": [
+        0.3936268201827362,
+        0.0026816958578626815,
+        -0.030932613499192588
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 2,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 6.63358257213531e-15,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.9039934272302548,
+        -0.14313926621638035,
+        0.1642533646155585
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_modes": [
+        0.19065280722049205,
+        -0.1485237513681586
+      ],
+      "reference_mode_numbers": [
+        1,
+        2
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 3,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 1.6653345369377348e-16,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.11354611844613949,
+        0.07863586279049795,
+        -0.015407175983584362
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        5
+      ],
+      "reference_modes": [
+        -0.1895806021127298,
+        0.09164601553004598
+      ],
+      "reference_mode_numbers": [
+        1,
+        2
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 4,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 1.3100631690576847e-14,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.4761421527182206,
+        -0.39769253268843435,
+        0.015831495478763807,
+        0.08314998036829602
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "reference_modes": [
+        -0.3631744511241987,
+        -0.0980171450944857,
+        -0.06096648572182009
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 5,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 3.084033028954991e-12,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.9572210268103534,
+        -0.26312469372523184,
+        -0.11879219080187103
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_modes": [
+        -0.05255590607259142,
+        0.16719253535598394,
+        -0.02597485698831635
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 6,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 1.3877787807814457e-16,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.5007548766696355,
+        0.1695164884775655,
+        -0.0474415166172894,
+        -0.06585292872071041
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "reference_modes": [
+        0.1032479777600509,
+        0.10575569714953792,
+        -0.01640710161038572
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 7,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 2.992051051364797e-13,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.582614324366248,
+        0.3169111934806914,
+        -0.044134608512453655
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        5
+      ],
+      "reference_modes": [
+        0.5831956056082043,
+        0.017179558324561528,
+        -0.03185389628719547
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 8,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 2.0028423364237824e-13,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.6522011556941716,
+        0.28557517756908624,
+        0.052935273019626194
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        5
+      ],
+      "reference_modes": [
+        0.5557525064447068,
+        -0.14510978013711476
+      ],
+      "reference_mode_numbers": [
+        1,
+        2
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 9,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 2.4980018054066022e-14,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.4954764286277318,
+        -0.0010570960995212597
+      ],
+      "initial_mode_numbers": [
+        1,
+        2
+      ],
+      "reference_modes": [
+        -0.5853605812496876,
+        0.09587183896795404,
+        -0.053781025932927246
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 10,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 1.9584334154387761e-13,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.8918768128156294,
+        0.2712087568145617,
+        -0.057787824865470266,
+        -0.0012022812659599202
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "reference_modes": [
+        0.5985316324630349,
+        -0.11264547097366787,
+        -0.04972825449943441
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 11,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 4.440892098500626e-16,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.034387901979382685,
+        -0.1897615704612795,
+        0.034761186390027676
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_modes": [
+        0.26570996743657604,
+        0.159899691350666,
+        0.09202319952818816
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 12,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 1.1102230246251565e-16,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.004896980909253834,
+        0.05834224150585393,
+        0.19411707788140364
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_modes": [
+        0.08504418394381763,
+        -0.07265216163172661
+      ],
+      "reference_mode_numbers": [
+        1,
+        2
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 13,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 2.220446049250313e-16,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.04656529095709083,
+        0.18818971230623627
+      ],
+      "initial_mode_numbers": [
+        1,
+        2
+      ],
+      "reference_modes": [
+        0.20132667685616035,
+        0.019994931726745657,
+        -0.07594385035002159
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 14,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 1.2545520178264269e-14,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.13020714455801352,
+        -0.0814042299794715,
+        -0.15612533086032598,
+        0.06465375315718186
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "reference_modes": [
+        -0.4583936204143938,
+        -0.1958127522565093,
+        -0.04441868256137247
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 15,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 5.662137425588298e-15,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.5084769822317714,
+        0.264062222465677,
+        -0.08749923500723322
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        5
+      ],
+      "reference_modes": [
+        -0.474222166975804,
+        -0.11285424266539734,
+        -0.016934050965067837
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 16,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 9.670042544485113e-14,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.4537769700510841,
+        -0.17329465882219824,
+        0.08874342114163858,
+        0.0684122937750409
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "reference_modes": [
+        -0.1623849703591823,
+        0.10310595187097149,
+        -0.028216123362894238
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 17,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 1.887379141862766e-15,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.28055876695145465,
+        0.08773015728883948,
+        0.17903726806529208,
+        -0.03236742921866749
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "reference_modes": [
+        0.5295455964002737,
+        -0.014735638103598347
+      ],
+      "reference_mode_numbers": [
+        1,
+        2
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 18,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 4.440892098500626e-16,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.4342676486306445,
+        -0.20637585303332245,
+        -0.1414046061476309,
+        0.028310320821403057
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "reference_modes": [
+        0.5774648720567251,
+        -0.07511238753899958
+      ],
+      "reference_mode_numbers": [
+        1,
+        2
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 19,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 1.6292522886374172e-13,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.9547298186819477,
+        0.16297061712871896,
+        -0.17196589699632467
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_modes": [
+        0.4644258912463036,
+        0.12894468597328823,
+        -0.015161801011822337
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 20,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 1.6653345369377348e-16,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.19720337998404625,
+        0.17122289089242382,
+        -0.16204396478299601
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_modes": [
+        0.0706491241725069,
+        0.19564355069723577,
+        0.04902433223284944
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 21,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 1.659783421814609e-14,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.5486067662342997,
+        0.14770159700883545,
+        -0.1263368670477269
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_modes": [
+        -0.279529943170957,
+        -0.18924315398651814,
+        -0.044857114228740724
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 22,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 2.1918050707725456e-11,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.6583042748209222,
+        0.11707684711775301,
+        -0.15023799397113713
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_modes": [
+        -0.056264883608270866,
+        0.0317537476117668,
+        0.08967331135713882
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 23,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 7.001843549403475e-12,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.3788869006319946,
+        -0.25562880852169406,
+        0.09257011618379568
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_modes": [
+        0.5883362956206263,
+        -0.010137974551279794,
+        -0.057538076314928716
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 24,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 2.220446049250313e-16,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.3040336703553066,
+        0.12493088169460298
+      ],
+      "initial_mode_numbers": [
+        1,
+        2
+      ],
+      "reference_modes": [
+        -0.1865340295701413,
+        0.16690440008088242,
+        -0.07967603823341181
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 25,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 5.384581669432009e-15,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.5522800475604928,
+        -0.12092109721443745,
+        -0.09867822596826047,
+        0.03953673990565118
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "reference_modes": [
+        0.018411042044966353,
+        0.14969783706749457,
+        0.032097124436733515
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 26,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 5.773159728050814e-15,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.8806849584413887,
+        0.07526490991108847,
+        -0.12108490960584661,
+        -0.02891400637676432
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "reference_modes": [
+        -0.26835201336564213,
+        -0.1333829306988112
+      ],
+      "reference_mode_numbers": [
+        1,
+        2
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 27,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 3.83026943495679e-15,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.19795358101054528,
+        -0.20419063882836133,
+        0.045277275442360765
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        5
+      ],
+      "reference_modes": [
+        -0.24462012635700386,
+        0.15344786561219104,
+        0.03649214935063777
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 28,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 1.0960121699099545e-12,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.8083584219150488,
+        -0.2941581582909402,
+        -0.16887603377409277
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_modes": [
+        0.5734535677314551,
+        0.009000215171294373,
+        -0.0245581903293403
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 29,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 7.771561172376096e-16,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.4024782204279094,
+        -0.08704700159303946,
+        -0.04882113562873305,
+        0.0698155095040972
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "reference_modes": [
+        -0.141844142264831,
+        -0.17369225768755633
+      ],
+      "reference_mode_numbers": [
+        1,
+        2
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 30,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 1.942890293094024e-16,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.5880987460897742,
+        -0.10950119364269373,
+        0.10194869004200796,
+        -0.06802190822061502
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "reference_modes": [
+        0.1138220516476034,
+        -0.0901843947990348,
+        0.08758250485277766
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 31,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 2.2370993946196904e-13,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.04986221022629489,
+        0.35251752787374735,
+        -0.1373328119818146
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_modes": [
+        0.28532816699864594,
+        -0.14183758786145684,
+        0.0036822860985965267
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 32,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 5.078160114635466e-13,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.6336237410510519,
+        -0.381654976986638,
+        -0.17099204028842174
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_modes": [
+        -0.43844062539662776,
+        0.17666030752644246,
+        -0.05561188341909806
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 33,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 1.3384848784880887e-12,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.5713334615648542,
+        -0.3618939550156828,
+        -0.08942074974257525
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_modes": [
+        0.2583325093356945,
+        0.1309618362244533,
+        -0.00543560760290733
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 34,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 7.771561172376096e-16,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.2114093480877779,
+        -0.135509205085112,
+        0.09570437334615575
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        5
+      ],
+      "reference_modes": [
+        0.47296415410169346,
+        -0.14189387902453868
+      ],
+      "reference_mode_numbers": [
+        1,
+        2
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 35,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 8.091027847711985e-13,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.9770917366573553,
+        0.059284110977304016,
+        0.12468241100952099
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_modes": [
+        0.06329583065435174,
+        0.19189221315179833,
+        -0.04167024739377534
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 36,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 1.4280243654241076e-13,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.564776853170623,
+        -0.23520896624103538,
+        -0.04541892812355458
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_modes": [
+        -0.17937033633578975,
+        -0.15217719019862785,
+        -0.057193139909960826
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 37,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 1.0442791076314961e-10,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.7287636858524669,
+        -0.11357134326257862
+      ],
+      "initial_mode_numbers": [
+        1,
+        2
+      ],
+      "reference_modes": [
+        0.44370821447921893,
+        -0.10655929021630817,
+        -0.0785577881647003
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 38,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 1.2212453270876722e-15,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.3490826767412243,
+        0.08145901272935518,
+        -0.14052673356007184
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_modes": [
+        0.5663158346751048,
+        -0.14819478583098766
+      ],
+      "reference_mode_numbers": [
+        1,
+        2
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 39,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 4.996003610813204e-16,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.16579851331318296,
+        0.00011529990313052796,
+        -0.0794379124842021
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        5
+      ],
+      "reference_modes": [
+        0.5908904741965445,
+        -0.05653636370704218,
+        0.02484493962291008
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 40,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 4.658495811327157e-13,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.18575144343539507,
+        0.2382923527183175,
+        -0.08502088214138848
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_modes": [
+        0.43756879551137706,
+        -0.11618775619128106,
+        0.04861208190177266
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 41,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 9.71445146547012e-16,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.27647072455053157,
+        0.02274560357570854,
+        -0.12145355863598253
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_modes": [
+        -0.26509276381916225,
+        -0.16558657938544408,
+        -0.07118560103217704
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 42,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 2.717825964282383e-13,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.9375161136522299,
+        -0.05334556364280452,
+        -0.15210242684421815,
+        0.06426561199886635
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "reference_modes": [
+        -0.47896545746729313,
+        -0.04883199720136994,
+        -0.03789495814503579
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 43,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 5.0459636469213365e-14,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.02443452068720653,
+        0.08376887611092282,
+        0.06606632440210042
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_modes": [
+        -0.30353474983345463,
+        0.08654258127377712,
+        -0.09076133681230454
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 44,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 3.043121310497554e-13,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.22563270303770566,
+        0.014723720876603508,
+        -0.1105551465932365
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_modes": [
+        0.47518728860044523,
+        -0.1098242876900975,
+        0.026276499023774075
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 45,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 4.191091917959966e-14,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.8658155290352576,
+        -0.15480968383073368,
+        0.1038818036360582
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_modes": [
+        -0.0913646920982456,
+        -0.07854097686007543,
+        -0.018654663966470905
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 46,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 5.6538107529036097e-14,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.8944861451770216,
+        0.12605895092538932,
+        -0.028954608515496694
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        5
+      ],
+      "reference_modes": [
+        0.09091249996089856,
+        0.15821920283439284,
+        0.03645899708333189
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 47,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 2.7755575615628914e-16,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.09060476500141124,
+        -0.29562907439065794
+      ],
+      "initial_mode_numbers": [
+        1,
+        2
+      ],
+      "reference_modes": [
+        0.22223970051261677,
+        -0.19904586368358856,
+        -0.09062207377873506
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 48,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 4.2577052994374753e-14,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.8082678856386702,
+        -0.16005868328341083,
+        -0.06450498370050331,
+        0.09569172701209852
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "reference_modes": [
+        -0.4376384419413728,
+        0.16200197194681348
+      ],
+      "reference_mode_numbers": [
+        1,
+        2
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 49,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 6.661338147750939e-15,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.08389347624925181,
+        -0.2960689900219469,
+        -0.10397632188504202,
+        -0.042752735045646056
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "reference_modes": [
+        0.18362625389325427,
+        0.14353436168507488,
+        -0.015463611901864988
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 50,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 8.326672684688674e-17,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.024019066595646343,
+        -0.06099206447165029,
+        0.05790235589402898
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_modes": [
+        0.014182792954869572,
+        -0.09706171331151899,
+        0.05542788778782165
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 51,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 4.718447854656915e-15,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.11293047861805383,
+        -0.2952319838696214,
+        -0.02442748095487217
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        5
+      ],
+      "reference_modes": [
+        0.26039689480792627,
+        0.10964656964419434,
+        0.02228941625043275
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 52,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 6.938893903907228e-17,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.04473381726801806,
+        0.13228308983432535,
+        0.18896584612603723,
+        -0.06106003838643664
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "reference_modes": [
+        -0.005424790092428355,
+        0.09037222961173363
+      ],
+      "reference_mode_numbers": [
+        1,
+        2
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 53,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 1.6653345369377348e-15,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.5413508493472348,
+        -0.1251373427535068,
+        0.06483210492792502
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_modes": [
+        0.42832711072206286,
+        0.12387472560744123
+      ],
+      "reference_mode_numbers": [
+        1,
+        2
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 54,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 1.1102230246251565e-15,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.6133170425757348,
+        0.16956361597046987,
+        -0.04729157032006631
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_modes": [
+        0.26940808589740306,
+        -0.053332081333040654,
+        -0.03760250300413892
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 55,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 1.504352198367087e-14,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.34370237244596935,
+        -0.10882122532986721,
+        0.034449764301684255,
+        -0.06427218413637958
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "reference_modes": [
+        -0.05387634333267688,
+        0.02568984125877366,
+        -0.042965717855488375
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 56,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 8.326672684688674e-17,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.032032471085565284,
+        0.13309573506628347
+      ],
+      "initial_mode_numbers": [
+        1,
+        2
+      ],
+      "reference_modes": [
+        0.08276526038855414,
+        -0.0813082777906006,
+        -0.06593827198293858
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 57,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 7.037848082092069e-11,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.7238398225652407,
+        0.3011386311966584,
+        -0.11005435064825969,
+        -0.07179103310644766
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "reference_modes": [
+        0.5831499915840147,
+        -0.02027689518010653,
+        -0.004374693277368766
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 58,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 1.3877787807814457e-16,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.09244454083762865,
+        0.14678013920298005,
+        -0.018183787471533985
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_modes": [
+        0.04712169328596083,
+        -0.13115698420762892,
+        -0.0056997594145066915
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 59,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 2.4924506902834764e-14,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.12606648306951174,
+        0.25844462371430377,
+        0.16718654329093652
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_modes": [
+        -0.21716034127995582,
+        -0.14686322780318145,
+        -0.05508290974775259
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 60,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 5.828670879282072e-16,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.6353675040523279,
+        -0.1461097780054274,
+        -0.0522638530603224
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        5
+      ],
+      "reference_modes": [
+        0.14995719800794305,
+        -0.020582562936375254
+      ],
+      "reference_mode_numbers": [
+        1,
+        2
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 61,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 6.378231276471524e-12,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.4466820169893191,
+        -0.24723216410942792,
+        -0.021127568733630933
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        5
+      ],
+      "reference_modes": [
+        0.3847653127159485,
+        0.12967526403966767,
+        -0.095549853715947
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 62,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 1.3350431871117507e-14,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.9461927224674602,
+        0.25515185735103574,
+        0.01363745195587368
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_modes": [
+        -0.1621983155810458,
+        0.09693937719824985,
+        -0.06655940802064104
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 63,
+      "split": "train",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 6.750155989720952e-14,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.10544481002525896,
+        -0.23432605843160453,
+        0.07859161563536327
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        5
+      ],
+      "reference_modes": [
+        0.4882122676309185,
+        -0.1434850359469705,
+        0.051666516301100945
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 64,
+      "split": "validation",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 7.486788966559743e-13,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.3398894454036556,
+        0.11072946550826246,
+        -0.14415331353258076
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_modes": [
+        0.44101545973502543,
+        -0.013934995913735287,
+        -0.010416327185270788
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 65,
+      "split": "validation",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 2.220446049250313e-16,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.034277820748676024,
+        0.015133053519447714,
+        -0.15811671393667784,
+        0.06670529797008981
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "reference_modes": [
+        -0.028435339648886115,
+        0.11870253257520003,
+        0.09873740247381216
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 66,
+      "split": "validation",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 3.4133251780588125e-11,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.41499131432363345,
+        -0.29500078385499295,
+        0.02818077897883317,
+        -0.06178364524967772
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "reference_modes": [
+        -0.5820702117120977,
+        0.06659076842581674,
+        0.07070881788782654
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 67,
+      "split": "validation",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 1.7486012637846216e-15,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.19040132605702031,
+        -0.07671872455449791,
+        0.10745716709830994,
+        0.02337055199561286
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "reference_modes": [
+        0.10565088609874163,
+        -0.03446717488572609,
+        -0.04557841613052654
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 68,
+      "split": "validation",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 1.1102230246251565e-16,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.2196960697383623,
+        0.0947518382964806,
+        0.048383698007777254
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_modes": [
+        -0.09884694272383543,
+        0.08483857961990093,
+        0.02202498078183064
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 69,
+      "split": "validation",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 4.7444548290087596e-12,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.8811504352940123,
+        0.29320744698974677,
+        -0.07074915179154881
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_modes": [
+        -0.10494097496699945,
+        -0.1598042473022001,
+        -0.02964491851923752
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 70,
+      "split": "validation",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 1.0130785099704553e-15,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.8164879826752538,
+        0.21503364935030722,
+        -0.09844829795826948
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_modes": [
+        -0.0513343650862782,
+        -0.07357353079262233,
+        -0.002216630925502769
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 71,
+      "split": "validation",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 1.0336176359260207e-13,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.47005499994904554,
+        0.17085117444306985,
+        0.14946592499098482,
+        -0.08444180040963888
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "reference_modes": [
+        -0.5244121216037433,
+        -0.06787553032957402,
+        0.06106587058149554
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 72,
+      "split": "validation",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 1.4613976695443398e-11,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.5938410120948898,
+        -0.0665948884800141,
+        -0.0628613170166756,
+        0.03325738336847511
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "reference_modes": [
+        0.5659633782931811,
+        -0.13208914736779193,
+        -0.06599783381460714
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 73,
+      "split": "validation",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 1.672495475446567e-12,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.8608911385031961,
+        -0.37062674612690333,
+        -0.025414267247389877
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_modes": [
+        0.19727144468155378,
+        0.1481734315574672,
+        0.03490934701972437
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 74,
+      "split": "validation",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 5.551115123125783e-16,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.4049640869092743,
+        -0.3662161121993605,
+        0.0017915042047028373,
+        0.01780699024114303
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "reference_modes": [
+        0.17433424238493567,
+        -0.09409875900306552,
+        0.03107111349095229
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 75,
+      "split": "validation",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 8.881784197001252e-16,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.3137984075305169,
+        -0.22078594614767566,
+        0.06023197593176716,
+        0.03614456752084605
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "reference_modes": [
+        0.18144637192263524,
+        -0.026439308779938026
+      ],
+      "reference_mode_numbers": [
+        1,
+        2
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 76,
+      "split": "test",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 1.3042344981784026e-13,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.9032686472596543,
+        -0.1270834966963431,
+        -0.07496905614657398,
+        0.07367068332384882
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "reference_modes": [
+        -0.20726774924387426,
+        0.08111005946067712,
+        -0.020462954823622773
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 77,
+      "split": "test",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 2.0076995621565175e-11,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.4793488569077087,
+        0.31335479385178244,
+        0.007112043371884591
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_modes": [
+        -0.288814431896294,
+        -0.1900378598786302,
+        -0.0817580583431079
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 78,
+      "split": "test",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 9.71445146547012e-15,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.7012992180685491,
+        -0.010842333065146037,
+        0.10058520846419283
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_modes": [
+        0.4047480315591222,
+        -0.07581332271231617,
+        0.05870829682610859
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 79,
+      "split": "test",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 2.9909408283401717e-13,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.7349003168901462,
+        0.15654905424367138,
+        -0.1464416951425389,
+        0.01013894154136219
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "reference_modes": [
+        0.30525697176594935,
+        -0.11300687167592441,
+        -0.020585164649101803
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 80,
+      "split": "test",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 2.7755575615628914e-15,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.8107248845054056,
+        0.1614767136884636
+      ],
+      "initial_mode_numbers": [
+        1,
+        2
+      ],
+      "reference_modes": [
+        0.2917671643488391,
+        0.01985129279319736,
+        0.01418295674356565
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 81,
+      "split": "test",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 4.440892098500626e-16,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.7960366830400307,
+        0.09861179602751163,
+        0.06861894989547357,
+        -0.0013840820112955149
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "reference_modes": [
+        0.555162498900139,
+        0.13584259982689662,
+        0.005630061196387287
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 82,
+      "split": "test",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 2.0816681711721685e-16,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.8801130464164606,
+        -0.17747319568005582,
+        -0.11631696356459381,
+        -0.03879061524526122
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "reference_modes": [
+        -0.019900808382523838,
+        -0.051100516917067657
+      ],
+      "reference_mode_numbers": [
+        1,
+        2
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 83,
+      "split": "test",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 7.947753566384108e-12,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.6984535843654767,
+        0.038511734962324407,
+        -0.19719632768751347
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_modes": [
+        0.42509088446078025,
+        -0.11176567449312787,
+        0.07487435990542915
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 84,
+      "split": "test",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 2.6237384487259874e-10,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.4415382762355575,
+        -0.2002281851985357,
+        0.18914487914401829,
+        0.040032915765402605
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "reference_modes": [
+        0.36260503048694304,
+        0.13665978025262743,
+        -0.023881882406253774
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 85,
+      "split": "test",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 7.366329768387914e-14,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.9899605901171045,
+        0.10688896360707634,
+        0.028363135795252348
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_modes": [
+        -0.5268402866886802,
+        0.08114491445682737,
+        -0.03599096508134103
+      ],
+      "reference_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 86,
+      "split": "test",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 2.7200464103316335e-15,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.7675772146747855,
+        0.19082506129391286,
+        -0.15602571993887887
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reference_modes": [
+        0.2578680956214725,
+        0.0486844044506245
+      ],
+      "reference_mode_numbers": [
+        1,
+        2
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 87,
+      "split": "test",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 2.2133961330439433e-12,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.6776937503576035,
+        -0.3935142860182972,
+        -0.05150130816431406
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        4
+      ],
+      "reference_modes": [
+        -0.43953547643202295,
+        0.03732595740606842
+      ],
+      "reference_mode_numbers": [
+        1,
+        2
+      ],
+      "reference_frequencies": [
+        0.0,
+        0.0
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        1.5707963267948966
+      ]
+    },
+    {
+      "case_id": 88,
+      "split": "frozen",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 9.579426141215208e-11,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.8
+      ],
+      "initial_mode_numbers": [
+        3
+      ],
+      "reference_modes": [
+        0.3,
+        0.1
+      ],
+      "reference_mode_numbers": [
+        1,
+        2
+      ],
+      "reference_frequencies": [],
+      "reference_phases": [
+        1.5707963267948966,
+        0.4
+      ]
+    },
+    {
+      "case_id": 89,
+      "split": "frozen",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 2.220446049250313e-16,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.13530059584338483,
+        -0.0376499884735737,
+        -0.19184515951741063,
+        0.03425856344185546
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "reference_modes": [
+        0.3,
+        0.1
+      ],
+      "reference_mode_numbers": [
+        1,
+        2
+      ],
+      "reference_frequencies": [],
+      "reference_phases": [
+        1.5707963267948966,
+        0.4
+      ]
+    },
+    {
+      "case_id": 90,
+      "split": "frozen",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 6.77213840560853e-12,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.9421295895427033,
+        0.196940320741393,
+        -0.1763779073161278,
+        -0.016230374899226824
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "reference_modes": [
+        0.3,
+        0.1
+      ],
+      "reference_mode_numbers": [
+        1,
+        2
+      ],
+      "reference_frequencies": [],
+      "reference_phases": [
+        1.5707963267948966,
+        0.4
+      ]
+    },
+    {
+      "case_id": 91,
+      "split": "legacy",
+      "iterations": 3,
+      "source": "archived_ipopt",
+      "dynamics_residual": 9.429462766163965e-11,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.8
+      ],
+      "initial_mode_numbers": [
+        3
+      ],
+      "reference_modes": [
+        0.3,
+        0.1
+      ],
+      "reference_mode_numbers": [
+        1,
+        2
+      ],
+      "reference_frequencies": [
+        0,
+        1
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        0.4
+      ]
+    },
+    {
+      "case_id": 92,
+      "split": "legacy",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 3.3306690738754696e-16,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        0.13530059584338483,
+        -0.0376499884735737,
+        -0.19184515951741063,
+        0.03425856344185546
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "reference_modes": [
+        0.3,
+        0.1
+      ],
+      "reference_mode_numbers": [
+        1,
+        2
+      ],
+      "reference_frequencies": [
+        0,
+        1
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        0.4
+      ]
+    },
+    {
+      "case_id": 93,
+      "split": "legacy",
+      "iterations": 3,
+      "source": "ipopt",
+      "dynamics_residual": 3.840150419875954e-12,
+      "bound_violation": 0.0,
+      "initial_modes": [
+        -0.9421295895427033,
+        0.196940320741393,
+        -0.1763779073161278,
+        -0.016230374899226824
+      ],
+      "initial_mode_numbers": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "reference_modes": [
+        0.3,
+        0.1
+      ],
+      "reference_mode_numbers": [
+        1,
+        2
+      ],
+      "reference_frequencies": [
+        0,
+        1
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        0.4
+      ]
+    }
+  ]
+}

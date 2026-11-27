@@ -1,0 +1,17 @@
+[
+  {
+    "seed": 10,
+    "checkpoint": "pendulum/B_g098/td3/10/best.pt",
+    "sha256": "30aedb5d5605639ec3dab9da92868ee3cbccf621eae2b74b254c0cbeb60df53c"
+  },
+  {
+    "seed": 11,
+    "checkpoint": "pendulum/B_g098/td3/11/best.pt",
+    "sha256": "8614ca4b2ac38765fcd75de69b0af72e2eba77387cc658e2f5b7e1598c2a35e5"
+  },
+  {
+    "seed": 12,
+    "checkpoint": "pendulum/B_g098/td3/12/best.pt",
+    "sha256": "56de4bd3b7014320d11393de4d9a9331829e0c221b57bd9ca6111b8ce49ec567"
+  }
+]

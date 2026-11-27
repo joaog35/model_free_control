@@ -1,0 +1,18 @@
+{
+  "source": "/home/joaog35/model_free_control/deep_rl/results_ddpg_td3_measurement_noise",
+  "alphas": [
+    1.0,
+    0.8,
+    0.5,
+    0.2
+  ],
+  "seeds": [
+    10,
+    11,
+    12
+  ],
+  "initialization": "primeira proposta",
+  "workers": 6,
+  "architectures_frozen": true,
+  "exploration_noise": false
+}

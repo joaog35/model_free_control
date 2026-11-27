@@ -6,28 +6,23 @@ import matplotlib.pyplot as plt
 from train_ddpg import VanDerPolControlado
 
 def load_actor(checkpoint_path:str,action_limit: float, device,  use_target_actor = False):
-    ator = Ator(
-    dimensao_estado=2,
-    acao_minima = -action_limit,
-    acao_maxima = action_limit
-    ).to(device)
-
-    checkpoint = torch.load(
-    checkpoint_path,
-    map_location=device,
-    weights_only=True
-    )
-
-    ator.load_state_dict(checkpoint["ator_alvo"
-        if use_target_actor
-        else "ator"])
+    checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=True)
+    weights = checkpoint["ator_alvo" if use_target_actor else "ator"]
+    ator = Ator(weights["fc1.weight"].shape[1], -action_limit, action_limit).to(device)
+    ator.load_state_dict(weights)
+    config = checkpoint.get("config", {})
+    ator.origin_radius = config.get("origin_radius", 0.0)
+    ator.centered_actor = config.get("centered_actor", False)
+    ator.odd_actor = config.get("odd_actor", False)
+    ator.fixed_actor_bn = config.get("fixed_actor_bn", False)
+    ator.collection_steps = checkpoint.get("metadata", {}).get("steps_per_episode")
 
     ator.eval()
 
     return ator
 
 @torch.no_grad()
-def controller(x, actor, u_min, u_max):
+def controller(x, actor, u_min, u_max, remaining=None):
     """
     x = [x1, x2]
     Returns u = mu(x | theta_mu)
@@ -35,11 +30,15 @@ def controller(x, actor, u_min, u_max):
 
     device = next(actor.parameters()).device
 
+    if getattr(getattr(actor, "fc1", None), "in_features", 2) == 3:
+        if remaining is None or not 0 <= remaining <= 1:
+            raise ValueError("A time-aware actor requires a normalized remaining time")
+        x = np.append(x, remaining)
     x_tensor = torch.as_tensor(
         x,
         dtype=torch.float32,
         device=device
-    ).reshape(1, 2)
+    ).reshape(1, -1)
 
     u_tensor = actor(x_tensor)
 
@@ -62,13 +61,13 @@ def run_vdp(
     lim_act: float = 4.0,
     gamma: float = .99,
     seed: int = 0,
-    path_csv: str | Path = "simul_vdp.csv"
+    path_csv: str | Path | None = "simul_vdp.csv"
 ) -> np.ndarray:
     """
     Simulate Van der Pol Oscilator.
 
-    Returns state data:
-        [time, x1, x2]
+    Returns state data [time, x1, x2, cost].
+    Pass path_csv=None to skip exporting the CSV and control plot.
     """
     if not 0.0 < gamma <= 1.0:
         raise ValueError("gamma must be in (0, 1].")
@@ -102,7 +101,10 @@ def run_vdp(
 
     cost = 0
 
-    device = next(actor.parameters()).device
+    timed = getattr(getattr(actor, "fc1", None), "in_features", 2) == 3
+    collection_steps = getattr(actor, "collection_steps", None)
+    if timed and (not collection_steps or num_step > collection_steps):
+        raise ValueError("Evaluation exceeds the time-aware policy's horizon")
 
     data[0] = [
         0.0,
@@ -112,31 +114,8 @@ def run_vdp(
     ]
 
     for k in range(num_step):
-        time = k * sys.dt
-
-        # Salva tempo e estado atual
-
-        if k == num_step:
-            break
-
-        x_tensor = torch.as_tensor(
-            x,
-            dtype=torch.float32,
-            device=device
-        ).unsqueeze(0)  # Shape: (1, 2)
-
-        # Calcula u = ator(x), sem ruído exploratório
-        with torch.no_grad():
-            u = actor(x_tensor).item()
-
-        # Saturação de segurança
-        u = float(
-            np.clip(
-                u,
-                -lim_act,
-                lim_act
-            )
-        )
+        remaining = 1 - k / collection_steps if timed else None
+        u = controller(x, actor, -lim_act, lim_act, remaining)
 
         # A classe espera a ação como array de dimensão 1
         u_array = np.array(
@@ -154,6 +133,9 @@ def run_vdp(
             x[1],
             cost
         ]
+    if path_csv is None:
+        return data
+
     path_csv = Path(path_csv)
 
     path_csv.parent.mkdir(

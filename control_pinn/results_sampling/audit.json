@@ -1,0 +1,11 @@
+{
+  "original_inputs_unchanged": true,
+  "metric_checks": {
+    "small/current": "split RMSEs reconstruct the total MSE on all partitions",
+    "small/initial": "split RMSEs reconstruct the total MSE on all partitions",
+    "small/adaptive": "split RMSEs reconstruct the total MSE on all partitions",
+    "full/current": "split RMSEs reconstruct the total MSE on all partitions",
+    "full/initial": "split RMSEs reconstruct the total MSE on all partitions",
+    "full/adaptive": "split RMSEs reconstruct the total MSE on all partitions"
+  }
+}

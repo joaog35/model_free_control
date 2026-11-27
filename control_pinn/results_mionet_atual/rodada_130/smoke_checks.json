@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "variants": [
+    "A",
+    "B",
+    "C"
+  ],
+  "steps": 2,
+  "epochs": 1,
+  "scalar_A_not_created": true,
+  "critic_pairs_B_C_verified": true
+}

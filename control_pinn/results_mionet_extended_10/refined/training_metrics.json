@@ -1,0 +1,457 @@
+{
+  "device": "cuda:0",
+  "epochs": 240,
+  "segment_steps": 24,
+  "history": [
+    {
+      "epoch": 0,
+      "objective": null,
+      "validation_mse": 5.384304087452522e-05,
+      "validation_loss": 5.384304087452522e-05,
+      "validation_cost": 0.2807572955597827,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.07203920195266544
+    },
+    {
+      "epoch": 5,
+      "objective": 0.20659573028473746,
+      "validation_mse": 7.257744465953052e-05,
+      "validation_loss": 7.257744465953052e-05,
+      "validation_cost": 0.32974923863576194,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.12103114502864468
+    },
+    {
+      "epoch": 10,
+      "objective": 0.18957465098048493,
+      "validation_mse": 5.778540361583049e-05,
+      "validation_loss": 5.778540361583049e-05,
+      "validation_cost": 0.29159665417078345,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.08287856056366619
+    },
+    {
+      "epoch": 15,
+      "objective": 0.1901565245856998,
+      "validation_mse": 5.049763880205821e-05,
+      "validation_loss": 5.049763880205821e-05,
+      "validation_cost": 0.2748043185700887,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.06608622496297145
+    },
+    {
+      "epoch": 20,
+      "objective": 0.1883811168182569,
+      "validation_mse": 5.2181292518791755e-05,
+      "validation_loss": 5.2181292518791755e-05,
+      "validation_cost": 0.26783799566873046,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.05911990206161321
+    },
+    {
+      "epoch": 25,
+      "objective": 0.1899140713584656,
+      "validation_mse": 5.2100988433458616e-05,
+      "validation_loss": 5.2100988433458616e-05,
+      "validation_cost": 0.29019584465118586,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.08147775104406857
+    },
+    {
+      "epoch": 30,
+      "objective": 0.19279716866348776,
+      "validation_mse": 5.712898598493937e-05,
+      "validation_loss": 5.712898598493937e-05,
+      "validation_cost": 0.2623516342315306,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.05363354062441331
+    },
+    {
+      "epoch": 35,
+      "objective": 0.19211497175725473,
+      "validation_mse": 5.504535516907113e-05,
+      "validation_loss": 5.504535516907113e-05,
+      "validation_cost": 0.2745386852113199,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.06582059160420267
+    },
+    {
+      "epoch": 40,
+      "objective": 0.19168273932247645,
+      "validation_mse": 5.122683277656476e-05,
+      "validation_loss": 5.122683277656476e-05,
+      "validation_cost": 0.272568943234558,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.06385084962744074
+    },
+    {
+      "epoch": 45,
+      "objective": 0.18846298015335974,
+      "validation_mse": 5.0480531042247466e-05,
+      "validation_loss": 5.0480531042247466e-05,
+      "validation_cost": 0.2635984081121921,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.05488031450507482
+    },
+    {
+      "epoch": 50,
+      "objective": 0.1908375558526235,
+      "validation_mse": 5.121105146968499e-05,
+      "validation_loss": 5.121105146968499e-05,
+      "validation_cost": 0.2605436786976816,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.05182558509056434
+    },
+    {
+      "epoch": 55,
+      "objective": 0.1907441335742672,
+      "validation_mse": 5.341054968526876e-05,
+      "validation_loss": 5.341054968526876e-05,
+      "validation_cost": 0.26175764227428544,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.05303954866716822
+    },
+    {
+      "epoch": 60,
+      "objective": 0.18778539560484508,
+      "validation_mse": 5.4584894890540886e-05,
+      "validation_loss": 5.4584894890540886e-05,
+      "validation_cost": 0.2651531073865847,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.05643501377946748
+    },
+    {
+      "epoch": 65,
+      "objective": 0.1885375740671204,
+      "validation_mse": 5.334717417999553e-05,
+      "validation_loss": 5.334717417999553e-05,
+      "validation_cost": 0.26171063526875976,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.05299254166164251
+    },
+    {
+      "epoch": 70,
+      "objective": 0.18684175814438259,
+      "validation_mse": 5.2042121210578806e-05,
+      "validation_loss": 5.2042121210578806e-05,
+      "validation_cost": 0.25448571954165955,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.04576762593454233
+    },
+    {
+      "epoch": 75,
+      "objective": 0.18789747454675812,
+      "validation_mse": 5.2882140876699344e-05,
+      "validation_loss": 5.2882140876699344e-05,
+      "validation_cost": 0.25473459611036187,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.04601650250324461
+    },
+    {
+      "epoch": 80,
+      "objective": 0.18811327514699686,
+      "validation_mse": 5.4305783876963864e-05,
+      "validation_loss": 5.4305783876963864e-05,
+      "validation_cost": 0.26069444696052335,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.05197635335340612
+    },
+    {
+      "epoch": 85,
+      "objective": 0.1879430884509834,
+      "validation_mse": 5.278846762114029e-05,
+      "validation_loss": 5.278846762114029e-05,
+      "validation_cost": 0.26083436227173573,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.05211626866461848
+    },
+    {
+      "epoch": 90,
+      "objective": 0.1878640938015323,
+      "validation_mse": 5.2865204462330506e-05,
+      "validation_loss": 5.2865204462330506e-05,
+      "validation_cost": 0.26201367385125035,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.053295580244133084
+    },
+    {
+      "epoch": 95,
+      "objective": 0.18708639268701088,
+      "validation_mse": 5.2157652163153635e-05,
+      "validation_loss": 5.2157652163153635e-05,
+      "validation_cost": 0.2576490106823329,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.04893091707521569
+    },
+    {
+      "epoch": 100,
+      "objective": 0.18785831248379664,
+      "validation_mse": 5.126522705013923e-05,
+      "validation_loss": 5.126522705013923e-05,
+      "validation_cost": 0.2508532572358712,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.04213516362875397
+    },
+    {
+      "epoch": 105,
+      "objective": 0.18773746874750913,
+      "validation_mse": 5.410908465945925e-05,
+      "validation_loss": 5.410908465945925e-05,
+      "validation_cost": 0.2564464493279459,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.04772835572082869
+    },
+    {
+      "epoch": 110,
+      "objective": 0.1897251971182849,
+      "validation_mse": 5.206772055302669e-05,
+      "validation_loss": 5.206772055302669e-05,
+      "validation_cost": 0.2502000746619048,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.04148198105478756
+    },
+    {
+      "epoch": 115,
+      "objective": 0.18872714870245397,
+      "validation_mse": 5.206025776166573e-05,
+      "validation_loss": 5.206025776166573e-05,
+      "validation_cost": 0.2534071777023403,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.04468908409522303
+    },
+    {
+      "epoch": 120,
+      "objective": 0.18919772949115915,
+      "validation_mse": 5.430099033974229e-05,
+      "validation_loss": 5.430099033974229e-05,
+      "validation_cost": 0.25814097966578403,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.04942288605866681
+    },
+    {
+      "epoch": 125,
+      "objective": 0.18942460541330808,
+      "validation_mse": 5.481105922026537e-05,
+      "validation_loss": 5.481105922026537e-05,
+      "validation_cost": 0.2526475521019705,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.043929458494853225
+    },
+    {
+      "epoch": 130,
+      "objective": 0.19118155969861775,
+      "validation_mse": 5.262133866414076e-05,
+      "validation_loss": 5.262133866414076e-05,
+      "validation_cost": 0.25990550486160857,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.05118741125449134
+    },
+    {
+      "epoch": 135,
+      "objective": 0.18675906750486607,
+      "validation_mse": 5.1574149102302734e-05,
+      "validation_loss": 5.1574149102302734e-05,
+      "validation_cost": 0.254658111342493,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.04594001773537575
+    },
+    {
+      "epoch": 140,
+      "objective": 0.1869887033991376,
+      "validation_mse": 5.1829945193860254e-05,
+      "validation_loss": 5.1829945193860254e-05,
+      "validation_cost": 0.25293789401706385,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.044219800409946566
+    },
+    {
+      "epoch": 145,
+      "objective": 0.1863553923463062,
+      "validation_mse": 5.23659216251293e-05,
+      "validation_loss": 5.23659216251293e-05,
+      "validation_cost": 0.25512984221895135,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.04641174861183413
+    },
+    {
+      "epoch": 150,
+      "objective": 0.18679770944567328,
+      "validation_mse": 5.2801854885975844e-05,
+      "validation_loss": 5.2801854885975844e-05,
+      "validation_cost": 0.2517249464612118,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.043006852854094564
+    },
+    {
+      "epoch": 155,
+      "objective": 0.18726206258291683,
+      "validation_mse": 5.189697469906485e-05,
+      "validation_loss": 5.189697469906485e-05,
+      "validation_cost": 0.249450054653217,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.040731961046099774
+    },
+    {
+      "epoch": 160,
+      "objective": 0.18724603644077395,
+      "validation_mse": 5.207541320851348e-05,
+      "validation_loss": 5.207541320851348e-05,
+      "validation_cost": 0.25904636988370866,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.05032827627659143
+    },
+    {
+      "epoch": 165,
+      "objective": 0.187727973154867,
+      "validation_mse": 5.235221925519397e-05,
+      "validation_loss": 5.235221925519397e-05,
+      "validation_cost": 0.25670958005018024,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.04799148644306299
+    },
+    {
+      "epoch": 170,
+      "objective": 0.18750963621251268,
+      "validation_mse": 5.197636623769785e-05,
+      "validation_loss": 5.197636623769785e-05,
+      "validation_cost": 0.25286806689545693,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.04414997328833971
+    },
+    {
+      "epoch": 175,
+      "objective": 0.18637571171187423,
+      "validation_mse": 5.183613420097357e-05,
+      "validation_loss": 5.183613420097357e-05,
+      "validation_cost": 0.25457463332108327,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.045856539713966
+    },
+    {
+      "epoch": 180,
+      "objective": 0.18654145482659962,
+      "validation_mse": 5.1920738482984885e-05,
+      "validation_loss": 5.1920738482984885e-05,
+      "validation_cost": 0.2530945905037612,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.04437649689664394
+    },
+    {
+      "epoch": 185,
+      "objective": 0.18698949395169617,
+      "validation_mse": 5.1494540369759496e-05,
+      "validation_loss": 5.1494540369759496e-05,
+      "validation_cost": 0.2520609390481784,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.043342845441061144
+    },
+    {
+      "epoch": 190,
+      "objective": 0.18668003560787766,
+      "validation_mse": 5.105267769106745e-05,
+      "validation_loss": 5.105267769106745e-05,
+      "validation_cost": 0.2514796244757272,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.04276153086860993
+    },
+    {
+      "epoch": 195,
+      "objective": 0.18747633756149396,
+      "validation_mse": 5.102060829362187e-05,
+      "validation_loss": 5.102060829362187e-05,
+      "validation_cost": 0.2521639187166742,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.04344582510955693
+    },
+    {
+      "epoch": 200,
+      "objective": 0.18702641373413575,
+      "validation_mse": 5.1367346899453456e-05,
+      "validation_loss": 5.1367346899453456e-05,
+      "validation_cost": 0.251053447453933,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.04233535384681576
+    },
+    {
+      "epoch": 205,
+      "objective": 0.1864918532238197,
+      "validation_mse": 5.1402796156729174e-05,
+      "validation_loss": 5.1402796156729174e-05,
+      "validation_cost": 0.25175511788967775,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.04303702428256051
+    },
+    {
+      "epoch": 210,
+      "objective": 0.1862008311058054,
+      "validation_mse": 5.1483194060364446e-05,
+      "validation_loss": 5.1483194060364446e-05,
+      "validation_cost": 0.25348827624055353,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.044770182633436295
+    },
+    {
+      "epoch": 215,
+      "objective": 0.1866720353366228,
+      "validation_mse": 5.177597239973026e-05,
+      "validation_loss": 5.177597239973026e-05,
+      "validation_cost": 0.2541523171807639,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.04543422357364667
+    },
+    {
+      "epoch": 220,
+      "objective": 0.18701136905786772,
+      "validation_mse": 5.178757886534125e-05,
+      "validation_loss": 5.178757886534125e-05,
+      "validation_cost": 0.25231562832645105,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.04359753471933379
+    },
+    {
+      "epoch": 225,
+      "objective": 0.18671827512181524,
+      "validation_mse": 5.155822273457363e-05,
+      "validation_loss": 5.155822273457363e-05,
+      "validation_cost": 0.25101411740337004,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.04229602379625281
+    },
+    {
+      "epoch": 230,
+      "objective": 0.18686962637928942,
+      "validation_mse": 5.137964063969753e-05,
+      "validation_loss": 5.137964063969753e-05,
+      "validation_cost": 0.25109342944260804,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.0423753358354908
+    },
+    {
+      "epoch": 235,
+      "objective": 0.18633239276739658,
+      "validation_mse": 5.140366946908654e-05,
+      "validation_loss": 5.140366946908654e-05,
+      "validation_cost": 0.2519111107059,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.04319301709878273
+    },
+    {
+      "epoch": 240,
+      "objective": 0.1865155119745811,
+      "validation_mse": 5.1484304629634564e-05,
+      "validation_loss": 5.1484304629634564e-05,
+      "validation_cost": 0.25264856372423444,
+      "teacher_cost": 0.20871809360711724,
+      "validation_gap": 0.043930470117117204
+    }
+  ],
+  "selected": {
+    "epoch": 155,
+    "objective": 0.18726206258291683,
+    "validation_mse": 5.189697469906485e-05,
+    "validation_loss": 5.189697469906485e-05,
+    "validation_cost": 0.249450054653217,
+    "teacher_cost": 0.20871809360711724,
+    "validation_gap": 0.040731961046099774
+  }
+}

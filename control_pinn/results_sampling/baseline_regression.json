@@ -1,0 +1,10 @@
+{
+  "small": {
+    "exact_state_dict_equality": true,
+    "max_absolute_difference": 0.0
+  },
+  "full": {
+    "exact_state_dict_equality": true,
+    "max_absolute_difference": 0.0
+  }
+}

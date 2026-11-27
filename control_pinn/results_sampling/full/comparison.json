@@ -1,0 +1,109 @@
+{
+  "size": "full",
+  "dataset": "results_mionet/dataset.npz",
+  "dataset_sha256": "185b68d76718120997a962dc22c569b8fb2ca249aa462443ce41c51811cb957e",
+  "rows": [
+    {
+      "mode": "current",
+      "mean_cost": 4.742740233739217,
+      "ipopt_cost": 0.66452909953927,
+      "absolute_gap": 4.078211134199947,
+      "relative_gap": 6.1369940564340135,
+      "supervised_initial_rmse": 0.15336119801154693,
+      "supervised_remaining_rmse": 0.07855485449584093,
+      "closed_loop_initial_rmse": 0.0970313737984163,
+      "closed_loop_remaining_rmse": 0.027893383476618686,
+      "first_10_percent_samples": 0.3163427734375,
+      "first_step_samples": 0.035341796875,
+      "final_10_percent_samples": 0.051552734375,
+      "samples": 614400,
+      "best_epoch": 90,
+      "epochs_run": 240,
+      "training_seconds": 905.2533777710014,
+      "validation_cost": 4.7181581656138105
+    },
+    {
+      "mode": "initial",
+      "mean_cost": 2.9853078151742616,
+      "ipopt_cost": 0.66452909953927,
+      "absolute_gap": 2.3207787156349915,
+      "relative_gap": 3.4923658230226926,
+      "supervised_initial_rmse": 0.16464213837761346,
+      "supervised_remaining_rmse": 0.055705758602673974,
+      "closed_loop_initial_rmse": 0.07968129588889887,
+      "closed_loop_remaining_rmse": 0.019838546144019774,
+      "first_10_percent_samples": 0.4603780241935484,
+      "first_step_samples": 0.0057186659946236555,
+      "final_10_percent_samples": 0.05977360551075269,
+      "samples": 2380800,
+      "best_epoch": 780,
+      "epochs_run": 930,
+      "training_seconds": 3725.230535128998,
+      "validation_cost": 2.26162222524484
+    },
+    {
+      "mode": "adaptive",
+      "mean_cost": 2.625249763329824,
+      "ipopt_cost": 0.66452909953927,
+      "absolute_gap": 1.9607206637905539,
+      "relative_gap": 2.9505414663555847,
+      "supervised_initial_rmse": 0.15099875092568732,
+      "supervised_remaining_rmse": 0.047850816047595814,
+      "closed_loop_initial_rmse": 0.07838675454519833,
+      "closed_loop_remaining_rmse": 0.019262792868797594,
+      "first_10_percent_samples": 0.4907214200949367,
+      "first_step_samples": 0.00731309335443038,
+      "final_10_percent_samples": 0.055907832278481014,
+      "samples": 2022400,
+      "best_epoch": 640,
+      "epochs_run": 790,
+      "training_seconds": 3148.2557923470013,
+      "validation_cost": 2.0271864533424377
+    }
+  ],
+  "sampling_configs": {
+    "current": {
+      "mode": "current",
+      "initial_fraction": 0.1,
+      "initial_weight": 0.4,
+      "adaptive_weight": 0.4,
+      "uniform_weight": 0.2,
+      "bins": 32,
+      "ema_decay": 0.9,
+      "warmup_epochs": 5,
+      "epsilon": 1e-08
+    },
+    "initial": {
+      "mode": "initial",
+      "initial_fraction": 0.1,
+      "initial_weight": 0.4,
+      "adaptive_weight": 0.0,
+      "uniform_weight": 0.6,
+      "bins": 32,
+      "ema_decay": 0.9,
+      "warmup_epochs": 5,
+      "epsilon": 1e-08
+    },
+    "adaptive": {
+      "mode": "adaptive",
+      "initial_fraction": 0.1,
+      "initial_weight": 0.4,
+      "adaptive_weight": 0.4,
+      "uniform_weight": 0.2,
+      "bins": 32,
+      "ema_decay": 0.9,
+      "warmup_epochs": 5,
+      "epsilon": 1e-08
+    }
+  },
+  "control_profiles_per_step": 128,
+  "cases_per_step": 8,
+  "rmse_definition": "Supervised: u_hat(z_IPOPT)-u_IPOPT; closed_loop: u_policy(z_policy)-u_IPOPT; all control cells",
+  "cost_definition": "Closed-loop rollout from t=0 to T on all test cases; checkpoint selected by mean validation cost",
+  "common_epoch_budget": 240,
+  "best_validation_cost_with_common_epoch_budget": {
+    "current": 4.7181581656138105,
+    "initial": 5.028469314177831,
+    "adaptive": 4.364013582468033
+  }
+}

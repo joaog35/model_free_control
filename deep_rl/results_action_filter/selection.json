@@ -1,0 +1,18 @@
+{
+  "vdp/A_g1/td3": 0.2,
+  "vdp/A_g1/ddpg": 0.2,
+  "vdp/A_g099/td3": 0.8,
+  "vdp/A_g099/ddpg": 0.2,
+  "vdp/B_g099/td3": 0.2,
+  "vdp/B_g099/ddpg": 0.2,
+  "vdp/B_g098/td3": 0.2,
+  "vdp/B_g098/ddpg": 0.2,
+  "pendulum/A_g1/td3": 1.0,
+  "pendulum/A_g1/ddpg": 1.0,
+  "pendulum/A_g099/td3": 1.0,
+  "pendulum/A_g099/ddpg": 1.0,
+  "pendulum/B_g099/td3": 0.8,
+  "pendulum/B_g099/ddpg": 1.0,
+  "pendulum/B_g098/td3": 1.0,
+  "pendulum/B_g098/ddpg": 0.8
+}

@@ -62,6 +62,11 @@ class Ator(nn.Module):
             raise ValueError("Cada limite maximo deve ser maior que o minimo")
 
         # BatchNorm1d normaliza cada componente do estado no minibatch.
+        self.origin_radius = 0.0
+        self.centered_actor = False
+        self.odd_actor = False
+        self.register_buffer("reflection_sign", None, persistent=False)
+        self.fixed_actor_bn = False
         self.norm_estado = nn.BatchNorm1d(dimensao_estado)
         self.fc1 = nn.Linear(dimensao_estado, 400)
         self.norm1 = nn.BatchNorm1d(400)
@@ -81,15 +86,43 @@ class Ator(nn.Module):
         nn.init.uniform_(self.saida.weight, -3e-3, 3e-3)
         nn.init.uniform_(self.saida.bias, -3e-3, 3e-3)
 
-    def forward(self, estado: Tensor) -> Tensor:
+    def train(self, mode: bool = True):
+        super().train(mode)
+        if self.fixed_actor_bn:
+            for layer in (self.norm_estado, self.norm1, self.norm2):
+                layer.eval()
+        return self
+
+    def logits(self, estado: Tensor) -> Tensor:
         x = self.norm_estado(estado)
         x = F.relu(self.norm1(self.fc1(x)))
         x = F.relu(self.norm2(self.fc2(x)))
 
+        return self.saida(x)
+
+    def forward(self, estado: Tensor) -> Tensor:
+        if self.centered_actor or self.odd_actor:
+            if self.odd_actor:
+                mirror = -estado if self.reflection_sign is None else estado * self.reflection_sign
+                logits, reflected = self.logits(torch.cat((estado, mirror))).chunk(2)
+                difference = (logits - reflected) * .5
+            else:
+                logits = self.logits(torch.cat((estado, torch.zeros_like(estado[:1]))))
+                difference = logits[:-1] - logits[-1:]
+            at_origin = (estado == 0).all(dim=1, keepdim=True)
+            # GEMM kernels can round duplicate rows differently. Enforce the
+            # algebraic zero while preserving both logit derivatives.
+            difference = torch.where(at_origin, difference - difference.detach(), difference)
+            return self.escala_acao * torch.tanh(difference)
+
         # tanh produz valores em [-1, 1]; centro e escala convertem esses
         # valores para os limites fisicos de cada atuador.
-        acao_normalizada = torch.tanh(self.saida(x))
-        return self.centro_acao + self.escala_acao * acao_normalizada
+        acao_normalizada = torch.tanh(self.logits(estado))
+        acao = self.centro_acao + self.escala_acao * acao_normalizada
+        if self.origin_radius:
+            gate = (estado[:, :2].norm(dim=1, keepdim=True) / self.origin_radius).clamp(max=1.0)
+            acao = gate * acao
+        return acao
 
 
 class Critico(nn.Module):
@@ -98,6 +131,7 @@ class Critico(nn.Module):
     def __init__(self, dimensao_estado: int, dimensao_acao: int) -> None:
         super().__init__()
 
+        self.fixed_input_scales = False
         self.norm_estado = nn.BatchNorm1d(dimensao_estado)
         self.fc_estado = nn.Linear(dimensao_estado, 400)
         self.norm_estado_oculto = nn.BatchNorm1d(400)
@@ -111,7 +145,15 @@ class Critico(nn.Module):
         nn.init.uniform_(self.saida_q.weight, -3e-3, 3e-3)
         nn.init.uniform_(self.saida_q.bias, -3e-3, 3e-3)
 
+    def use_fixed_input_scales(self) -> None:
+        self.norm_estado = nn.Identity()
+        self.norm_estado_oculto = nn.Identity()
+        self.fixed_input_scales = True
+
     def forward(self, estado: Tensor, acao: Tensor) -> Tensor:
+        if self.fixed_input_scales:
+            estado = estado / 2
+            acao = acao / 4
         x = self.norm_estado(estado)
         x = F.relu(self.norm_estado_oculto(self.fc_estado(x)))
         x = torch.cat((x, acao), dim=1)

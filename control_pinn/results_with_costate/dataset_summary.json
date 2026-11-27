@@ -1,0 +1,630 @@
+{
+  "teacher": "ipopt",
+  "cases": 88,
+  "unique_input_functions": 88,
+  "train_cases": 64,
+  "validation_cases": 12,
+  "test_cases": 12,
+  "branch_dimension": 890,
+  "control_queries_per_case": 32000,
+  "elapsed_seconds": 0.976943906993256,
+  "split_unit": "complete initial-state/reference pairs",
+  "cases_diagnostics": [
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.48002548577882237,
+      "dynamics_residual": 1.3877787807814457e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 1.3161743947340905,
+      "dynamics_residual": 3.885780586188048e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 1.4068883046525908,
+      "dynamics_residual": 4.440892098500626e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.14584665940314653,
+      "dynamics_residual": 2.7755575615628914e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.9576366944356604,
+      "dynamics_residual": 4.996003610813204e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 2.5118997409661477,
+      "dynamics_residual": 6.661338147750939e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.4885364725124469,
+      "dynamics_residual": 2.220446049250313e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 3.3773141298058325,
+      "dynamics_residual": 5.551115123125783e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.23805535372214945,
+      "dynamics_residual": 5.551115123125783e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 2.1456075603715754,
+      "dynamics_residual": 6.661338147750939e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.3130653160809945,
+      "dynamics_residual": 6.661338147750939e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.1905602553062836,
+      "dynamics_residual": 3.3306690738754696e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.28189016890362323,
+      "dynamics_residual": 1.1102230246251565e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.08759632743880619,
+      "dynamics_residual": 1.942890293094024e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.8312694566869453,
+      "dynamics_residual": 5.551115123125783e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.3119737716324445,
+      "dynamics_residual": 4.440892098500626e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.8958785047488712,
+      "dynamics_residual": 2.7755575615628914e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.2600917045941667,
+      "dynamics_residual": 4.440892098500626e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.20400783964515867,
+      "dynamics_residual": 6.661338147750939e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.4719739188015625,
+      "dynamics_residual": 9.992007221626409e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.3630048489738079,
+      "dynamics_residual": 1.6653345369377348e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.7255722123473175,
+      "dynamics_residual": 3.3306690738754696e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.8941307081268008,
+      "dynamics_residual": 4.440892098500626e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 2.1379495345322717,
+      "dynamics_residual": 6.661338147750939e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.2626407072725781,
+      "dynamics_residual": 3.3306690738754696e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.9671137498625726,
+      "dynamics_residual": 3.3306690738754696e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.5223686906266973,
+      "dynamics_residual": 4.440892098500626e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.40965241747260034,
+      "dynamics_residual": 3.3306690738754696e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.4707433682731446,
+      "dynamics_residual": 5.551115123125783e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.4415387406129976,
+      "dynamics_residual": 2.220446049250313e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.9142767618655929,
+      "dynamics_residual": 3.3306690738754696e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 1.336560724860978,
+      "dynamics_residual": 2.7755575615628914e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.8672177149230057,
+      "dynamics_residual": 5.551115123125783e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 1.857390044620012,
+      "dynamics_residual": 4.440892098500626e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.8921558546677155,
+      "dynamics_residual": 6.661338147750939e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 1.2930364267302308,
+      "dynamics_residual": 5.551115123125783e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 1.3240017407124152,
+      "dynamics_residual": 4.440892098500626e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 2.5372661080278447,
+      "dynamics_residual": 5.551115123125783e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.15534379723984357,
+      "dynamics_residual": 5.551115123125783e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.2685100741286013,
+      "dynamics_residual": 6.661338147750939e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.9059306697749238,
+      "dynamics_residual": 3.3306690738754696e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.6770019541932023,
+      "dynamics_residual": 3.3306690738754696e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.4011974334647841,
+      "dynamics_residual": 5.551115123125783e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.13123632129057702,
+      "dynamics_residual": 3.3306690738754696e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.9300082247400245,
+      "dynamics_residual": 7.771561172376096e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 1.8236614433856404,
+      "dynamics_residual": 5.551115123125783e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.9932569661021854,
+      "dynamics_residual": 5.551115123125783e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.22169009220746363,
+      "dynamics_residual": 2.7755575615628914e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.6901641254208933,
+      "dynamics_residual": 5.551115123125783e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.35470419780936363,
+      "dynamics_residual": 2.7755575615628914e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.029874485548558892,
+      "dynamics_residual": 8.326672684688674e-17
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.44182981833910046,
+      "dynamics_residual": 2.7755575615628914e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.19014692119553267,
+      "dynamics_residual": 1.3877787807814457e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.18087801730651495,
+      "dynamics_residual": 3.3306690738754696e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 1.5354967417647565,
+      "dynamics_residual": 3.3306690738754696e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.269497443479857,
+      "dynamics_residual": 1.6653345369377348e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.023182172247320363,
+      "dynamics_residual": 1.6653345369377348e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 4.793084447790956,
+      "dynamics_residual": 6.661338147750939e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.04634790378677244,
+      "dynamics_residual": 1.1102230246251565e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.7258578286745501,
+      "dynamics_residual": 3.3306690738754696e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 1.0192902867939926,
+      "dynamics_residual": 4.440892098500626e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 1.3864688183779863,
+      "dynamics_residual": 4.440892098500626e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 2.989265461840427,
+      "dynamics_residual": 5.551115123125783e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.9664660963535925,
+      "dynamics_residual": 5.551115123125783e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 1.2441122992131002,
+      "dynamics_residual": 3.885780586188048e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.23409413430314485,
+      "dynamics_residual": 1.6653345369377348e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 2.2268461036987133,
+      "dynamics_residual": 7.771561172376096e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.20404029070502996,
+      "dynamics_residual": 1.3877787807814457e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.06405732881354674,
+      "dynamics_residual": 1.3877787807814457e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 2.8669781162885304,
+      "dynamics_residual": 5.551115123125783e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 1.339785598071661,
+      "dynamics_residual": 4.440892098500626e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.3176690541420474,
+      "dynamics_residual": 6.661338147750939e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 2.591925125857359,
+      "dynamics_residual": 5.551115123125783e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 1.4844930246265329,
+      "dynamics_residual": 4.440892098500626e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.5351239183318102,
+      "dynamics_residual": 3.3306690738754696e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.5345815032019862,
+      "dynamics_residual": 6.106226635438361e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.7845348299275434,
+      "dynamics_residual": 4.996003610813204e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 2.3438185017325104,
+      "dynamics_residual": 5.551115123125783e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.17879323472633726,
+      "dynamics_residual": 4.440892098500626e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.48373653939186384,
+      "dynamics_residual": 4.440892098500626e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 2.340051675023887,
+      "dynamics_residual": 3.3306690738754696e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.2530737534211976,
+      "dynamics_residual": 6.661338147750939e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 1.1904539504755915,
+      "dynamics_residual": 6.661338147750939e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.2597233697406473,
+      "dynamics_residual": 4.440892098500626e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 1.8938153305208958,
+      "dynamics_residual": 5.551115123125783e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 0.23341751232389651,
+      "dynamics_residual": 5.551115123125783e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 2.042514424841551,
+      "dynamics_residual": 4.440892098500626e-16
+    },
+    {
+      "teacher": "ipopt",
+      "success": true,
+      "message": "Solve_Succeeded",
+      "J": 3.162658571638688,
+      "dynamics_residual": 4.440892098500626e-16
+    }
+  ]
+}

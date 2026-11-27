@@ -1,0 +1,41 @@
+{
+  "history": [
+    {
+      "epoch": 1,
+      "train_mse": 0.05498702927691051,
+      "validation_mse": 0.05765072211869784,
+      "validation_loss": 0.05765072211869784,
+      "validation_cost": 20.621250626245608,
+      "teacher_cost": 0.07377889223899124,
+      "validation_gap": 20.547471734006617,
+      "elapsed_seconds": 0.15750412095803767
+    },
+    {
+      "epoch": 2,
+      "train_mse": 0.03912003766083392,
+      "validation_mse": 0.013340113257732399,
+      "validation_loss": 0.013340113257732399,
+      "validation_cost": 9.65789764775857,
+      "teacher_cost": 0.07377889223899124,
+      "validation_gap": 9.58411875551958,
+      "elapsed_seconds": 0.19598683901131153
+    }
+  ],
+  "selected": {
+    "epoch": 2,
+    "train_mse": 0.03912003766083392,
+    "validation_mse": 0.013340113257732399,
+    "validation_loss": 0.013340113257732399,
+    "validation_cost": 9.65789764775857,
+    "teacher_cost": 0.07377889223899124,
+    "validation_gap": 9.58411875551958,
+    "elapsed_seconds": 0.19598683901131153
+  },
+  "training_seconds": 0.19598683901131153,
+  "device": "cuda:0",
+  "dtype": "torch.float64",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "torch_version": "2.12.1+cu130",
+  "cuda_version": "13.0",
+  "parameters": 156417
+}

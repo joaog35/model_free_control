@@ -1,0 +1,18 @@
+{
+  "status": "complete",
+  "training_jobs": 8,
+  "actor_updates_per_job": 2600,
+  "seeds": [
+    10,
+    11
+  ],
+  "intervention_rows": 576,
+  "intervention_policies": 8,
+  "ipopt_sequences_recomputed": 108,
+  "complete_sequences_reused": 180,
+  "all_solves_converged": true,
+  "max_dynamics_residual": 6.661338147750939e-16,
+  "committed_gaps_monotone": true,
+  "inputs_unchanged": true,
+  "unit_tests_passed": 28
+}

@@ -1,0 +1,53 @@
+{
+  "epochs": 130,
+  "steps_per_epoch": 20,
+  "seeds": [
+    10,
+    11
+  ],
+  "competitive_margin": 0.02,
+  "competitive_rule": "mean_J_A_seed10 <= 1.02 * min(mean_J_B_seed10, mean_J_C_seed10)",
+  "conditional_arm": "D_no_state for both seeds if A is competitive in seed10",
+  "arms": {
+    "A": [
+      0.0,
+      0.0
+    ],
+    "B": [
+      1.0,
+      0.0
+    ],
+    "C": [
+      1.0,
+      10.0
+    ],
+    "D_no_state": [
+      0.0,
+      0.0
+    ]
+  },
+  "reference_config": "/home/joaog35/model_free_control/control_pinn/results_hamiltonian/full_run/both/config_mionet_resolved.json",
+  "initial": "/home/joaog35/model_free_control/control_pinn/results_sampling/full/adaptive/mionet.pt",
+  "dataset": "/home/joaog35/model_free_control/control_pinn/results_mionet/dataset.npz",
+  "input_sha256": {
+    "/home/joaog35/model_free_control/control_pinn/results_hamiltonian/full_run/both/config_mionet_resolved.json": "93ac2bd54c91e2108d010ee9e031ab77a1afad1405de886cb6796fb2fe39edda",
+    "/home/joaog35/model_free_control/control_pinn/results_sampling/full/adaptive/mionet.pt": "59f5278edfadcc353c9638232064d7731c323995842794999364eb3dcd10ce9c",
+    "/home/joaog35/model_free_control/control_pinn/results_mionet/dataset.npz": "185b68d76718120997a962dc22c569b8fb2ca249aa462443ce41c51811cb957e"
+  },
+  "validation_cases": [
+    29,
+    30,
+    9,
+    85,
+    80,
+    31,
+    72,
+    19,
+    4,
+    40,
+    11,
+    0
+  ],
+  "smoke_epochs": 1,
+  "smoke_steps": 2
+}
