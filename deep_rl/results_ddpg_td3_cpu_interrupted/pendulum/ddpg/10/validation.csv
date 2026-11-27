@@ -1,0 +1,2 @@
+transitions,updates,cost,seconds,curriculum_level,critic_rounds,critic_updates,actor_updates,actor_parameters,critic_parameters,online_parameters,parameters_with_targets
+10000,9001,23.479806680640603,48.790947050001705,0,9001,9001,9001,123607,122501,246108,492216

@@ -1,0 +1,74 @@
+{
+  "config": {
+    "gamma": 0.9,
+    "tau": 0.001,
+    "actor_lr": 0.0001,
+    "critic_lr": 0.001,
+    "critic_weight_decay": 0.01,
+    "batch_size": 64,
+    "replay_capacity": 1000000,
+    "policy_noise": 0.0,
+    "noise_clip": 0.0,
+    "policy_delay": 1,
+    "origin_radius": 0.0,
+    "noise_radius": 0.0,
+    "fixed_actor_bn": false,
+    "centered_actor": false,
+    "odd_actor": false,
+    "fixed_critic_scales": false
+  },
+  "algorithm": "DDPG",
+  "metadata": {
+    "random_steps": 1000,
+    "learning_starts": 1000,
+    "ou_sigma": 0.5,
+    "ou_theta": 0.15,
+    "exploration_noise": 0.1,
+    "near_fraction": 0.0,
+    "exploration_end": 1.0,
+    "reward_scale": 1.0,
+    "dt": 0.01,
+    "mu": 1.0,
+    "seed": 11,
+    "exploration": "ou",
+    "action_limit": 4.0,
+    "gamma": 0.9,
+    "steps_per_episode": 2000,
+    "episodes": 10,
+    "horizon": "infinite"
+  },
+  "source": "results_td3_study/4T/10/run.json",
+  "validation": [
+    [
+      -1.6,
+      1.2
+    ],
+    [
+      1.5,
+      -1.4
+    ],
+    [
+      0.4,
+      1.6
+    ],
+    [
+      -0.08,
+      0.05
+    ],
+    [
+      0.08,
+      -0.05
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "validation_seconds": 20,
+  "validation_interval": 5000,
+  "budget": 20000,
+  "selection": "failures, mean J + 4*tail rate",
+  "device": "cuda:1",
+  "hardware": "NVIDIA GeForce RTX 5090",
+  "torch_version": "2.12.1+cu130"
+}

@@ -1,0 +1,19 @@
+{
+  "source": "results_td3_study/legacy_g1/11",
+  "seconds": 131.80815386772156,
+  "timing_method": "estimativa por mtime de run.json e last.pt",
+  "device": "cuda",
+  "hardware": "NVIDIA GeForce RTX 5090",
+  "best_step": 5000,
+  "critic_rounds": 19001,
+  "critic_updates": 38002,
+  "actor_updates": 9500,
+  "actor_parameters": 123205,
+  "critic_parameters": 122905,
+  "online_parameters": 369015,
+  "parameters_with_targets": 738030,
+  "sha256": {
+    "best": "a486e442598fc44ebf3d1224980112d0d5e085ed35023b2bd294c5e8611bc441",
+    "last": "532f932a608e69a7aad41021124c39c85aee8bb682d247c11852ece8c832ccdd"
+  }
+}
