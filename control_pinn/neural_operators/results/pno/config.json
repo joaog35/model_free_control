@@ -1,0 +1,82 @@
+{
+  "source": "experimentos_pontryagin/brauer/treino_T2",
+  "device": "auto",
+  "dtype": "float64",
+  "cpu_threads": 1,
+  "seed": 10,
+  "evaluation_cases": 3,
+  "pno": {
+    "width": 64,
+    "reference_sensors": 33,
+    "rounds": 35,
+    "cases_per_round": 24,
+    "passes_per_round": 2,
+    "batch_size": 256,
+    "learning_rate": 0.0003,
+    "weights": {
+      "value": 1.0,
+      "eta": 2.0,
+      "gradient": 1.0,
+      "terminal_value": 1.0,
+      "terminal_gradient": 1.0,
+      "consistency": 0.1
+    },
+    "backtracking_attempts": 10
+  },
+  "fno": {
+    "width": 16,
+    "blocks": 4,
+    "modes": 8,
+    "padding": 4,
+    "epochs": 25,
+    "batch_size": 128,
+    "learning_rate": 0.002
+  },
+  "problem": {
+    "length": 0.1,
+    "n_elements": 24,
+    "relative_permeability": 1989.4367886486916,
+    "conductivity": 6000000.0,
+    "potential_scale": 0.022,
+    "magnetic_field_scale": 1.0999999999999999,
+    "current_density_scale": 100000.0,
+    "T": 2,
+    "dt": 0.02,
+    "gamma": 1.0,
+    "cost_convention": "sum",
+    "q_potential": 0.0,
+    "q_field": 1.0,
+    "r": 0.01,
+    "terminal_weight": 0.03,
+    "action_limit": null,
+    "initial_modes": [
+      1.0,
+      0.25
+    ],
+    "initial_mode_numbers": [
+      1,
+      2
+    ],
+    "reference_modes": [
+      0.5,
+      0.15
+    ],
+    "reference_mode_numbers": [
+      1,
+      2
+    ],
+    "reference_frequencies": [],
+    "reference_phases": [],
+    "forcing_amplitude": 0.02,
+    "forcing_mode": 1,
+    "forcing_frequency": 0.0,
+    "include_remaining_time": false,
+    "seed": 10,
+    "ipopt_tol": 1e-09,
+    "ipopt_max_iter": 1000,
+    "ipopt_print_level": 0
+  },
+  "dataset_signature": "5b45ab653337f81c04514a34cfb582839c8b6bac03b964ac02fc90cf228deebb",
+  "model": "pno",
+  "normalization_floor": 1e-06
+}

@@ -1,0 +1,17 @@
+{
+  "case": "frequencia_000",
+  "group": "frequencia",
+  "method": "MIONet",
+  "signature": "926af9d54c4427e18ecda1e8d384cefd3723887a9211a40d01304646eb5c733b181a24142a8288096fd388f12c43956f1064e66f876942432a965fdcb82b93e7",
+  "status": "executado",
+  "inference_s": 0.010850744089111686,
+  "evaluation_s": 0.012115605000872165,
+  "valid": true,
+  "J": 2.9901204788089792,
+  "B_min_T": -0.6688443371303783,
+  "B_max_T": 0.5816501622955335,
+  "abs_B_min_T": 2.9681476308440757e-05,
+  "abs_B_max_T": 0.6688443371303783,
+  "nu_min": 400.0,
+  "nu_max": 400.0
+}

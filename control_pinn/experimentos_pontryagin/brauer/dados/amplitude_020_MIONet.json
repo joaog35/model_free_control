@@ -1,0 +1,17 @@
+{
+  "case": "amplitude_020",
+  "group": "amplitude",
+  "method": "MIONet",
+  "signature": "effaf68e8e42ab3040a6354d954ce9c437b5c034386f210ca86024019871759eb935d33851cc4f95ff81ec3a1ef5a1bd45e27b4d65dc7bc40178f226d36548b6",
+  "status": "executado",
+  "inference_s": 0.011296602082438767,
+  "evaluation_s": 0.01742720097536221,
+  "valid": true,
+  "J": 0.6598396840423556,
+  "B_min_T": -0.8753828240144923,
+  "B_max_T": 0.8019770425918683,
+  "abs_B_min_T": 0.000812429781420626,
+  "abs_B_max_T": 0.8753828240144923,
+  "nu_min": 400.0000054427114,
+  "nu_max": 416.2426280722863
+}

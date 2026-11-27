@@ -1,0 +1,11 @@
+{
+  "checkpoint_sha": "59f5278edfadcc353c9638232064d7731c323995842794999364eb3dcd10ce9c",
+  "planned": 48,
+  "valid_total": 48,
+  "valid_this_checkpoint": 48,
+  "added_this_call": 0,
+  "reused_this_call": 48,
+  "failed_this_call": 0,
+  "cumulative_seconds": 34.98518742100714,
+  "labels_path": "/home/joaog35/model_free_control/control_pinn/results_dagger/pilot/collection/labels.npz"
+}

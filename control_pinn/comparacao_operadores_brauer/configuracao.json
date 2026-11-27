@@ -1,0 +1,214 @@
+{
+  "problem": {
+    "length": 0.1,
+    "n_elements": 24,
+    "relative_permeability": 1989.4367886486916,
+    "conductivity": 6000000.0,
+    "potential_scale": 0.022,
+    "magnetic_field_scale": 1.0999999999999999,
+    "current_density_scale": 100000.0,
+    "T": 2,
+    "dt": 0.02,
+    "gamma": 1.0,
+    "cost_convention": "sum",
+    "q_potential": 0.0,
+    "q_field": 1.0,
+    "r": 0.01,
+    "terminal_weight": 0.03,
+    "action_limit": null,
+    "initial_modes": [
+      1.0,
+      0.25
+    ],
+    "initial_mode_numbers": [
+      1,
+      2
+    ],
+    "reference_modes": [
+      0.5,
+      0.15
+    ],
+    "reference_mode_numbers": [
+      1,
+      2
+    ],
+    "reference_frequencies": [],
+    "reference_phases": [],
+    "forcing_amplitude": 0.02,
+    "forcing_mode": 1,
+    "forcing_frequency": 0.0,
+    "include_remaining_time": false,
+    "seed": 10,
+    "ipopt_tol": 1e-09,
+    "ipopt_max_iter": 1000,
+    "ipopt_print_level": 0
+  },
+  "material": "brauer",
+  "sampling": {
+    "seed": 52731,
+    "initial_terms": [
+      {
+        "spatial_modes": [
+          1
+        ],
+        "amplitude": [
+          -1.0,
+          1.0
+        ],
+        "probability": 1.0
+      },
+      {
+        "spatial_modes": [
+          2
+        ],
+        "amplitude": [
+          -0.4,
+          0.4
+        ],
+        "probability": 1.0
+      },
+      {
+        "spatial_modes": [
+          3,
+          4
+        ],
+        "amplitude": [
+          -0.2,
+          0.2
+        ],
+        "probability": 0.8
+      },
+      {
+        "spatial_modes": [
+          5
+        ],
+        "amplitude": [
+          -0.1,
+          0.1
+        ],
+        "probability": 0.5
+      }
+    ],
+    "reference_terms": [
+      {
+        "spatial_modes": [
+          1
+        ],
+        "amplitude": [
+          -0.6,
+          0.6
+        ]
+      },
+      {
+        "spatial_modes": [
+          2
+        ],
+        "amplitude": [
+          -0.2,
+          0.2
+        ]
+      },
+      {
+        "spatial_modes": [
+          3,
+          4
+        ],
+        "amplitude": [
+          -0.1,
+          0.1
+        ],
+        "probability": 0.8
+      }
+    ]
+  },
+  "source_cases": "control_pinn/experimentos_pontryagin/brauer/casos.json",
+  "dataset_signature": "5b45ab653337f81c04514a34cfb582839c8b6bac03b964ac02fc90cf228deebb",
+  "seed": 20261123,
+  "timing_seed": 20261125,
+  "timing_cases": [
+    "tres_modos",
+    "ID_034",
+    "ID_012",
+    "ID_041",
+    "ID_003",
+    "amplitude_002",
+    "amplitude_009",
+    "amplitude_015",
+    "amplitude_017",
+    "frequencia_007",
+    "frequencia_014",
+    "frequencia_020",
+    "frequencia_026",
+    "grade_00_05",
+    "grade_06_08",
+    "grade_02_07",
+    "grade_07_03"
+  ],
+  "repeats": 3,
+  "gap_floor": 1e-10,
+  "limit_A": 1.0,
+  "limit_C": 0.6,
+  "network_checkpoints": {
+    "MIONet": {
+      "path": "control_pinn/experimentos_pontryagin/brauer/treino_T2/best.pt",
+      "sha256": "b935d33851cc4f95ff81ec3a1ef5a1bd45e27b4d65dc7bc40178f226d36548b6",
+      "parameters": 156417,
+      "configuration": "control_pinn/experimentos_pontryagin/brauer/treino_T2/config.json",
+      "offline": {
+        "seconds": 172.0639581530122,
+        "device": "cuda:1",
+        "gpu": "NVIDIA GeForce RTX 5090",
+        "epochs": 3000,
+        "selected_epoch": 630,
+        "selection_seconds": 28.46030034101568
+      }
+    },
+    "PNO": {
+      "path": "control_pinn/neural_operators/results/pno/last.pt",
+      "sha256": "7967446ffa6be8262b6468097411ea1c39dc2c6bb7a0ce2e9145c92aa7643ef8",
+      "parameters": 50904,
+      "configuration": "control_pinn/neural_operators/results/pno/config.json",
+      "offline": {
+        "seconds": 17.09413773502456,
+        "device": "cuda:0",
+        "gpu": "NVIDIA GeForce RTX 5090",
+        "iterations": 35
+      }
+    },
+    "FNO": {
+      "path": "control_pinn/neural_operators/results/fno/last.pt",
+      "sha256": "450b00646839f536f74f1e4a07cc658c2acfa1e3ebbfcc03eb094e1b2da738da",
+      "parameters": 17841,
+      "configuration": "control_pinn/neural_operators/results/fno/config.json",
+      "offline": {
+        "seconds": 2.678619210026227,
+        "device": "cuda:1",
+        "gpu": "NVIDIA GeForce RTX 5090",
+        "iterations": 25
+      }
+    }
+  },
+  "checkpoint_load_ms": 14.378774,
+  "device": "cpu",
+  "gpu": null,
+  "cpu": "AMD Ryzen 9 9900X 12-Core Processor",
+  "threads": 1,
+  "batch": 1,
+  "dtype": "float64",
+  "python": "3.12.13",
+  "torch": "2.12.1+cu130",
+  "numpy": "2.5.1",
+  "scipy": "1.18.0",
+  "casadi": "3.8.2",
+  "data_cost": {
+    "train": {
+      "solve_s": 0.6425032808328979,
+      "evaluation_s": 0.33323203097097576
+    },
+    "validation": {
+      "solve_s": 0.11260493606096134,
+      "evaluation_s": 0.0620825060759671
+    }
+  },
+  "cache_signature": "03c402406d8524d0f864b7357b554a3b752ec071ab7fbf294685eba6cfc063c6"
+}

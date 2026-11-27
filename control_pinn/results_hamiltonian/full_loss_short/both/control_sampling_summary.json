@@ -1,0 +1,27 @@
+{
+  "config": {
+    "mode": "adaptive",
+    "initial_fraction": 0.1,
+    "initial_weight": 0.4,
+    "adaptive_weight": 0.4,
+    "uniform_weight": 0.2,
+    "bins": 32,
+    "ema_decay": 0.9,
+    "warmup_epochs": 5,
+    "epsilon": 1e-08
+  },
+  "samples": 1024,
+  "initial_fraction_observed": 0.3193359375,
+  "first_step_fraction_observed": 0.0341796875,
+  "final_fraction_observed": 0.0546875,
+  "component_counts": {
+    "current": 1024,
+    "initial": 0,
+    "adaptive": 0,
+    "uniform": 0
+  },
+  "adaptive_first_epoch": null,
+  "score_definition": "MSE over all control cells: u_hat(z_IPOPT)-u_IPOPT, detached training forward",
+  "ema_update": "Per-batch mean per case/bin; first observation initializes its EMA",
+  "unseen_score": "Mean of observed training-case/bin EMAs; 1 if none observed"
+}

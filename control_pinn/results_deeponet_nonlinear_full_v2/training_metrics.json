@@ -1,0 +1,3427 @@
+{
+  "history": [
+    {
+      "phase": "pretrain",
+      "epoch": 10,
+      "loss": 0.0048340153268338895,
+      "mean_cost": 0.9533897899161806,
+      "stationarity_rms": 0.015864159998586137,
+      "raw_stationarity_rms": 0.015864159998586137,
+      "elapsed_seconds": 1.2364460300304927
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 20,
+      "loss": 0.004788342092010759,
+      "mean_cost": 1.0697708809512043,
+      "stationarity_rms": 0.01882785474741375,
+      "raw_stationarity_rms": 0.01882785474741375,
+      "elapsed_seconds": 1.9374109270283952
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 30,
+      "loss": 0.004634848752499499,
+      "mean_cost": 0.9623094231533476,
+      "stationarity_rms": 0.01644708814663328,
+      "raw_stationarity_rms": 0.01644708814663328,
+      "elapsed_seconds": 2.623314618016593
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 40,
+      "loss": 0.004112384187319454,
+      "mean_cost": 0.9703447651051589,
+      "stationarity_rms": 0.017072136686652094,
+      "raw_stationarity_rms": 0.017072136686652094,
+      "elapsed_seconds": 3.309126676991582
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 50,
+      "loss": 0.003517999061559606,
+      "mean_cost": 32.62111833912947,
+      "stationarity_rms": 0.09920217739454076,
+      "raw_stationarity_rms": 0.09920217739454076,
+      "elapsed_seconds": 3.9961364030023105
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 60,
+      "loss": 0.0017570243382700982,
+      "mean_cost": 3.6256123745118765,
+      "stationarity_rms": 0.03375585375731221,
+      "raw_stationarity_rms": 0.03375585375731221,
+      "elapsed_seconds": 4.685236569028348
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 70,
+      "loss": 0.0017000446287555922,
+      "mean_cost": 2.551530935842539,
+      "stationarity_rms": 0.029261883743054936,
+      "raw_stationarity_rms": 0.029261883743054936,
+      "elapsed_seconds": 5.374031579995062
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 80,
+      "loss": 0.0016787433129661078,
+      "mean_cost": 15.364769322952622,
+      "stationarity_rms": 0.06485672446542577,
+      "raw_stationarity_rms": 0.06485672446542577,
+      "elapsed_seconds": 6.063796569011174
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 90,
+      "loss": 0.0017613711661826296,
+      "mean_cost": 8.648812153702627,
+      "stationarity_rms": 0.051338641858072305,
+      "raw_stationarity_rms": 0.051338641858072305,
+      "elapsed_seconds": 6.751891580002848
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 100,
+      "loss": 0.001695289870349797,
+      "mean_cost": 2.9622937562511504,
+      "stationarity_rms": 0.031578564330364364,
+      "raw_stationarity_rms": 0.031578564330364364,
+      "elapsed_seconds": 7.439789830008522
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 110,
+      "loss": 0.0017597871552682107,
+      "mean_cost": 1.0005490026018173,
+      "stationarity_rms": 0.019644317198239322,
+      "raw_stationarity_rms": 0.019644317198239322,
+      "elapsed_seconds": 8.128246323030908
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 120,
+      "loss": 0.0015804810327994907,
+      "mean_cost": 29.07982671188769,
+      "stationarity_rms": 0.09233022613647687,
+      "raw_stationarity_rms": 0.09233022613647687,
+      "elapsed_seconds": 8.817530022002757
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 130,
+      "loss": 0.001396200968771468,
+      "mean_cost": 62.33295178007003,
+      "stationarity_rms": 0.08520259698420067,
+      "raw_stationarity_rms": 0.08520259698420067,
+      "elapsed_seconds": 9.50770460703643
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 140,
+      "loss": 0.001108032103543543,
+      "mean_cost": 13.024757627452562,
+      "stationarity_rms": 0.04055744102280171,
+      "raw_stationarity_rms": 0.04055744102280171,
+      "elapsed_seconds": 10.200378665002063
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 150,
+      "loss": 0.0011920613609730547,
+      "mean_cost": 7.9329789006263844,
+      "stationarity_rms": 0.043540097191168775,
+      "raw_stationarity_rms": 0.043540097191168775,
+      "elapsed_seconds": 10.891847127990332
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 160,
+      "loss": 0.0011594411325278565,
+      "mean_cost": 201.6768129689673,
+      "stationarity_rms": 0.18170909896048026,
+      "raw_stationarity_rms": 0.18170909896048026,
+      "elapsed_seconds": 11.583368377992883
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 170,
+      "loss": 0.0010804773553413705,
+      "mean_cost": 126.89592946343419,
+      "stationarity_rms": 0.14761442666783145,
+      "raw_stationarity_rms": 0.14761442666783145,
+      "elapsed_seconds": 12.275745521008503
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 180,
+      "loss": 0.0009799126394292078,
+      "mean_cost": 168.82075830691394,
+      "stationarity_rms": 0.17529819096333077,
+      "raw_stationarity_rms": 0.17529819096333077,
+      "elapsed_seconds": 12.967353361018468
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 190,
+      "loss": 0.0010128628660256924,
+      "mean_cost": 202.05775035691286,
+      "stationarity_rms": 0.19435236625749525,
+      "raw_stationarity_rms": 0.19435236625749525,
+      "elapsed_seconds": 13.660372082027607
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 200,
+      "loss": 0.001045446435634201,
+      "mean_cost": 304.57846703794735,
+      "stationarity_rms": 0.23189665716390398,
+      "raw_stationarity_rms": 0.23189665716390398,
+      "elapsed_seconds": 14.352413095999509
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 210,
+      "loss": 0.0008595513819584927,
+      "mean_cost": 65.57338741093727,
+      "stationarity_rms": 0.11709165788584432,
+      "raw_stationarity_rms": 0.11709165788584432,
+      "elapsed_seconds": 15.0456911920337
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 220,
+      "loss": 0.0007894909404715681,
+      "mean_cost": 72.31142925687665,
+      "stationarity_rms": 0.1263739157854495,
+      "raw_stationarity_rms": 0.1263739157854495,
+      "elapsed_seconds": 15.739652074989863
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 230,
+      "loss": 0.0007560201638030985,
+      "mean_cost": 131.14497021213538,
+      "stationarity_rms": 0.17218917234195188,
+      "raw_stationarity_rms": 0.17218917234195188,
+      "elapsed_seconds": 16.436784650024492
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 240,
+      "loss": 0.0006045103500792138,
+      "mean_cost": 229.2611067363952,
+      "stationarity_rms": 0.2502853499625258,
+      "raw_stationarity_rms": 0.2502853499625258,
+      "elapsed_seconds": 17.133366563997697
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 250,
+      "loss": 0.0005173929307438563,
+      "mean_cost": 243.13951142675222,
+      "stationarity_rms": 0.2588203088163315,
+      "raw_stationarity_rms": 0.2588203088163315,
+      "elapsed_seconds": 17.830659948987886
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 260,
+      "loss": 0.000614560561269371,
+      "mean_cost": 243.23071008797515,
+      "stationarity_rms": 0.26869761492523536,
+      "raw_stationarity_rms": 0.26869761492523536,
+      "elapsed_seconds": 18.52933007001411
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 270,
+      "loss": 0.001979389888553171,
+      "mean_cost": 69.59127682747024,
+      "stationarity_rms": 0.14908094422118684,
+      "raw_stationarity_rms": 0.14908094422118684,
+      "elapsed_seconds": 19.227367935993243
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 280,
+      "loss": 0.00046455556546471413,
+      "mean_cost": 166.55300736785586,
+      "stationarity_rms": 0.21861455936689655,
+      "raw_stationarity_rms": 0.21861455936689655,
+      "elapsed_seconds": 19.925964093999937
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 290,
+      "loss": 0.0004183851797680157,
+      "mean_cost": 171.04659154254298,
+      "stationarity_rms": 0.2277353818736753,
+      "raw_stationarity_rms": 0.2277353818736753,
+      "elapsed_seconds": 20.625191982020624
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 300,
+      "loss": 0.0004582673223564213,
+      "mean_cost": 142.16276119550378,
+      "stationarity_rms": 0.22267302741677267,
+      "raw_stationarity_rms": 0.22267302741677267,
+      "elapsed_seconds": 21.335731460014358
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 310,
+      "loss": 0.00048319137818007645,
+      "mean_cost": 159.3358447885331,
+      "stationarity_rms": 0.23075431483404826,
+      "raw_stationarity_rms": 0.23075431483404826,
+      "elapsed_seconds": 22.045434789033607
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 320,
+      "loss": 0.00033976451377050324,
+      "mean_cost": 146.3779940510588,
+      "stationarity_rms": 0.22418507442776253,
+      "raw_stationarity_rms": 0.22418507442776253,
+      "elapsed_seconds": 22.75649834203068
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 330,
+      "loss": 0.00034564075794157054,
+      "mean_cost": 120.86099831255817,
+      "stationarity_rms": 0.213213083306634,
+      "raw_stationarity_rms": 0.213213083306634,
+      "elapsed_seconds": 23.46733510500053
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 340,
+      "loss": 0.00033435339799031634,
+      "mean_cost": 180.70417845342865,
+      "stationarity_rms": 0.2277291782025894,
+      "raw_stationarity_rms": 0.2277291782025894,
+      "elapsed_seconds": 24.179490173992235
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 350,
+      "loss": 0.0002533148399157618,
+      "mean_cost": 59.45901601298459,
+      "stationarity_rms": 0.14503018430997053,
+      "raw_stationarity_rms": 0.14503018430997053,
+      "elapsed_seconds": 24.882901335018687
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 360,
+      "loss": 0.00027099812421894584,
+      "mean_cost": 114.1968788976495,
+      "stationarity_rms": 0.15631936996406176,
+      "raw_stationarity_rms": 0.15631936996406176,
+      "elapsed_seconds": 25.58429889398394
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 370,
+      "loss": 0.0006353702429697148,
+      "mean_cost": 108.26619547685547,
+      "stationarity_rms": 0.1873156500815497,
+      "raw_stationarity_rms": 0.1873156500815497,
+      "elapsed_seconds": 26.295894943003077
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 380,
+      "loss": 0.00031791742943681643,
+      "mean_cost": 146.67095587423765,
+      "stationarity_rms": 0.25253646983872163,
+      "raw_stationarity_rms": 0.25253646983872163,
+      "elapsed_seconds": 27.008613587997388
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 390,
+      "loss": 0.00033162226583404114,
+      "mean_cost": 132.0295533003559,
+      "stationarity_rms": 0.22565196556023195,
+      "raw_stationarity_rms": 0.22565196556023195,
+      "elapsed_seconds": 27.721230049035512
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 400,
+      "loss": 0.00023507601746460604,
+      "mean_cost": 50.6497711827152,
+      "stationarity_rms": 0.12454008610099197,
+      "raw_stationarity_rms": 0.12454008610099197,
+      "elapsed_seconds": 28.433667208999395
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 410,
+      "loss": 0.00039978556333661867,
+      "mean_cost": 120.67408119650845,
+      "stationarity_rms": 0.21848821544990485,
+      "raw_stationarity_rms": 0.21848821544990485,
+      "elapsed_seconds": 29.146611784992274
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 420,
+      "loss": 0.000259377886571985,
+      "mean_cost": 192.5887071272354,
+      "stationarity_rms": 0.2352231158134566,
+      "raw_stationarity_rms": 0.2352231158134566,
+      "elapsed_seconds": 29.854377249022946
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 430,
+      "loss": 0.00018698851125138687,
+      "mean_cost": 268.99786111361357,
+      "stationarity_rms": 0.24335338717654562,
+      "raw_stationarity_rms": 0.24335338717654562,
+      "elapsed_seconds": 30.567584245989565
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 440,
+      "loss": 0.0003105614694209764,
+      "mean_cost": 295.5045098636688,
+      "stationarity_rms": 0.2757754190318574,
+      "raw_stationarity_rms": 0.2757754190318574,
+      "elapsed_seconds": 31.28095432999544
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 450,
+      "loss": 0.00043880569081018825,
+      "mean_cost": 380.8889561047346,
+      "stationarity_rms": 0.27595527072788245,
+      "raw_stationarity_rms": 0.27595527072788245,
+      "elapsed_seconds": 31.986227985995356
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 460,
+      "loss": 0.0002106403199038323,
+      "mean_cost": 159.13906667891203,
+      "stationarity_rms": 0.21609043333403438,
+      "raw_stationarity_rms": 0.21609043333403438,
+      "elapsed_seconds": 32.69885855098255
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 470,
+      "loss": 0.00026596233695203145,
+      "mean_cost": 104.99974424765162,
+      "stationarity_rms": 0.1669091037235563,
+      "raw_stationarity_rms": 0.1669091037235563,
+      "elapsed_seconds": 33.41164328501327
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 480,
+      "loss": 0.00024427440581932205,
+      "mean_cost": 471.05109896262394,
+      "stationarity_rms": 0.27692342082525223,
+      "raw_stationarity_rms": 0.27692342082525223,
+      "elapsed_seconds": 34.125001489010174
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 490,
+      "loss": 0.00019663687825693076,
+      "mean_cost": 393.76451273965023,
+      "stationarity_rms": 0.25924107678250113,
+      "raw_stationarity_rms": 0.25924107678250113,
+      "elapsed_seconds": 34.83760127099231
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 500,
+      "loss": 0.00018228234789217945,
+      "mean_cost": 186.50098370089688,
+      "stationarity_rms": 0.2079975326416689,
+      "raw_stationarity_rms": 0.2079975326416689,
+      "elapsed_seconds": 35.550125607987866
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 510,
+      "loss": 0.0002768780427500775,
+      "mean_cost": 392.2389324478835,
+      "stationarity_rms": 0.2549904695654488,
+      "raw_stationarity_rms": 0.2549904695654488,
+      "elapsed_seconds": 36.26303412899142
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 520,
+      "loss": 0.00018674165815738136,
+      "mean_cost": 324.0632767766893,
+      "stationarity_rms": 0.2491671167396529,
+      "raw_stationarity_rms": 0.2491671167396529,
+      "elapsed_seconds": 36.97569526103325
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 530,
+      "loss": 0.00015856849276004478,
+      "mean_cost": 161.06205904450078,
+      "stationarity_rms": 0.19527293144462882,
+      "raw_stationarity_rms": 0.19527293144462882,
+      "elapsed_seconds": 37.68855041702045
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 540,
+      "loss": 0.00023426689091832247,
+      "mean_cost": 326.4849006824801,
+      "stationarity_rms": 0.2538028399261124,
+      "raw_stationarity_rms": 0.2538028399261124,
+      "elapsed_seconds": 38.40092659799848
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 550,
+      "loss": 0.00019119827548853607,
+      "mean_cost": 189.98196948993433,
+      "stationarity_rms": 0.2044530144886117,
+      "raw_stationarity_rms": 0.2044530144886117,
+      "elapsed_seconds": 39.11345993401483
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 560,
+      "loss": 0.00015020364988509787,
+      "mean_cost": 88.7585131400282,
+      "stationarity_rms": 0.1626478774389831,
+      "raw_stationarity_rms": 0.1626478774389831,
+      "elapsed_seconds": 39.825611857988406
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 570,
+      "loss": 0.0002122398783358632,
+      "mean_cost": 396.7663747097132,
+      "stationarity_rms": 0.25463313199458665,
+      "raw_stationarity_rms": 0.25463313199458665,
+      "elapsed_seconds": 40.53917939198436
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 580,
+      "loss": 0.0001668159515916069,
+      "mean_cost": 205.89510109798545,
+      "stationarity_rms": 0.2121737331371914,
+      "raw_stationarity_rms": 0.2121737331371914,
+      "elapsed_seconds": 41.25171034701634
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 590,
+      "loss": 0.0001430127719536305,
+      "mean_cost": 234.69776608492975,
+      "stationarity_rms": 0.20449747131424975,
+      "raw_stationarity_rms": 0.20449747131424975,
+      "elapsed_seconds": 41.96433933702065
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 600,
+      "loss": 0.0001381395135492633,
+      "mean_cost": 156.52301516841618,
+      "stationarity_rms": 0.2009897358028893,
+      "raw_stationarity_rms": 0.2009897358028893,
+      "elapsed_seconds": 42.677560370997526
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 610,
+      "loss": 0.0003492833805052586,
+      "mean_cost": 9.629591312865497,
+      "stationarity_rms": 0.06057515358909023,
+      "raw_stationarity_rms": 0.06057515358909023,
+      "elapsed_seconds": 43.3894750890322
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 620,
+      "loss": 0.00014048256391523006,
+      "mean_cost": 1.6590635043414332,
+      "stationarity_rms": 0.03608277680726468,
+      "raw_stationarity_rms": 0.03608277680726468,
+      "elapsed_seconds": 44.101315014006104
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 630,
+      "loss": 0.00020740009464589136,
+      "mean_cost": 0.6254692412460847,
+      "stationarity_rms": 0.014614630569498101,
+      "raw_stationarity_rms": 0.014614630569498101,
+      "elapsed_seconds": 44.812540198036004
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 640,
+      "loss": 0.0001286428349831963,
+      "mean_cost": 21.79907341625826,
+      "stationarity_rms": 0.09819245325055445,
+      "raw_stationarity_rms": 0.09819245325055445,
+      "elapsed_seconds": 45.52574122801889
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 650,
+      "loss": 0.0001326458781001924,
+      "mean_cost": 89.34865710693703,
+      "stationarity_rms": 0.18158356254677044,
+      "raw_stationarity_rms": 0.18158356254677044,
+      "elapsed_seconds": 46.23828493600013
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 660,
+      "loss": 0.000257018825171812,
+      "mean_cost": 56.50527689473172,
+      "stationarity_rms": 0.1628632070331728,
+      "raw_stationarity_rms": 0.1628632070331728,
+      "elapsed_seconds": 46.9512450780021
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 670,
+      "loss": 9.029220433630086e-05,
+      "mean_cost": 39.80930617391422,
+      "stationarity_rms": 0.11364882534496751,
+      "raw_stationarity_rms": 0.11364882534496751,
+      "elapsed_seconds": 47.663706256018486
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 680,
+      "loss": 0.00015941982369915145,
+      "mean_cost": 64.048520499467,
+      "stationarity_rms": 0.1337615952125018,
+      "raw_stationarity_rms": 0.1337615952125018,
+      "elapsed_seconds": 48.36788979702396
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 690,
+      "loss": 9.103087978762248e-05,
+      "mean_cost": 58.28462352707156,
+      "stationarity_rms": 0.13283278430966342,
+      "raw_stationarity_rms": 0.13283278430966342,
+      "elapsed_seconds": 49.07136589102447
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 700,
+      "loss": 0.0001109683943054564,
+      "mean_cost": 75.81977593564724,
+      "stationarity_rms": 0.15662247080274025,
+      "raw_stationarity_rms": 0.15662247080274025,
+      "elapsed_seconds": 49.772354050015565
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 710,
+      "loss": 0.0001911310712667498,
+      "mean_cost": 102.86485266343468,
+      "stationarity_rms": 0.18172431526997798,
+      "raw_stationarity_rms": 0.18172431526997798,
+      "elapsed_seconds": 50.475304597988725
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 720,
+      "loss": 8.651726716399592e-05,
+      "mean_cost": 113.26949171534832,
+      "stationarity_rms": 0.1695210136146993,
+      "raw_stationarity_rms": 0.1695210136146993,
+      "elapsed_seconds": 51.178476613014936
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 730,
+      "loss": 0.0001020570450820058,
+      "mean_cost": 117.81843758992063,
+      "stationarity_rms": 0.16899579142014765,
+      "raw_stationarity_rms": 0.16899579142014765,
+      "elapsed_seconds": 51.88125446398044
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 740,
+      "loss": 0.00010175188051969644,
+      "mean_cost": 132.6340554886013,
+      "stationarity_rms": 0.17605387082961024,
+      "raw_stationarity_rms": 0.17605387082961024,
+      "elapsed_seconds": 52.58131095801946
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 750,
+      "loss": 7.417023786745162e-05,
+      "mean_cost": 89.01945720988881,
+      "stationarity_rms": 0.16251973602436146,
+      "raw_stationarity_rms": 0.16251973602436146,
+      "elapsed_seconds": 53.28533152898308
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 760,
+      "loss": 0.0004805511660050299,
+      "mean_cost": 190.04643169102485,
+      "stationarity_rms": 0.2088142573718683,
+      "raw_stationarity_rms": 0.2088142573718683,
+      "elapsed_seconds": 53.98720191203756
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 770,
+      "loss": 0.00011931796589877203,
+      "mean_cost": 208.7689095920357,
+      "stationarity_rms": 0.2075320694090838,
+      "raw_stationarity_rms": 0.2075320694090838,
+      "elapsed_seconds": 54.6911930750357
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 780,
+      "loss": 7.053283156380368e-05,
+      "mean_cost": 79.07183993772567,
+      "stationarity_rms": 0.16001490842508828,
+      "raw_stationarity_rms": 0.16001490842508828,
+      "elapsed_seconds": 55.39344182802597
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 790,
+      "loss": 8.265452898075591e-05,
+      "mean_cost": 43.49080559626668,
+      "stationarity_rms": 0.1366007698809585,
+      "raw_stationarity_rms": 0.1366007698809585,
+      "elapsed_seconds": 56.09570051898481
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 800,
+      "loss": 9.269721826993445e-05,
+      "mean_cost": 152.97327450316595,
+      "stationarity_rms": 0.18527681030345278,
+      "raw_stationarity_rms": 0.18527681030345278,
+      "elapsed_seconds": 56.79794045299059
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 810,
+      "loss": 9.238750196934983e-05,
+      "mean_cost": 67.89706706885676,
+      "stationarity_rms": 0.14379511146610272,
+      "raw_stationarity_rms": 0.14379511146610272,
+      "elapsed_seconds": 57.49807809799677
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 820,
+      "loss": 6.868624906094449e-05,
+      "mean_cost": 53.25219438850403,
+      "stationarity_rms": 0.1331344003625521,
+      "raw_stationarity_rms": 0.1331344003625521,
+      "elapsed_seconds": 58.199579635984264
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 830,
+      "loss": 5.061340255453726e-05,
+      "mean_cost": 11.101958814932377,
+      "stationarity_rms": 0.06697201859880791,
+      "raw_stationarity_rms": 0.06697201859880791,
+      "elapsed_seconds": 58.90229683503276
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 840,
+      "loss": 8.974923201633491e-05,
+      "mean_cost": 40.93693961640693,
+      "stationarity_rms": 0.12855374927387062,
+      "raw_stationarity_rms": 0.12855374927387062,
+      "elapsed_seconds": 59.60467404098017
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 850,
+      "loss": 8.779284920883063e-05,
+      "mean_cost": 231.95404825116285,
+      "stationarity_rms": 0.21401521717149485,
+      "raw_stationarity_rms": 0.21401521717149485,
+      "elapsed_seconds": 60.30890292901313
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 860,
+      "loss": 0.00019225272211102488,
+      "mean_cost": 81.66800232964832,
+      "stationarity_rms": 0.1474438666277234,
+      "raw_stationarity_rms": 0.1474438666277234,
+      "elapsed_seconds": 61.01305859698914
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 870,
+      "loss": 8.248389704156336e-05,
+      "mean_cost": 96.75855147195035,
+      "stationarity_rms": 0.1653440906581058,
+      "raw_stationarity_rms": 0.1653440906581058,
+      "elapsed_seconds": 61.716249063028954
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 880,
+      "loss": 6.32978431198908e-05,
+      "mean_cost": 50.19773500447661,
+      "stationarity_rms": 0.12347142695223452,
+      "raw_stationarity_rms": 0.12347142695223452,
+      "elapsed_seconds": 62.41987802402582
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 890,
+      "loss": 0.0002927404814375032,
+      "mean_cost": 45.57288467629827,
+      "stationarity_rms": 0.12627173756195156,
+      "raw_stationarity_rms": 0.12627173756195156,
+      "elapsed_seconds": 63.124820981989615
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 900,
+      "loss": 9.217845484447518e-05,
+      "mean_cost": 104.09563938514302,
+      "stationarity_rms": 0.16691795531422632,
+      "raw_stationarity_rms": 0.16691795531422632,
+      "elapsed_seconds": 63.83013637200929
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 910,
+      "loss": 5.0755029453061014e-05,
+      "mean_cost": 105.16325766558835,
+      "stationarity_rms": 0.15672811846770615,
+      "raw_stationarity_rms": 0.15672811846770615,
+      "elapsed_seconds": 64.53359952499159
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 920,
+      "loss": 0.000123000070998526,
+      "mean_cost": 129.81274715328482,
+      "stationarity_rms": 0.1723562399663589,
+      "raw_stationarity_rms": 0.1723562399663589,
+      "elapsed_seconds": 65.23740119603463
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 930,
+      "loss": 0.00028124659972109475,
+      "mean_cost": 60.30493873185611,
+      "stationarity_rms": 0.13699584904169185,
+      "raw_stationarity_rms": 0.13699584904169185,
+      "elapsed_seconds": 65.94062006502645
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 940,
+      "loss": 4.908176486897123e-05,
+      "mean_cost": 84.8847363831336,
+      "stationarity_rms": 0.1558879643709378,
+      "raw_stationarity_rms": 0.1558879643709378,
+      "elapsed_seconds": 66.64579922100529
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 950,
+      "loss": 7.27237616921782e-05,
+      "mean_cost": 19.484863387060386,
+      "stationarity_rms": 0.09874464404592993,
+      "raw_stationarity_rms": 0.09874464404592993,
+      "elapsed_seconds": 67.34766188898357
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 960,
+      "loss": 6.928457105527213e-05,
+      "mean_cost": 28.048646615169933,
+      "stationarity_rms": 0.11772440044856612,
+      "raw_stationarity_rms": 0.11772440044856612,
+      "elapsed_seconds": 68.06171085499227
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 970,
+      "loss": 0.00010332713234212167,
+      "mean_cost": 122.3633544499581,
+      "stationarity_rms": 0.17155449967830352,
+      "raw_stationarity_rms": 0.17155449967830352,
+      "elapsed_seconds": 68.77592513198033
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 980,
+      "loss": 6.832257724899078e-05,
+      "mean_cost": 59.89822856311635,
+      "stationarity_rms": 0.14938226423838363,
+      "raw_stationarity_rms": 0.14938226423838363,
+      "elapsed_seconds": 69.48612016398693
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 990,
+      "loss": 5.779570436282178e-05,
+      "mean_cost": 48.39634377438358,
+      "stationarity_rms": 0.1391213196148931,
+      "raw_stationarity_rms": 0.1391213196148931,
+      "elapsed_seconds": 70.18806528998539
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1000,
+      "loss": 0.0002057556800678818,
+      "mean_cost": 172.67856505795817,
+      "stationarity_rms": 0.16309767655613877,
+      "raw_stationarity_rms": 0.16309767655613877,
+      "elapsed_seconds": 70.90052671503508
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1010,
+      "loss": 0.00010153628783045555,
+      "mean_cost": 53.508005399100206,
+      "stationarity_rms": 0.1463135978521172,
+      "raw_stationarity_rms": 0.1463135978521172,
+      "elapsed_seconds": 71.61467431898927
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1020,
+      "loss": 5.63177400865006e-05,
+      "mean_cost": 14.525154468094811,
+      "stationarity_rms": 0.08394373427947273,
+      "raw_stationarity_rms": 0.08394373427947273,
+      "elapsed_seconds": 72.32825576298637
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1030,
+      "loss": 5.2588036035682e-05,
+      "mean_cost": 9.409750938446132,
+      "stationarity_rms": 0.0704350230630481,
+      "raw_stationarity_rms": 0.0704350230630481,
+      "elapsed_seconds": 73.04159664199688
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1040,
+      "loss": 8.739246176799279e-05,
+      "mean_cost": 42.974639125775994,
+      "stationarity_rms": 0.13507049520963602,
+      "raw_stationarity_rms": 0.13507049520963602,
+      "elapsed_seconds": 73.75545351300389
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1050,
+      "loss": 8.265234546827766e-05,
+      "mean_cost": 13.95692905438113,
+      "stationarity_rms": 0.06051411695142042,
+      "raw_stationarity_rms": 0.06051411695142042,
+      "elapsed_seconds": 74.46882271202048
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1060,
+      "loss": 0.00022721120113828648,
+      "mean_cost": 258.851518303884,
+      "stationarity_rms": 0.21387050752171377,
+      "raw_stationarity_rms": 0.21387050752171377,
+      "elapsed_seconds": 75.1830370540265
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1070,
+      "loss": 5.8044245094018325e-05,
+      "mean_cost": 45.00042983016395,
+      "stationarity_rms": 0.1255466242941635,
+      "raw_stationarity_rms": 0.1255466242941635,
+      "elapsed_seconds": 75.896755098016
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1080,
+      "loss": 0.00012508354592966766,
+      "mean_cost": 147.7663702675937,
+      "stationarity_rms": 0.2061899800253197,
+      "raw_stationarity_rms": 0.2061899800253197,
+      "elapsed_seconds": 76.59903491102159
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1090,
+      "loss": 4.157589031935495e-05,
+      "mean_cost": 40.61191602135157,
+      "stationarity_rms": 0.11332052324049532,
+      "raw_stationarity_rms": 0.11332052324049532,
+      "elapsed_seconds": 77.30221214698395
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1100,
+      "loss": 5.969335900547396e-05,
+      "mean_cost": 127.91202101475092,
+      "stationarity_rms": 0.20393262915049182,
+      "raw_stationarity_rms": 0.20393262915049182,
+      "elapsed_seconds": 78.00866594101535
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1110,
+      "loss": 5.675041823449724e-05,
+      "mean_cost": 195.15480653577674,
+      "stationarity_rms": 0.19011180700275232,
+      "raw_stationarity_rms": 0.19011180700275232,
+      "elapsed_seconds": 78.71081917203264
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1120,
+      "loss": 4.751089566548174e-05,
+      "mean_cost": 97.26640893009883,
+      "stationarity_rms": 0.1985738665403528,
+      "raw_stationarity_rms": 0.1985738665403528,
+      "elapsed_seconds": 79.41418270301074
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1130,
+      "loss": 4.56597484789412e-05,
+      "mean_cost": 73.01659154082671,
+      "stationarity_rms": 0.15613465190161532,
+      "raw_stationarity_rms": 0.15613465190161532,
+      "elapsed_seconds": 80.11864688998321
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1140,
+      "loss": 3.4911921319867794e-05,
+      "mean_cost": 137.12716128241328,
+      "stationarity_rms": 0.2112194254384542,
+      "raw_stationarity_rms": 0.2112194254384542,
+      "elapsed_seconds": 80.82135393103817
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1150,
+      "loss": 0.00016281558826309123,
+      "mean_cost": 97.84114750133742,
+      "stationarity_rms": 0.1752844334623025,
+      "raw_stationarity_rms": 0.1752844334623025,
+      "elapsed_seconds": 81.52499881898984
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1160,
+      "loss": 4.978115318391236e-05,
+      "mean_cost": 61.302209192407226,
+      "stationarity_rms": 0.1523175049122962,
+      "raw_stationarity_rms": 0.1523175049122962,
+      "elapsed_seconds": 82.23883766599465
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1170,
+      "loss": 4.965685229623828e-05,
+      "mean_cost": 69.07266086840099,
+      "stationarity_rms": 0.18617819511443426,
+      "raw_stationarity_rms": 0.18617819511443426,
+      "elapsed_seconds": 82.95329581998521
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1180,
+      "loss": 2.5258840827768144e-05,
+      "mean_cost": 77.27486998514861,
+      "stationarity_rms": 0.1953319660675371,
+      "raw_stationarity_rms": 0.1953319660675371,
+      "elapsed_seconds": 83.65784578101011
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1190,
+      "loss": 3.816078144157732e-05,
+      "mean_cost": 53.39597179097467,
+      "stationarity_rms": 0.17225066653840582,
+      "raw_stationarity_rms": 0.17225066653840582,
+      "elapsed_seconds": 84.36940092500299
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1200,
+      "loss": 2.5924290109281553e-05,
+      "mean_cost": 31.44277023724429,
+      "stationarity_rms": 0.13380009456686692,
+      "raw_stationarity_rms": 0.13380009456686692,
+      "elapsed_seconds": 85.07104233599966
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1210,
+      "loss": 7.022491692925878e-05,
+      "mean_cost": 23.001278341910393,
+      "stationarity_rms": 0.11121380567457474,
+      "raw_stationarity_rms": 0.11121380567457474,
+      "elapsed_seconds": 85.77365838398691
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1220,
+      "loss": 3.2024959565453405e-05,
+      "mean_cost": 20.75718265935776,
+      "stationarity_rms": 0.0900140758984354,
+      "raw_stationarity_rms": 0.0900140758984354,
+      "elapsed_seconds": 86.47695337003097
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1230,
+      "loss": 4.1538710593393536e-05,
+      "mean_cost": 6.231430443230245,
+      "stationarity_rms": 0.050208183346390954,
+      "raw_stationarity_rms": 0.050208183346390954,
+      "elapsed_seconds": 87.1806255170377
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1240,
+      "loss": 3.278005806636208e-05,
+      "mean_cost": 7.066184126796166,
+      "stationarity_rms": 0.06623324335974791,
+      "raw_stationarity_rms": 0.06623324335974791,
+      "elapsed_seconds": 87.88237177900737
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1250,
+      "loss": 3.5224905511226446e-05,
+      "mean_cost": 18.24550857127568,
+      "stationarity_rms": 0.09107102216622041,
+      "raw_stationarity_rms": 0.09107102216622041,
+      "elapsed_seconds": 88.58337566902628
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1260,
+      "loss": 8.60325315592432e-05,
+      "mean_cost": 75.28556737821049,
+      "stationarity_rms": 0.15630921937858794,
+      "raw_stationarity_rms": 0.15630921937858794,
+      "elapsed_seconds": 89.28438387601636
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1270,
+      "loss": 2.5703215579818443e-05,
+      "mean_cost": 103.43986471038859,
+      "stationarity_rms": 0.20046926927298153,
+      "raw_stationarity_rms": 0.20046926927298153,
+      "elapsed_seconds": 89.98563157301396
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1280,
+      "loss": 5.681328661726182e-05,
+      "mean_cost": 41.09263266972958,
+      "stationarity_rms": 0.13125252781594765,
+      "raw_stationarity_rms": 0.13125252781594765,
+      "elapsed_seconds": 90.68702727800701
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1290,
+      "loss": 3.731938134231521e-05,
+      "mean_cost": 30.46345548104074,
+      "stationarity_rms": 0.12060246832207717,
+      "raw_stationarity_rms": 0.12060246832207717,
+      "elapsed_seconds": 91.38810927898157
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1300,
+      "loss": 2.9346261856531328e-05,
+      "mean_cost": 79.25371875529282,
+      "stationarity_rms": 0.1582610306173479,
+      "raw_stationarity_rms": 0.1582610306173479,
+      "elapsed_seconds": 92.08975922100944
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1310,
+      "loss": 3.477213634318811e-05,
+      "mean_cost": 69.23028625810858,
+      "stationarity_rms": 0.15780853556932722,
+      "raw_stationarity_rms": 0.15780853556932722,
+      "elapsed_seconds": 92.79272964200936
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1320,
+      "loss": 5.201583682737249e-05,
+      "mean_cost": 134.37195301786912,
+      "stationarity_rms": 0.21626689116557907,
+      "raw_stationarity_rms": 0.21626689116557907,
+      "elapsed_seconds": 93.4956946609891
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1330,
+      "loss": 3.9412282434900284e-05,
+      "mean_cost": 127.91804616272859,
+      "stationarity_rms": 0.16501791630739404,
+      "raw_stationarity_rms": 0.16501791630739404,
+      "elapsed_seconds": 94.1992658119998
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1340,
+      "loss": 2.866921141132791e-05,
+      "mean_cost": 100.59721285054488,
+      "stationarity_rms": 0.16220917727315057,
+      "raw_stationarity_rms": 0.16220917727315057,
+      "elapsed_seconds": 94.902931129036
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1350,
+      "loss": 4.5340835098352194e-05,
+      "mean_cost": 134.19458994042571,
+      "stationarity_rms": 0.20114910705645686,
+      "raw_stationarity_rms": 0.20114910705645686,
+      "elapsed_seconds": 95.60639611701481
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1360,
+      "loss": 3.294682133143454e-05,
+      "mean_cost": 83.89552270134318,
+      "stationarity_rms": 0.17040691219126486,
+      "raw_stationarity_rms": 0.17040691219126486,
+      "elapsed_seconds": 96.30973357200855
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1370,
+      "loss": 2.8176254011039286e-05,
+      "mean_cost": 69.71519828776309,
+      "stationarity_rms": 0.1495655984110866,
+      "raw_stationarity_rms": 0.1495655984110866,
+      "elapsed_seconds": 97.01350476499647
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1380,
+      "loss": 3.331103045608429e-05,
+      "mean_cost": 167.99451660202874,
+      "stationarity_rms": 0.1799184315000417,
+      "raw_stationarity_rms": 0.1799184315000417,
+      "elapsed_seconds": 97.71864034899045
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1390,
+      "loss": 3.511454282689991e-05,
+      "mean_cost": 225.22792266972448,
+      "stationarity_rms": 0.22173089016072725,
+      "raw_stationarity_rms": 0.22173089016072725,
+      "elapsed_seconds": 98.4235190480249
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1400,
+      "loss": 2.325570888036853e-05,
+      "mean_cost": 160.42896774192772,
+      "stationarity_rms": 0.16987056445140328,
+      "raw_stationarity_rms": 0.16987056445140328,
+      "elapsed_seconds": 99.12800538499141
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1410,
+      "loss": 6.339593586786867e-05,
+      "mean_cost": 192.53423947080162,
+      "stationarity_rms": 0.21256047662405875,
+      "raw_stationarity_rms": 0.21256047662405875,
+      "elapsed_seconds": 99.83298399898922
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1420,
+      "loss": 1.840922411613661e-05,
+      "mean_cost": 177.0249255141146,
+      "stationarity_rms": 0.18033470818288247,
+      "raw_stationarity_rms": 0.18033470818288247,
+      "elapsed_seconds": 100.53798665700015
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1430,
+      "loss": 2.8177018770166056e-05,
+      "mean_cost": 148.67811485621021,
+      "stationarity_rms": 0.17098387070714352,
+      "raw_stationarity_rms": 0.17098387070714352,
+      "elapsed_seconds": 101.24456534598721
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1440,
+      "loss": 1.8761489024361372e-05,
+      "mean_cost": 148.03814026572584,
+      "stationarity_rms": 0.16984458541742922,
+      "raw_stationarity_rms": 0.16984458541742922,
+      "elapsed_seconds": 101.94894875300815
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1450,
+      "loss": 2.4220866827310203e-05,
+      "mean_cost": 145.24610326223151,
+      "stationarity_rms": 0.18010152387698244,
+      "raw_stationarity_rms": 0.18010152387698244,
+      "elapsed_seconds": 102.65267361601582
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1460,
+      "loss": 0.00011396789561996743,
+      "mean_cost": 140.54095995511491,
+      "stationarity_rms": 0.17228713387970823,
+      "raw_stationarity_rms": 0.17228713387970823,
+      "elapsed_seconds": 103.35542627301766
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1470,
+      "loss": 3.057406659833025e-05,
+      "mean_cost": 172.17508351995232,
+      "stationarity_rms": 0.22040368318704573,
+      "raw_stationarity_rms": 0.22040368318704573,
+      "elapsed_seconds": 104.06973000901053
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1480,
+      "loss": 3.103900273085755e-05,
+      "mean_cost": 235.9628238194788,
+      "stationarity_rms": 0.21721431829379378,
+      "raw_stationarity_rms": 0.21721431829379378,
+      "elapsed_seconds": 104.78469278803095
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1490,
+      "loss": 3.6919432345079724e-05,
+      "mean_cost": 126.96919197698799,
+      "stationarity_rms": 0.1739592090198677,
+      "raw_stationarity_rms": 0.1739592090198677,
+      "elapsed_seconds": 105.49755265703425
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1500,
+      "loss": 2.3093301419739636e-05,
+      "mean_cost": 137.05715808964572,
+      "stationarity_rms": 0.17436473674302683,
+      "raw_stationarity_rms": 0.17436473674302683,
+      "elapsed_seconds": 106.21283937303815
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1510,
+      "loss": 3.260770871585119e-05,
+      "mean_cost": 126.83789485262267,
+      "stationarity_rms": 0.16839758532978247,
+      "raw_stationarity_rms": 0.16839758532978247,
+      "elapsed_seconds": 106.92812402400887
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1520,
+      "loss": 2.3783308678200323e-05,
+      "mean_cost": 105.20358427587055,
+      "stationarity_rms": 0.180053618019049,
+      "raw_stationarity_rms": 0.180053618019049,
+      "elapsed_seconds": 107.64261878299294
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1530,
+      "loss": 5.300873072376812e-05,
+      "mean_cost": 131.4118954008897,
+      "stationarity_rms": 0.17947971499202536,
+      "raw_stationarity_rms": 0.17947971499202536,
+      "elapsed_seconds": 108.35720621503424
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1540,
+      "loss": 3.6505479805815044e-05,
+      "mean_cost": 239.8219130898321,
+      "stationarity_rms": 0.21733042929515975,
+      "raw_stationarity_rms": 0.21733042929515975,
+      "elapsed_seconds": 109.06074514298234
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1550,
+      "loss": 2.201085353124568e-05,
+      "mean_cost": 236.61075327500194,
+      "stationarity_rms": 0.22108768133932596,
+      "raw_stationarity_rms": 0.22108768133932596,
+      "elapsed_seconds": 109.76366614503786
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1560,
+      "loss": 2.7078815773811977e-05,
+      "mean_cost": 150.97811505321675,
+      "stationarity_rms": 0.18213408389897434,
+      "raw_stationarity_rms": 0.18213408389897434,
+      "elapsed_seconds": 110.47823104000418
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1570,
+      "loss": 2.5302820631713614e-05,
+      "mean_cost": 134.95073132599978,
+      "stationarity_rms": 0.17365762961163853,
+      "raw_stationarity_rms": 0.17365762961163853,
+      "elapsed_seconds": 111.18100241600769
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1580,
+      "loss": 1.764446141722864e-05,
+      "mean_cost": 146.19462816732462,
+      "stationarity_rms": 0.18263144212611032,
+      "raw_stationarity_rms": 0.18263144212611032,
+      "elapsed_seconds": 111.884551146999
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1590,
+      "loss": 2.2222649964792276e-05,
+      "mean_cost": 132.63634527675518,
+      "stationarity_rms": 0.17701970870544992,
+      "raw_stationarity_rms": 0.17701970870544992,
+      "elapsed_seconds": 112.58820310200099
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1600,
+      "loss": 1.732333970718568e-05,
+      "mean_cost": 88.25271878656982,
+      "stationarity_rms": 0.16734984506527723,
+      "raw_stationarity_rms": 0.16734984506527723,
+      "elapsed_seconds": 113.29156907502329
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1610,
+      "loss": 1.5043544695184556e-05,
+      "mean_cost": 131.49131843683568,
+      "stationarity_rms": 0.18435074713217783,
+      "raw_stationarity_rms": 0.18435074713217783,
+      "elapsed_seconds": 113.99721380602568
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1620,
+      "loss": 3.238727157635834e-05,
+      "mean_cost": 143.3891863306053,
+      "stationarity_rms": 0.17704398682999023,
+      "raw_stationarity_rms": 0.17704398682999023,
+      "elapsed_seconds": 114.70173522603
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1630,
+      "loss": 2.7686075993112054e-05,
+      "mean_cost": 112.77796816611828,
+      "stationarity_rms": 0.17379199698610928,
+      "raw_stationarity_rms": 0.17379199698610928,
+      "elapsed_seconds": 115.40705123299267
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1640,
+      "loss": 1.6322116359114835e-05,
+      "mean_cost": 138.69463867898554,
+      "stationarity_rms": 0.1833280055597856,
+      "raw_stationarity_rms": 0.1833280055597856,
+      "elapsed_seconds": 116.10949601302855
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1650,
+      "loss": 2.863160910515945e-05,
+      "mean_cost": 119.1366973193628,
+      "stationarity_rms": 0.18093650247327414,
+      "raw_stationarity_rms": 0.18093650247327414,
+      "elapsed_seconds": 116.81228663399816
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1660,
+      "loss": 1.4272619013694352e-05,
+      "mean_cost": 149.55851076220452,
+      "stationarity_rms": 0.1838843723967963,
+      "raw_stationarity_rms": 0.1838843723967963,
+      "elapsed_seconds": 117.51714759803144
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1670,
+      "loss": 1.1386421636254747e-05,
+      "mean_cost": 139.41870474895666,
+      "stationarity_rms": 0.18686763722714783,
+      "raw_stationarity_rms": 0.18686763722714783,
+      "elapsed_seconds": 118.21866498398595
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1680,
+      "loss": 3.16758041990863e-05,
+      "mean_cost": 118.7760454645541,
+      "stationarity_rms": 0.17827356374040695,
+      "raw_stationarity_rms": 0.17827356374040695,
+      "elapsed_seconds": 118.93216063501313
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1690,
+      "loss": 2.1266320826348082e-05,
+      "mean_cost": 135.39218405460022,
+      "stationarity_rms": 0.1871669565171511,
+      "raw_stationarity_rms": 0.1871669565171511,
+      "elapsed_seconds": 119.64663955901051
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1700,
+      "loss": 1.2236975408621818e-05,
+      "mean_cost": 134.07232526240233,
+      "stationarity_rms": 0.1833697889585136,
+      "raw_stationarity_rms": 0.1833697889585136,
+      "elapsed_seconds": 120.36203136300901
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1710,
+      "loss": 1.785170550177712e-05,
+      "mean_cost": 164.76464499510706,
+      "stationarity_rms": 0.21676901933482204,
+      "raw_stationarity_rms": 0.21676901933482204,
+      "elapsed_seconds": 121.07647727098083
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1720,
+      "loss": 1.6299282485401296e-05,
+      "mean_cost": 126.79283072839522,
+      "stationarity_rms": 0.18343618055564415,
+      "raw_stationarity_rms": 0.18343618055564415,
+      "elapsed_seconds": 121.79121293500066
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1730,
+      "loss": 1.556001154861694e-05,
+      "mean_cost": 126.52092307882427,
+      "stationarity_rms": 0.18695727664933656,
+      "raw_stationarity_rms": 0.18695727664933656,
+      "elapsed_seconds": 122.49496343400097
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1740,
+      "loss": 1.3527213209901116e-05,
+      "mean_cost": 128.1913591721474,
+      "stationarity_rms": 0.2200636153404625,
+      "raw_stationarity_rms": 0.2200636153404625,
+      "elapsed_seconds": 123.19629508000799
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1750,
+      "loss": 1.2315476299081217e-05,
+      "mean_cost": 99.30917087184255,
+      "stationarity_rms": 0.20557591603795253,
+      "raw_stationarity_rms": 0.20557591603795253,
+      "elapsed_seconds": 123.90140344802057
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1760,
+      "loss": 1.7485630188390498e-05,
+      "mean_cost": 228.04992244499846,
+      "stationarity_rms": 0.226667030654643,
+      "raw_stationarity_rms": 0.226667030654643,
+      "elapsed_seconds": 124.6033605200355
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1770,
+      "loss": 2.4678103953171283e-05,
+      "mean_cost": 234.97693693761505,
+      "stationarity_rms": 0.2271958295876856,
+      "raw_stationarity_rms": 0.2271958295876856,
+      "elapsed_seconds": 125.30871867702808
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1780,
+      "loss": 5.002171650393049e-05,
+      "mean_cost": 245.906943926222,
+      "stationarity_rms": 0.22670775652912217,
+      "raw_stationarity_rms": 0.22670775652912217,
+      "elapsed_seconds": 126.01171735103708
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1790,
+      "loss": 2.8318703868878647e-05,
+      "mean_cost": 159.85691694174437,
+      "stationarity_rms": 0.18363385349223948,
+      "raw_stationarity_rms": 0.18363385349223948,
+      "elapsed_seconds": 126.71349521103548
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1800,
+      "loss": 1.0928469513114434e-05,
+      "mean_cost": 159.85121402154417,
+      "stationarity_rms": 0.18794788020585254,
+      "raw_stationarity_rms": 0.18794788020585254,
+      "elapsed_seconds": 127.41574469901389
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1810,
+      "loss": 1.2786909016339136e-05,
+      "mean_cost": 159.66239070164423,
+      "stationarity_rms": 0.18862890334383228,
+      "raw_stationarity_rms": 0.18862890334383228,
+      "elapsed_seconds": 128.11794759798795
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1820,
+      "loss": 1.1738103962688849e-05,
+      "mean_cost": 152.30051558635455,
+      "stationarity_rms": 0.1877101721932297,
+      "raw_stationarity_rms": 0.1877101721932297,
+      "elapsed_seconds": 128.82034980203025
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1830,
+      "loss": 1.5039490461907832e-05,
+      "mean_cost": 162.1855175145095,
+      "stationarity_rms": 0.18968188513828732,
+      "raw_stationarity_rms": 0.18968188513828732,
+      "elapsed_seconds": 129.52350303001003
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1840,
+      "loss": 1.2934792744919006e-05,
+      "mean_cost": 149.69293939823208,
+      "stationarity_rms": 0.1878821066078373,
+      "raw_stationarity_rms": 0.1878821066078373,
+      "elapsed_seconds": 130.23828962200787
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1850,
+      "loss": 1.2970225688437996e-05,
+      "mean_cost": 157.30902983468812,
+      "stationarity_rms": 0.19088792206701385,
+      "raw_stationarity_rms": 0.19088792206701385,
+      "elapsed_seconds": 130.9529546140111
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1860,
+      "loss": 2.6109605792380947e-05,
+      "mean_cost": 116.31882126395936,
+      "stationarity_rms": 0.1838564121957297,
+      "raw_stationarity_rms": 0.1838564121957297,
+      "elapsed_seconds": 131.66778819198953
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1870,
+      "loss": 1.5541324600439554e-05,
+      "mean_cost": 143.80900388743225,
+      "stationarity_rms": 0.19039931640608912,
+      "raw_stationarity_rms": 0.19039931640608912,
+      "elapsed_seconds": 132.38280994299566
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1880,
+      "loss": 1.03104763264063e-05,
+      "mean_cost": 138.2964334837494,
+      "stationarity_rms": 0.18945258292902492,
+      "raw_stationarity_rms": 0.18945258292902492,
+      "elapsed_seconds": 133.09764175402233
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1890,
+      "loss": 1.8057048571942736e-05,
+      "mean_cost": 51.37583020356949,
+      "stationarity_rms": 0.13128951444348222,
+      "raw_stationarity_rms": 0.13128951444348222,
+      "elapsed_seconds": 133.81223739898996
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1900,
+      "loss": 1.1666922421372515e-05,
+      "mean_cost": 142.2092316609009,
+      "stationarity_rms": 0.19367900500379134,
+      "raw_stationarity_rms": 0.19367900500379134,
+      "elapsed_seconds": 134.52674171002582
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1910,
+      "loss": 1.0365188128632284e-05,
+      "mean_cost": 86.01038603300971,
+      "stationarity_rms": 0.18547536902255798,
+      "raw_stationarity_rms": 0.18547536902255798,
+      "elapsed_seconds": 135.24149595102062
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1920,
+      "loss": 1.2856012112756612e-05,
+      "mean_cost": 152.80149029154757,
+      "stationarity_rms": 0.19258038875627914,
+      "raw_stationarity_rms": 0.19258038875627914,
+      "elapsed_seconds": 135.95613359002164
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1930,
+      "loss": 1.0005800759338422e-05,
+      "mean_cost": 102.22902847676264,
+      "stationarity_rms": 0.19875202798825664,
+      "raw_stationarity_rms": 0.19875202798825664,
+      "elapsed_seconds": 136.6710151580046
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1940,
+      "loss": 1.1948066965400086e-05,
+      "mean_cost": 133.6923490350912,
+      "stationarity_rms": 0.19133353331383768,
+      "raw_stationarity_rms": 0.19133353331383768,
+      "elapsed_seconds": 137.38545778702246
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1950,
+      "loss": 9.48557888110324e-06,
+      "mean_cost": 104.60022265050523,
+      "stationarity_rms": 0.18093276404980402,
+      "raw_stationarity_rms": 0.18093276404980402,
+      "elapsed_seconds": 138.10021937603597
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1960,
+      "loss": 1.8713415768631683e-05,
+      "mean_cost": 136.9948248796639,
+      "stationarity_rms": 0.1882138754174186,
+      "raw_stationarity_rms": 0.1882138754174186,
+      "elapsed_seconds": 138.81503883301048
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1970,
+      "loss": 1.2563073601288472e-05,
+      "mean_cost": 87.59497747230239,
+      "stationarity_rms": 0.17192389281556744,
+      "raw_stationarity_rms": 0.17192389281556744,
+      "elapsed_seconds": 139.52986203500768
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1980,
+      "loss": 1.005832627017141e-05,
+      "mean_cost": 138.08645037094715,
+      "stationarity_rms": 0.19581227943278826,
+      "raw_stationarity_rms": 0.19581227943278826,
+      "elapsed_seconds": 140.245273515
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 1990,
+      "loss": 1.4272437853997688e-05,
+      "mean_cost": 144.554289262264,
+      "stationarity_rms": 0.19786286065273528,
+      "raw_stationarity_rms": 0.19786286065273528,
+      "elapsed_seconds": 140.9599909450044
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2000,
+      "loss": 6.801099519694791e-06,
+      "mean_cost": 125.49636060083694,
+      "stationarity_rms": 0.19352261436056487,
+      "raw_stationarity_rms": 0.19352261436056487,
+      "elapsed_seconds": 141.67451711301692
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2010,
+      "loss": 7.649945994246771e-06,
+      "mean_cost": 125.54554570431173,
+      "stationarity_rms": 0.19513652981201715,
+      "raw_stationarity_rms": 0.19513652981201715,
+      "elapsed_seconds": 142.38937881198945
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2020,
+      "loss": 2.073701202572853e-05,
+      "mean_cost": 100.68632650790292,
+      "stationarity_rms": 0.18270668624617648,
+      "raw_stationarity_rms": 0.18270668624617648,
+      "elapsed_seconds": 143.10423226398416
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2030,
+      "loss": 9.846676161178546e-06,
+      "mean_cost": 126.51078278592195,
+      "stationarity_rms": 0.18935050985139532,
+      "raw_stationarity_rms": 0.18935050985139532,
+      "elapsed_seconds": 143.81873370101675
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2040,
+      "loss": 6.983560132645712e-06,
+      "mean_cost": 130.27331055466016,
+      "stationarity_rms": 0.19353454821528376,
+      "raw_stationarity_rms": 0.19353454821528376,
+      "elapsed_seconds": 144.533368067001
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2050,
+      "loss": 7.635658304991064e-06,
+      "mean_cost": 111.68009892444095,
+      "stationarity_rms": 0.18855990493224817,
+      "raw_stationarity_rms": 0.18855990493224817,
+      "elapsed_seconds": 145.24789745401358
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2060,
+      "loss": 7.992414889029744e-06,
+      "mean_cost": 96.86300199301846,
+      "stationarity_rms": 0.18160826814337785,
+      "raw_stationarity_rms": 0.18160826814337785,
+      "elapsed_seconds": 145.9622972040088
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2070,
+      "loss": 8.666944926673008e-06,
+      "mean_cost": 83.43491221002537,
+      "stationarity_rms": 0.17193924359543952,
+      "raw_stationarity_rms": 0.17193924359543952,
+      "elapsed_seconds": 146.67644052999094
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2080,
+      "loss": 9.163507009464277e-06,
+      "mean_cost": 42.15128807439446,
+      "stationarity_rms": 0.12204338037952289,
+      "raw_stationarity_rms": 0.12204338037952289,
+      "elapsed_seconds": 147.39057020802284
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2090,
+      "loss": 7.684479063543163e-06,
+      "mean_cost": 45.36034175832015,
+      "stationarity_rms": 0.12960700323330554,
+      "raw_stationarity_rms": 0.12960700323330554,
+      "elapsed_seconds": 148.10456975002307
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2100,
+      "loss": 7.437823981396517e-06,
+      "mean_cost": 81.2485042814309,
+      "stationarity_rms": 0.169141699024458,
+      "raw_stationarity_rms": 0.169141699024458,
+      "elapsed_seconds": 148.81885362701723
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2110,
+      "loss": 7.498568568350143e-06,
+      "mean_cost": 74.08128622921359,
+      "stationarity_rms": 0.164512922739907,
+      "raw_stationarity_rms": 0.164512922739907,
+      "elapsed_seconds": 149.53333140700124
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2120,
+      "loss": 8.00225594598671e-06,
+      "mean_cost": 78.22886316933273,
+      "stationarity_rms": 0.17689488123361993,
+      "raw_stationarity_rms": 0.17689488123361993,
+      "elapsed_seconds": 150.24875188502483
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2130,
+      "loss": 8.224900157028627e-06,
+      "mean_cost": 81.18706366421216,
+      "stationarity_rms": 0.18212981450719792,
+      "raw_stationarity_rms": 0.18212981450719792,
+      "elapsed_seconds": 150.96319639898138
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2140,
+      "loss": 7.301574989683361e-06,
+      "mean_cost": 96.73407300628544,
+      "stationarity_rms": 0.19789802098770126,
+      "raw_stationarity_rms": 0.19789802098770126,
+      "elapsed_seconds": 151.67761191900354
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2150,
+      "loss": 1.0154762877388032e-05,
+      "mean_cost": 116.761818852982,
+      "stationarity_rms": 0.20914203651942415,
+      "raw_stationarity_rms": 0.20914203651942415,
+      "elapsed_seconds": 152.39207764103776
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2160,
+      "loss": 7.706364244246266e-06,
+      "mean_cost": 140.4016195901891,
+      "stationarity_rms": 0.21991108020080646,
+      "raw_stationarity_rms": 0.21991108020080646,
+      "elapsed_seconds": 153.1068200840382
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2170,
+      "loss": 8.440933125785776e-06,
+      "mean_cost": 64.07209989050527,
+      "stationarity_rms": 0.1545390621928343,
+      "raw_stationarity_rms": 0.1545390621928343,
+      "elapsed_seconds": 153.82156201498583
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2180,
+      "loss": 6.964228215043085e-06,
+      "mean_cost": 116.42975935662328,
+      "stationarity_rms": 0.2110158822711405,
+      "raw_stationarity_rms": 0.2110158822711405,
+      "elapsed_seconds": 154.5364165059873
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2190,
+      "loss": 8.533366039950808e-06,
+      "mean_cost": 122.93268904087674,
+      "stationarity_rms": 0.2144510762145701,
+      "raw_stationarity_rms": 0.2144510762145701,
+      "elapsed_seconds": 155.25154610502068
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2200,
+      "loss": 6.294866953108436e-06,
+      "mean_cost": 130.86671280775502,
+      "stationarity_rms": 0.21768146132297986,
+      "raw_stationarity_rms": 0.21768146132297986,
+      "elapsed_seconds": 155.96649083402008
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2210,
+      "loss": 1.4877395067424004e-05,
+      "mean_cost": 162.09399968214282,
+      "stationarity_rms": 0.22567399606385638,
+      "raw_stationarity_rms": 0.22567399606385638,
+      "elapsed_seconds": 156.6813217769959
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2220,
+      "loss": 7.130335193012083e-06,
+      "mean_cost": 141.97408989602687,
+      "stationarity_rms": 0.22176873161653277,
+      "raw_stationarity_rms": 0.22176873161653277,
+      "elapsed_seconds": 157.39600311598042
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2230,
+      "loss": 8.942757518492583e-06,
+      "mean_cost": 121.86282979657327,
+      "stationarity_rms": 0.21458610836285108,
+      "raw_stationarity_rms": 0.21458610836285108,
+      "elapsed_seconds": 158.11056595103582
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2240,
+      "loss": 6.610972767674959e-06,
+      "mean_cost": 135.1265349938032,
+      "stationarity_rms": 0.21880518747292507,
+      "raw_stationarity_rms": 0.21880518747292507,
+      "elapsed_seconds": 158.82556071900763
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2250,
+      "loss": 5.108703709118368e-06,
+      "mean_cost": 141.02401233602623,
+      "stationarity_rms": 0.22088028306780835,
+      "raw_stationarity_rms": 0.22088028306780835,
+      "elapsed_seconds": 159.54047889000503
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2260,
+      "loss": 7.5290395026501365e-06,
+      "mean_cost": 135.9563347402592,
+      "stationarity_rms": 0.2196464385025696,
+      "raw_stationarity_rms": 0.2196464385025696,
+      "elapsed_seconds": 160.25581586098997
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2270,
+      "loss": 4.76986392071216e-06,
+      "mean_cost": 158.43275407956335,
+      "stationarity_rms": 0.2260017394991761,
+      "raw_stationarity_rms": 0.2260017394991761,
+      "elapsed_seconds": 160.97094749298412
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2280,
+      "loss": 8.959692374348286e-06,
+      "mean_cost": 122.17273996559587,
+      "stationarity_rms": 0.21224030142438338,
+      "raw_stationarity_rms": 0.21224030142438338,
+      "elapsed_seconds": 161.68621876602992
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2290,
+      "loss": 5.5936020308061145e-06,
+      "mean_cost": 118.51197379962395,
+      "stationarity_rms": 0.2087021909380085,
+      "raw_stationarity_rms": 0.2087021909380085,
+      "elapsed_seconds": 162.3959258029936
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2300,
+      "loss": 4.418750630731136e-06,
+      "mean_cost": 144.67327116159674,
+      "stationarity_rms": 0.2221114245711922,
+      "raw_stationarity_rms": 0.2221114245711922,
+      "elapsed_seconds": 163.11112959700404
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2310,
+      "loss": 6.075037966787965e-06,
+      "mean_cost": 143.3871467222364,
+      "stationarity_rms": 0.22137963193523721,
+      "raw_stationarity_rms": 0.22137963193523721,
+      "elapsed_seconds": 163.8180845400202
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2320,
+      "loss": 1.4999252753390935e-05,
+      "mean_cost": 99.6664412696208,
+      "stationarity_rms": 0.17899521873979263,
+      "raw_stationarity_rms": 0.17899521873979263,
+      "elapsed_seconds": 164.52150702802464
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2330,
+      "loss": 4.250724168704714e-06,
+      "mean_cost": 111.8593442529969,
+      "stationarity_rms": 0.2006306379138983,
+      "raw_stationarity_rms": 0.2006306379138983,
+      "elapsed_seconds": 165.22592269798042
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2340,
+      "loss": 4.1200114646928226e-06,
+      "mean_cost": 116.5792086058168,
+      "stationarity_rms": 0.20257630443189767,
+      "raw_stationarity_rms": 0.20257630443189767,
+      "elapsed_seconds": 165.92903707298683
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2350,
+      "loss": 4.406820118224733e-06,
+      "mean_cost": 92.91700155924191,
+      "stationarity_rms": 0.17491146384154532,
+      "raw_stationarity_rms": 0.17491146384154532,
+      "elapsed_seconds": 166.63227539003128
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2360,
+      "loss": 4.016947241701538e-06,
+      "mean_cost": 95.01351051262077,
+      "stationarity_rms": 0.1741695453545216,
+      "raw_stationarity_rms": 0.1741695453545216,
+      "elapsed_seconds": 167.33535606699297
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2370,
+      "loss": 3.883549987609931e-06,
+      "mean_cost": 136.28255231296725,
+      "stationarity_rms": 0.21520186112121098,
+      "raw_stationarity_rms": 0.21520186112121098,
+      "elapsed_seconds": 168.03807538299588
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2380,
+      "loss": 5.385206716741909e-06,
+      "mean_cost": 100.08110032154117,
+      "stationarity_rms": 0.17808338908781313,
+      "raw_stationarity_rms": 0.17808338908781313,
+      "elapsed_seconds": 168.74168381403433
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2390,
+      "loss": 4.171219810728579e-06,
+      "mean_cost": 105.45128263583925,
+      "stationarity_rms": 0.186942359117245,
+      "raw_stationarity_rms": 0.186942359117245,
+      "elapsed_seconds": 169.4458230350283
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2400,
+      "loss": 4.063383172088349e-06,
+      "mean_cost": 97.12011090444855,
+      "stationarity_rms": 0.17529887914741138,
+      "raw_stationarity_rms": 0.17529887914741138,
+      "elapsed_seconds": 170.14785012003267
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2410,
+      "loss": 3.549959570775648e-06,
+      "mean_cost": 124.77230774572956,
+      "stationarity_rms": 0.20650220780537695,
+      "raw_stationarity_rms": 0.20650220780537695,
+      "elapsed_seconds": 170.84969542198814
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2420,
+      "loss": 3.7438319405738956e-06,
+      "mean_cost": 108.41604748766918,
+      "stationarity_rms": 0.17947129323787783,
+      "raw_stationarity_rms": 0.17947129323787783,
+      "elapsed_seconds": 171.55169109499548
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2430,
+      "loss": 3.477984246341732e-06,
+      "mean_cost": 101.69263421797737,
+      "stationarity_rms": 0.17788045216559242,
+      "raw_stationarity_rms": 0.17788045216559242,
+      "elapsed_seconds": 172.25305106898304
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2440,
+      "loss": 3.2663493344855663e-06,
+      "mean_cost": 106.9756578234413,
+      "stationarity_rms": 0.18171264793222378,
+      "raw_stationarity_rms": 0.18171264793222378,
+      "elapsed_seconds": 172.95540231099585
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2450,
+      "loss": 4.731308275210925e-06,
+      "mean_cost": 99.14263316987766,
+      "stationarity_rms": 0.17629623749267462,
+      "raw_stationarity_rms": 0.17629623749267462,
+      "elapsed_seconds": 173.65701149200322
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2460,
+      "loss": 3.980115102120786e-06,
+      "mean_cost": 107.1895945186618,
+      "stationarity_rms": 0.18255950292636838,
+      "raw_stationarity_rms": 0.18255950292636838,
+      "elapsed_seconds": 174.35857572598616
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2470,
+      "loss": 3.7489231420706935e-06,
+      "mean_cost": 108.42778385528443,
+      "stationarity_rms": 0.1814869506096079,
+      "raw_stationarity_rms": 0.1814869506096079,
+      "elapsed_seconds": 175.06054326001322
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2480,
+      "loss": 3.346424394666068e-06,
+      "mean_cost": 114.29209765206016,
+      "stationarity_rms": 0.1840986788179322,
+      "raw_stationarity_rms": 0.1840986788179322,
+      "elapsed_seconds": 175.76279244502075
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2490,
+      "loss": 2.8327579968060737e-06,
+      "mean_cost": 128.904746096177,
+      "stationarity_rms": 0.19090027837049675,
+      "raw_stationarity_rms": 0.19090027837049675,
+      "elapsed_seconds": 176.46487850003177
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2500,
+      "loss": 3.1657905056664544e-06,
+      "mean_cost": 125.65476623011878,
+      "stationarity_rms": 0.18672372648379582,
+      "raw_stationarity_rms": 0.18672372648379582,
+      "elapsed_seconds": 177.1663011420169
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2510,
+      "loss": 3.150735305396352e-06,
+      "mean_cost": 134.23902000755902,
+      "stationarity_rms": 0.19446914897378179,
+      "raw_stationarity_rms": 0.19446914897378179,
+      "elapsed_seconds": 177.86776770598954
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2520,
+      "loss": 2.752226936638566e-06,
+      "mean_cost": 134.91929513794298,
+      "stationarity_rms": 0.19334680895355347,
+      "raw_stationarity_rms": 0.19334680895355347,
+      "elapsed_seconds": 178.5689053889946
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2530,
+      "loss": 3.327547882374574e-06,
+      "mean_cost": 117.09218563597065,
+      "stationarity_rms": 0.1832101782071463,
+      "raw_stationarity_rms": 0.1832101782071463,
+      "elapsed_seconds": 179.27030944201397
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2540,
+      "loss": 3.44532184357429e-06,
+      "mean_cost": 141.35588122301402,
+      "stationarity_rms": 0.19826906722078674,
+      "raw_stationarity_rms": 0.19826906722078674,
+      "elapsed_seconds": 179.97213753400138
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2550,
+      "loss": 2.8759871087960465e-06,
+      "mean_cost": 134.64282027705545,
+      "stationarity_rms": 0.1950644607972182,
+      "raw_stationarity_rms": 0.1950644607972182,
+      "elapsed_seconds": 180.67468168598134
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2560,
+      "loss": 2.5171520448070516e-06,
+      "mean_cost": 125.21782258805115,
+      "stationarity_rms": 0.19205153446268858,
+      "raw_stationarity_rms": 0.19205153446268858,
+      "elapsed_seconds": 181.37646128301276
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2570,
+      "loss": 2.8106182394604323e-06,
+      "mean_cost": 126.57078404491574,
+      "stationarity_rms": 0.1919974772093281,
+      "raw_stationarity_rms": 0.1919974772093281,
+      "elapsed_seconds": 182.07795949000865
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2580,
+      "loss": 2.436809458705715e-06,
+      "mean_cost": 202.27672208544305,
+      "stationarity_rms": 0.25169571448855665,
+      "raw_stationarity_rms": 0.25169571448855665,
+      "elapsed_seconds": 182.77979684399907
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2590,
+      "loss": 2.618449643943082e-06,
+      "mean_cost": 115.19112495248847,
+      "stationarity_rms": 0.18908197534646476,
+      "raw_stationarity_rms": 0.18908197534646476,
+      "elapsed_seconds": 183.48283971101046
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2600,
+      "loss": 2.389106815745118e-06,
+      "mean_cost": 138.86378091328382,
+      "stationarity_rms": 0.19412711131465896,
+      "raw_stationarity_rms": 0.19412711131465896,
+      "elapsed_seconds": 184.18478354398394
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2610,
+      "loss": 2.2744939439848708e-06,
+      "mean_cost": 153.8796663841428,
+      "stationarity_rms": 0.20091145887803127,
+      "raw_stationarity_rms": 0.20091145887803127,
+      "elapsed_seconds": 184.88870025699725
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2620,
+      "loss": 2.2367864866172e-06,
+      "mean_cost": 202.22550952104544,
+      "stationarity_rms": 0.2511585855340626,
+      "raw_stationarity_rms": 0.2511585855340626,
+      "elapsed_seconds": 185.59016860998236
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2630,
+      "loss": 2.196786691493974e-06,
+      "mean_cost": 211.2557565379759,
+      "stationarity_rms": 0.25462386260077796,
+      "raw_stationarity_rms": 0.25462386260077796,
+      "elapsed_seconds": 186.2921535759815
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2640,
+      "loss": 2.195618512849036e-06,
+      "mean_cost": 200.27395541977413,
+      "stationarity_rms": 0.24930706921589077,
+      "raw_stationarity_rms": 0.24930706921589077,
+      "elapsed_seconds": 186.99836030503502
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2650,
+      "loss": 2.1182870094530808e-06,
+      "mean_cost": 219.04316784269807,
+      "stationarity_rms": 0.257245282784332,
+      "raw_stationarity_rms": 0.257245282784332,
+      "elapsed_seconds": 187.7134919160162
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2660,
+      "loss": 2.399181918869558e-06,
+      "mean_cost": 193.6891124216296,
+      "stationarity_rms": 0.2447062077235789,
+      "raw_stationarity_rms": 0.2447062077235789,
+      "elapsed_seconds": 188.41607453598408
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2670,
+      "loss": 1.995904944425422e-06,
+      "mean_cost": 212.2337260374184,
+      "stationarity_rms": 0.2549802533634909,
+      "raw_stationarity_rms": 0.2549802533634909,
+      "elapsed_seconds": 189.11843570700148
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2680,
+      "loss": 1.9947791980260828e-06,
+      "mean_cost": 219.87522082954504,
+      "stationarity_rms": 0.257792593622954,
+      "raw_stationarity_rms": 0.257792593622954,
+      "elapsed_seconds": 189.82325347099686
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2690,
+      "loss": 2.0501363804381065e-06,
+      "mean_cost": 215.18936860026264,
+      "stationarity_rms": 0.25506423003182355,
+      "raw_stationarity_rms": 0.25506423003182355,
+      "elapsed_seconds": 190.525479584001
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2700,
+      "loss": 1.9479579167628206e-06,
+      "mean_cost": 224.42224284283694,
+      "stationarity_rms": 0.2589523070897855,
+      "raw_stationarity_rms": 0.2589523070897855,
+      "elapsed_seconds": 191.2404496340314
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2710,
+      "loss": 1.9574145852047164e-06,
+      "mean_cost": 221.69129905114505,
+      "stationarity_rms": 0.2580480258199192,
+      "raw_stationarity_rms": 0.2580480258199192,
+      "elapsed_seconds": 191.95527639298234
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2720,
+      "loss": 1.8690069811585504e-06,
+      "mean_cost": 219.5735154066771,
+      "stationarity_rms": 0.2570620221787479,
+      "raw_stationarity_rms": 0.2570620221787479,
+      "elapsed_seconds": 192.66086712898687
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2730,
+      "loss": 1.861498465346848e-06,
+      "mean_cost": 227.77339204583302,
+      "stationarity_rms": 0.25974490864292404,
+      "raw_stationarity_rms": 0.25974490864292404,
+      "elapsed_seconds": 193.36527049500728
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2740,
+      "loss": 1.8658653936560418e-06,
+      "mean_cost": 224.7984448068264,
+      "stationarity_rms": 0.2585769992522416,
+      "raw_stationarity_rms": 0.2585769992522416,
+      "elapsed_seconds": 194.06841583602363
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2750,
+      "loss": 1.767753251295366e-06,
+      "mean_cost": 229.0187096914924,
+      "stationarity_rms": 0.25986166432809266,
+      "raw_stationarity_rms": 0.25986166432809266,
+      "elapsed_seconds": 194.7717741180095
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2760,
+      "loss": 1.8140868008788118e-06,
+      "mean_cost": 223.78886371615204,
+      "stationarity_rms": 0.2583150288241441,
+      "raw_stationarity_rms": 0.2583150288241441,
+      "elapsed_seconds": 195.47650158102624
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2770,
+      "loss": 1.7069893100484068e-06,
+      "mean_cost": 229.227928634146,
+      "stationarity_rms": 0.25997448620380614,
+      "raw_stationarity_rms": 0.25997448620380614,
+      "elapsed_seconds": 196.17929512500996
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2780,
+      "loss": 1.6736952028188e-06,
+      "mean_cost": 225.6721663850425,
+      "stationarity_rms": 0.2587395525511963,
+      "raw_stationarity_rms": 0.2587395525511963,
+      "elapsed_seconds": 196.88323799602222
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2790,
+      "loss": 1.6508312090654902e-06,
+      "mean_cost": 230.92128820322898,
+      "stationarity_rms": 0.26052330313264405,
+      "raw_stationarity_rms": 0.26052330313264405,
+      "elapsed_seconds": 197.58562414802145
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2800,
+      "loss": 1.6692857339767214e-06,
+      "mean_cost": 231.18807935650977,
+      "stationarity_rms": 0.26061270040488516,
+      "raw_stationarity_rms": 0.26061270040488516,
+      "elapsed_seconds": 198.28862258500885
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2810,
+      "loss": 1.6005398693623853e-06,
+      "mean_cost": 224.14956532642887,
+      "stationarity_rms": 0.2581302184205021,
+      "raw_stationarity_rms": 0.2581302184205021,
+      "elapsed_seconds": 198.99188225303078
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2820,
+      "loss": 1.5810076720985807e-06,
+      "mean_cost": 228.36683016155635,
+      "stationarity_rms": 0.2595036802453312,
+      "raw_stationarity_rms": 0.2595036802453312,
+      "elapsed_seconds": 199.69510721502593
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2830,
+      "loss": 1.5892898704124782e-06,
+      "mean_cost": 231.03858928498647,
+      "stationarity_rms": 0.26045290900956664,
+      "raw_stationarity_rms": 0.26045290900956664,
+      "elapsed_seconds": 200.3991261930205
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2840,
+      "loss": 1.5733438071062796e-06,
+      "mean_cost": 231.96572279231697,
+      "stationarity_rms": 0.2607240126422377,
+      "raw_stationarity_rms": 0.2607240126422377,
+      "elapsed_seconds": 201.10253224300686
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2850,
+      "loss": 1.5514508686528157e-06,
+      "mean_cost": 231.11837683459822,
+      "stationarity_rms": 0.2602424306255724,
+      "raw_stationarity_rms": 0.2602424306255724,
+      "elapsed_seconds": 201.8070759390248
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2860,
+      "loss": 1.5433642102908818e-06,
+      "mean_cost": 232.32800336502123,
+      "stationarity_rms": 0.26077777710708866,
+      "raw_stationarity_rms": 0.26077777710708866,
+      "elapsed_seconds": 202.509926268016
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2870,
+      "loss": 1.531868892477472e-06,
+      "mean_cost": 232.00931200172445,
+      "stationarity_rms": 0.26066470599445457,
+      "raw_stationarity_rms": 0.26066470599445457,
+      "elapsed_seconds": 203.21377766499063
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2880,
+      "loss": 1.5300571788919298e-06,
+      "mean_cost": 230.025710140475,
+      "stationarity_rms": 0.2599813715485495,
+      "raw_stationarity_rms": 0.2599813715485495,
+      "elapsed_seconds": 203.91758727200795
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2890,
+      "loss": 1.5192341543971028e-06,
+      "mean_cost": 230.02823734934364,
+      "stationarity_rms": 0.25994520191249804,
+      "raw_stationarity_rms": 0.25994520191249804,
+      "elapsed_seconds": 204.62040986598004
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2900,
+      "loss": 1.5037157043929766e-06,
+      "mean_cost": 231.94667663208736,
+      "stationarity_rms": 0.26061669095031065,
+      "raw_stationarity_rms": 0.26061669095031065,
+      "elapsed_seconds": 205.32343237602618
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2910,
+      "loss": 1.4959561212391686e-06,
+      "mean_cost": 229.29079880822712,
+      "stationarity_rms": 0.25967304614686165,
+      "raw_stationarity_rms": 0.25967304614686165,
+      "elapsed_seconds": 206.02839802898234
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2920,
+      "loss": 1.4809334770262265e-06,
+      "mean_cost": 229.7929225685076,
+      "stationarity_rms": 0.25985143213491707,
+      "raw_stationarity_rms": 0.25985143213491707,
+      "elapsed_seconds": 206.73061406600755
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2930,
+      "loss": 1.4855751647844755e-06,
+      "mean_cost": 231.9982958538131,
+      "stationarity_rms": 0.2605685966777304,
+      "raw_stationarity_rms": 0.2605685966777304,
+      "elapsed_seconds": 207.43410332198255
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2940,
+      "loss": 1.4771856922191196e-06,
+      "mean_cost": 232.0758426721101,
+      "stationarity_rms": 0.26058093571844315,
+      "raw_stationarity_rms": 0.26058093571844315,
+      "elapsed_seconds": 208.13737947499612
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2950,
+      "loss": 1.4720568238057359e-06,
+      "mean_cost": 230.28294564051592,
+      "stationarity_rms": 0.2599418745938624,
+      "raw_stationarity_rms": 0.2599418745938624,
+      "elapsed_seconds": 208.8416829649941
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2960,
+      "loss": 1.467281452819419e-06,
+      "mean_cost": 231.909873124976,
+      "stationarity_rms": 0.26048421976751235,
+      "raw_stationarity_rms": 0.26048421976751235,
+      "elapsed_seconds": 209.54449605301488
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2970,
+      "loss": 1.4643438901384953e-06,
+      "mean_cost": 231.53066641336818,
+      "stationarity_rms": 0.26037329911750834,
+      "raw_stationarity_rms": 0.26037329911750834,
+      "elapsed_seconds": 210.25038264598697
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2980,
+      "loss": 1.4623130926246574e-06,
+      "mean_cost": 231.53522076553446,
+      "stationarity_rms": 0.2603370868781431,
+      "raw_stationarity_rms": 0.2603370868781431,
+      "elapsed_seconds": 210.9529940810171
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 2990,
+      "loss": 1.45769700294546e-06,
+      "mean_cost": 231.89029294275215,
+      "stationarity_rms": 0.2604518750950072,
+      "raw_stationarity_rms": 0.2604518750950072,
+      "elapsed_seconds": 211.65699741902063
+    },
+    {
+      "phase": "pretrain",
+      "epoch": 3000,
+      "loss": 1.4553634668241227e-06,
+      "mean_cost": 232.3797494899683,
+      "stationarity_rms": 0.26062700749289514,
+      "raw_stationarity_rms": 0.26062700749289514,
+      "elapsed_seconds": 212.36188950302312
+    },
+    {
+      "phase": "rollout",
+      "epoch": 10,
+      "loss": 0.24126274971831488,
+      "mean_cost": 0.2558957915599546,
+      "stationarity_rms": 0.00528946678904867,
+      "raw_stationarity_rms": 0.00528946678904867,
+      "elapsed_seconds": 216.6913273060345,
+      "train_rollout_cost": 0.24091270755015198,
+      "train_stationarity_mse": 3.5004216816289876e-05,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 20,
+      "loss": 0.17246794724064157,
+      "mean_cost": 0.20027496021452562,
+      "stationarity_rms": 0.0023529668931005663,
+      "raw_stationarity_rms": 0.0023529668931005663,
+      "elapsed_seconds": 220.91972505900776,
+      "train_rollout_cost": 0.17240505276045903,
+      "train_stationarity_mse": 6.289448018255056e-06,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 30,
+      "loss": 0.15850526473661464,
+      "mean_cost": 0.1878309966589146,
+      "stationarity_rms": 0.0014025785948935656,
+      "raw_stationarity_rms": 0.0014025785948935656,
+      "elapsed_seconds": 225.19372020103037,
+      "train_rollout_cost": 0.15848653728044512,
+      "train_stationarity_mse": 1.8727456169537896e-06,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 40,
+      "loss": 0.16174882560961013,
+      "mean_cost": 0.18586181185088424,
+      "stationarity_rms": 0.0017852579556001014,
+      "raw_stationarity_rms": 0.0017852579556001014,
+      "elapsed_seconds": 229.46145734598394,
+      "train_rollout_cost": 0.16166921534646028,
+      "train_stationarity_mse": 7.961026314984695e-06,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 50,
+      "loss": 0.15475384745109266,
+      "mean_cost": 0.1829878651909702,
+      "stationarity_rms": 0.0012177803299935636,
+      "raw_stationarity_rms": 0.0012177803299935636,
+      "elapsed_seconds": 233.6918859499856,
+      "train_rollout_cost": 0.15473186210127443,
+      "train_stationarity_mse": 2.1985349818248067e-06,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 60,
+      "loss": 0.1526767307841455,
+      "mean_cost": 0.1817623471206935,
+      "stationarity_rms": 0.0010329553728156203,
+      "raw_stationarity_rms": 0.0010329553728156203,
+      "elapsed_seconds": 237.956334788003,
+      "train_rollout_cost": 0.15266617373518662,
+      "train_stationarity_mse": 1.0557048958876964e-06,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 70,
+      "loss": 0.1607206930827908,
+      "mean_cost": 0.1828895855514249,
+      "stationarity_rms": 0.001592707970037561,
+      "raw_stationarity_rms": 0.001592707970037561,
+      "elapsed_seconds": 242.2310920060263,
+      "train_rollout_cost": 0.16063197023291825,
+      "train_stationarity_mse": 8.872284987254055e-06,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 80,
+      "loss": 0.15337683882489905,
+      "mean_cost": 0.18222412245075625,
+      "stationarity_rms": 0.0014878406706968564,
+      "raw_stationarity_rms": 0.0014878406706968564,
+      "elapsed_seconds": 246.5685801259824,
+      "train_rollout_cost": 0.15335435845433376,
+      "train_stationarity_mse": 2.248037056525565e-06,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 90,
+      "loss": 0.1516695889773354,
+      "mean_cost": 0.18080989303473805,
+      "stationarity_rms": 0.0010463675629908342,
+      "raw_stationarity_rms": 0.0010463675629908342,
+      "elapsed_seconds": 250.95272164599737,
+      "train_rollout_cost": 0.15166046710632267,
+      "train_stationarity_mse": 9.121871012730218e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 100,
+      "loss": 0.15105889423867058,
+      "mean_cost": 0.18020220621852512,
+      "stationarity_rms": 0.000958993091176577,
+      "raw_stationarity_rms": 0.000958993091176577,
+      "elapsed_seconds": 255.29698721301975,
+      "train_rollout_cost": 0.15105265343857727,
+      "train_stationarity_mse": 6.240800093312845e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 110,
+      "loss": 0.15322419308519647,
+      "mean_cost": 0.1805819091284208,
+      "stationarity_rms": 0.0011509122668524076,
+      "raw_stationarity_rms": 0.0011509122668524076,
+      "elapsed_seconds": 259.62595560698537,
+      "train_rollout_cost": 0.15319904206098933,
+      "train_stationarity_mse": 2.515102420714558e-06,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 120,
+      "loss": 0.15090552315080796,
+      "mean_cost": 0.1799688424806947,
+      "stationarity_rms": 0.0009464359736940564,
+      "raw_stationarity_rms": 0.0009464359736940564,
+      "elapsed_seconds": 263.8857083559851,
+      "train_rollout_cost": 0.15089890581425844,
+      "train_stationarity_mse": 6.617336549531851e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 130,
+      "loss": 0.150604454206065,
+      "mean_cost": 0.17954992355551327,
+      "stationarity_rms": 0.0008715607422925479,
+      "raw_stationarity_rms": 0.0008715607422925479,
+      "elapsed_seconds": 268.1596760840039,
+      "train_rollout_cost": 0.15059892569778255,
+      "train_stationarity_mse": 5.52850828248822e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 140,
+      "loss": 0.1520895503635932,
+      "mean_cost": 0.17972617252092973,
+      "stationarity_rms": 0.0009516042606489793,
+      "raw_stationarity_rms": 0.0009516042606489793,
+      "elapsed_seconds": 272.43464206601493,
+      "train_rollout_cost": 0.15207240962865987,
+      "train_stationarity_mse": 1.714073493333579e-06,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 150,
+      "loss": 0.15101039546128958,
+      "mean_cost": 0.179491088226592,
+      "stationarity_rms": 0.0008541899518914619,
+      "raw_stationarity_rms": 0.0008541899518914619,
+      "elapsed_seconds": 276.7966976290336,
+      "train_rollout_cost": 0.1510009855093344,
+      "train_stationarity_mse": 9.409951955158731e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 160,
+      "loss": 0.1503970540945298,
+      "mean_cost": 0.17930667052232707,
+      "stationarity_rms": 0.0008701339085342254,
+      "raw_stationarity_rms": 0.0008701339085342254,
+      "elapsed_seconds": 281.1076888240059,
+      "train_rollout_cost": 0.15039183654868646,
+      "train_stationarity_mse": 5.21754584334447e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 170,
+      "loss": 0.15020895652987704,
+      "mean_cost": 0.17903618815657207,
+      "stationarity_rms": 0.0008312243357621128,
+      "raw_stationarity_rms": 0.0008312243357621128,
+      "elapsed_seconds": 285.3998818160035,
+      "train_rollout_cost": 0.1502043753098622,
+      "train_stationarity_mse": 4.5812200148544743e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 180,
+      "loss": 0.156035314860195,
+      "mean_cost": 0.18541831513872126,
+      "stationarity_rms": 0.0024307968956736644,
+      "raw_stationarity_rms": 0.0024307968956736644,
+      "elapsed_seconds": 289.65671249700245,
+      "train_rollout_cost": 0.1559861343503775,
+      "train_stationarity_mse": 4.918050981749751e-06,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 190,
+      "loss": 0.15109988833303667,
+      "mean_cost": 0.17986092092649275,
+      "stationarity_rms": 0.0009485765131756259,
+      "raw_stationarity_rms": 0.0009485765131756259,
+      "elapsed_seconds": 293.9329455620027,
+      "train_rollout_cost": 0.15109112253219786,
+      "train_stationarity_mse": 8.765800838781691e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 200,
+      "loss": 0.1503636007414357,
+      "mean_cost": 0.17922076493626207,
+      "stationarity_rms": 0.0008654193260340814,
+      "raw_stationarity_rms": 0.0008654193260340814,
+      "elapsed_seconds": 298.21191413799534,
+      "train_rollout_cost": 0.15035834728349917,
+      "train_stationarity_mse": 5.253457936550372e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 210,
+      "loss": 0.1501062327457077,
+      "mean_cost": 0.17887991765409833,
+      "stationarity_rms": 0.0008094847021708599,
+      "raw_stationarity_rms": 0.0008094847021708599,
+      "elapsed_seconds": 302.5316040739999,
+      "train_rollout_cost": 0.1501019390591368,
+      "train_stationarity_mse": 4.293686570890404e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 220,
+      "loss": 0.14997402575152202,
+      "mean_cost": 0.17870226141813533,
+      "stationarity_rms": 0.0007879230950604061,
+      "raw_stationarity_rms": 0.0007879230950604061,
+      "elapsed_seconds": 306.84517144598067,
+      "train_rollout_cost": 0.14997002039434668,
+      "train_stationarity_mse": 4.0053571753298663e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 230,
+      "loss": 0.14987914833033003,
+      "mean_cost": 0.17858975124434895,
+      "stationarity_rms": 0.0007784055058239976,
+      "raw_stationarity_rms": 0.0007784055058239976,
+      "elapsed_seconds": 311.1903838100261,
+      "train_rollout_cost": 0.14987530462305937,
+      "train_stationarity_mse": 3.84370727065819e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 240,
+      "loss": 0.1498113103727374,
+      "mean_cost": 0.17849977890373162,
+      "stationarity_rms": 0.000770218749595615,
+      "raw_stationarity_rms": 0.000770218749595615,
+      "elapsed_seconds": 315.48300966102397,
+      "train_rollout_cost": 0.14980756093161296,
+      "train_stationarity_mse": 3.749441124435988e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 250,
+      "loss": 0.15111269692720009,
+      "mean_cost": 0.1827883616726067,
+      "stationarity_rms": 0.0020360072662825896,
+      "raw_stationarity_rms": 0.0020360072662825896,
+      "elapsed_seconds": 319.77785671601305,
+      "train_rollout_cost": 0.15109863353198835,
+      "train_stationarity_mse": 1.4063395211750676e-06,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 260,
+      "loss": 0.15034057435284323,
+      "mean_cost": 0.1790845812113413,
+      "stationarity_rms": 0.000966061753069245,
+      "raw_stationarity_rms": 0.000966061753069245,
+      "elapsed_seconds": 324.1693534750375,
+      "train_rollout_cost": 0.15033372734198544,
+      "train_stationarity_mse": 6.847010857795689e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 270,
+      "loss": 0.1499209677636425,
+      "mean_cost": 0.17868468419945738,
+      "stationarity_rms": 0.000828739938418015,
+      "raw_stationarity_rms": 0.000828739938418015,
+      "elapsed_seconds": 328.50734699500026,
+      "train_rollout_cost": 0.1499166647683214,
+      "train_stationarity_mse": 4.3029953210659886e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 280,
+      "loss": 0.14978027970679386,
+      "mean_cost": 0.17842773874942688,
+      "stationarity_rms": 0.0007649283907002777,
+      "raw_stationarity_rms": 0.0007649283907002777,
+      "elapsed_seconds": 332.749856156006,
+      "train_rollout_cost": 0.14977643722273037,
+      "train_stationarity_mse": 3.842484063484346e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 290,
+      "loss": 0.14969811706058458,
+      "mean_cost": 0.17830824806429424,
+      "stationarity_rms": 0.0007533696226930741,
+      "raw_stationarity_rms": 0.0007533696226930741,
+      "elapsed_seconds": 337.06871060002595,
+      "train_rollout_cost": 0.1496944944815659,
+      "train_stationarity_mse": 3.6225790186521194e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 300,
+      "loss": 0.14964341815111853,
+      "mean_cost": 0.1782319842616498,
+      "stationarity_rms": 0.000746558162487481,
+      "raw_stationarity_rms": 0.000746558162487481,
+      "elapsed_seconds": 341.30123925901717,
+      "train_rollout_cost": 0.14963986162172332,
+      "train_stationarity_mse": 3.556529395193804e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 310,
+      "loss": 0.14959804711136732,
+      "mean_cost": 0.1781730245596114,
+      "stationarity_rms": 0.0007415882902189303,
+      "raw_stationarity_rms": 0.0007415882902189303,
+      "elapsed_seconds": 345.4974041270325,
+      "train_rollout_cost": 0.14959456512280933,
+      "train_stationarity_mse": 3.4819885579562735e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 320,
+      "loss": 0.14955817594607937,
+      "mean_cost": 0.17811408839928466,
+      "stationarity_rms": 0.0007349076568851151,
+      "raw_stationarity_rms": 0.0007349076568851151,
+      "elapsed_seconds": 349.77198149601463,
+      "train_rollout_cost": 0.14955475136001445,
+      "train_stationarity_mse": 3.4245860649137396e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 330,
+      "loss": 0.14952704151207658,
+      "mean_cost": 0.17807946424787596,
+      "stationarity_rms": 0.0007352168143335586,
+      "raw_stationarity_rms": 0.0007352168143335586,
+      "elapsed_seconds": 354.0450482519809,
+      "train_rollout_cost": 0.14952367009179757,
+      "train_stationarity_mse": 3.3714202790213753e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 340,
+      "loss": 0.14949688376524523,
+      "mean_cost": 0.17803394880940832,
+      "stationarity_rms": 0.0007294811578477558,
+      "raw_stationarity_rms": 0.0007294811578477558,
+      "elapsed_seconds": 358.37469881301513,
+      "train_rollout_cost": 0.14949351268791589,
+      "train_stationarity_mse": 3.371077329331625e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 350,
+      "loss": 0.1494685900635429,
+      "mean_cost": 0.17799321799178003,
+      "stationarity_rms": 0.0007274349705231855,
+      "raw_stationarity_rms": 0.0007274349705231855,
+      "elapsed_seconds": 362.62797962798504,
+      "train_rollout_cost": 0.14946529052781488,
+      "train_stationarity_mse": 3.2995357280238065e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 360,
+      "loss": 0.14944333589610487,
+      "mean_cost": 0.1779507038411983,
+      "stationarity_rms": 0.0007219250833939653,
+      "raw_stationarity_rms": 0.0007219250833939653,
+      "elapsed_seconds": 366.9051439820323,
+      "train_rollout_cost": 0.149440059439995,
+      "train_stationarity_mse": 3.2764561098768744e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 370,
+      "loss": 0.14942075221703738,
+      "mean_cost": 0.17792218568617768,
+      "stationarity_rms": 0.0007197214341339016,
+      "raw_stationarity_rms": 0.0007197214341339016,
+      "elapsed_seconds": 371.2307983140345,
+      "train_rollout_cost": 0.14941749617212685,
+      "train_stationarity_mse": 3.2560449105590236e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 380,
+      "loss": 0.1494007842165416,
+      "mean_cost": 0.17788392352102772,
+      "stationarity_rms": 0.0007157319135345522,
+      "raw_stationarity_rms": 0.0007157319135345522,
+      "elapsed_seconds": 375.49891280499287,
+      "train_rollout_cost": 0.14939756507382562,
+      "train_stationarity_mse": 3.2191427159956574e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 390,
+      "loss": 0.14938099232719645,
+      "mean_cost": 0.17786472764906971,
+      "stationarity_rms": 0.0007168933970245443,
+      "raw_stationarity_rms": 0.0007168933970245443,
+      "elapsed_seconds": 379.77347139501944,
+      "train_rollout_cost": 0.1493777807125722,
+      "train_stationarity_mse": 3.2116146242457395e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 400,
+      "loss": 0.14936284666683003,
+      "mean_cost": 0.17782888496639226,
+      "stationarity_rms": 0.000711600687265092,
+      "raw_stationarity_rms": 0.000711600687265092,
+      "elapsed_seconds": 384.0337411570363,
+      "train_rollout_cost": 0.14935967459516875,
+      "train_stationarity_mse": 3.1720716612771707e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 410,
+      "loss": 0.14934844439037764,
+      "mean_cost": 0.1778139433572823,
+      "stationarity_rms": 0.000714446858258144,
+      "raw_stationarity_rms": 0.000714446858258144,
+      "elapsed_seconds": 388.3019615910016,
+      "train_rollout_cost": 0.14934528674354575,
+      "train_stationarity_mse": 3.1576468318842524e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 420,
+      "loss": 0.14933442556949428,
+      "mean_cost": 0.1777858840178587,
+      "stationarity_rms": 0.0007105237162845236,
+      "raw_stationarity_rms": 0.0007105237162845236,
+      "elapsed_seconds": 392.5400110280025,
+      "train_rollout_cost": 0.14933127408407937,
+      "train_stationarity_mse": 3.151485414893669e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 430,
+      "loss": 0.14932085790516875,
+      "mean_cost": 0.17776586186091176,
+      "stationarity_rms": 0.0007090894996081591,
+      "raw_stationarity_rms": 0.0007090894996081591,
+      "elapsed_seconds": 396.8411563580157,
+      "train_rollout_cost": 0.1493177312147837,
+      "train_stationarity_mse": 3.126690385040295e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 440,
+      "loss": 0.1493093232557255,
+      "mean_cost": 0.17774194079475492,
+      "stationarity_rms": 0.0007046289703207399,
+      "raw_stationarity_rms": 0.0007046289703207399,
+      "elapsed_seconds": 401.1360579819884,
+      "train_rollout_cost": 0.14930620354365373,
+      "train_stationarity_mse": 3.1197120717550114e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 450,
+      "loss": 0.14929837275854882,
+      "mean_cost": 0.17772841416325408,
+      "stationarity_rms": 0.0007061600772961062,
+      "raw_stationarity_rms": 0.0007061600772961062,
+      "elapsed_seconds": 405.49845765100326,
+      "train_rollout_cost": 0.14929526548941685,
+      "train_stationarity_mse": 3.1072691319689165e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 460,
+      "loss": 0.1492890949982357,
+      "mean_cost": 0.17771246368325017,
+      "stationarity_rms": 0.0007039319995635443,
+      "raw_stationarity_rms": 0.0007039319995635443,
+      "elapsed_seconds": 409.86594559199875,
+      "train_rollout_cost": 0.14928601149012277,
+      "train_stationarity_mse": 3.083508112933785e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 470,
+      "loss": 0.14928087255062927,
+      "mean_cost": 0.1776965248488415,
+      "stationarity_rms": 0.0007024346630259962,
+      "raw_stationarity_rms": 0.0007024346630259962,
+      "elapsed_seconds": 414.1861113150371,
+      "train_rollout_cost": 0.1492777930154371,
+      "train_stationarity_mse": 3.079535192210609e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 480,
+      "loss": 0.1492735249065219,
+      "mean_cost": 0.17768694883214967,
+      "stationarity_rms": 0.0007023996277692393,
+      "raw_stationarity_rms": 0.0007023996277692393,
+      "elapsed_seconds": 418.61136569600785,
+      "train_rollout_cost": 0.14927045214164875,
+      "train_stationarity_mse": 3.072764873158336e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 490,
+      "loss": 0.14926714006300962,
+      "mean_cost": 0.17767418245317962,
+      "stationarity_rms": 0.0007004605151509918,
+      "raw_stationarity_rms": 0.0007004605151509918,
+      "elapsed_seconds": 423.05611502798274,
+      "train_rollout_cost": 0.14926407978681866,
+      "train_stationarity_mse": 3.0602761909289224e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 500,
+      "loss": 0.14926184635675632,
+      "mean_cost": 0.17766539123183406,
+      "stationarity_rms": 0.0006999992830977051,
+      "raw_stationarity_rms": 0.0006999992830977051,
+      "elapsed_seconds": 427.49820198700763,
+      "train_rollout_cost": 0.14925878925823294,
+      "train_stationarity_mse": 3.0570985233883154e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 510,
+      "loss": 0.14925726787357085,
+      "mean_cost": 0.17765722723291066,
+      "stationarity_rms": 0.0006990034955722856,
+      "raw_stationarity_rms": 0.0006990034955722856,
+      "elapsed_seconds": 431.91019246098585,
+      "train_rollout_cost": 0.1492542185776487,
+      "train_stationarity_mse": 3.04929592216119e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 520,
+      "loss": 0.14925361598911957,
+      "mean_cost": 0.1776541423282718,
+      "stationarity_rms": 0.0006996255051465515,
+      "raw_stationarity_rms": 0.0006996255051465515,
+      "elapsed_seconds": 436.2916156720021,
+      "train_rollout_cost": 0.1492505665958741,
+      "train_stationarity_mse": 3.0493932454533486e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 530,
+      "loss": 0.14925053681064643,
+      "mean_cost": 0.17764707487458642,
+      "stationarity_rms": 0.000698338737671114,
+      "raw_stationarity_rms": 0.000698338737671114,
+      "elapsed_seconds": 440.56787915399764,
+      "train_rollout_cost": 0.14924749439635224,
+      "train_stationarity_mse": 3.042414294189976e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 540,
+      "loss": 0.14924817842584392,
+      "mean_cost": 0.17764358960510912,
+      "stationarity_rms": 0.0006984986234051525,
+      "raw_stationarity_rms": 0.0006984986234051525,
+      "elapsed_seconds": 444.8517427390325,
+      "train_rollout_cost": 0.1492451370329837,
+      "train_stationarity_mse": 3.0413928602030065e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 550,
+      "loss": 0.1492464290946792,
+      "mean_cost": 0.1776406015576557,
+      "stationarity_rms": 0.0006980598210298098,
+      "raw_stationarity_rms": 0.0006980598210298098,
+      "elapsed_seconds": 449.20116488903295,
+      "train_rollout_cost": 0.14924339113612106,
+      "train_stationarity_mse": 3.037958558112644e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 560,
+      "loss": 0.14924510174493616,
+      "mean_cost": 0.17763878345453016,
+      "stationarity_rms": 0.0006981496568335403,
+      "raw_stationarity_rms": 0.0006981496568335403,
+      "elapsed_seconds": 453.54139016603585,
+      "train_rollout_cost": 0.14924206383895533,
+      "train_stationarity_mse": 3.0379059808188013e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 570,
+      "loss": 0.1492442024265137,
+      "mean_cost": 0.17763688717556025,
+      "stationarity_rms": 0.0006978668433561649,
+      "raw_stationarity_rms": 0.0006978668433561649,
+      "elapsed_seconds": 457.81790874601575,
+      "train_rollout_cost": 0.14924116552028122,
+      "train_stationarity_mse": 3.0369062324932057e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 580,
+      "loss": 0.14924358804938548,
+      "mean_cost": 0.17763604510326414,
+      "stationarity_rms": 0.0006978769848688569,
+      "raw_stationarity_rms": 0.0006978769848688569,
+      "elapsed_seconds": 462.0681671689963,
+      "train_rollout_cost": 0.14924055207128506,
+      "train_stationarity_mse": 3.035978100435713e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 590,
+      "loss": 0.14924318659465213,
+      "mean_cost": 0.17763521241984984,
+      "stationarity_rms": 0.0006977079461678021,
+      "raw_stationarity_rms": 0.0006977079461678021,
+      "elapsed_seconds": 466.2647253050236,
+      "train_rollout_cost": 0.14924015159512502,
+      "train_stationarity_mse": 3.0349995271016266e-07,
+      "stationarity_weight": 10.0
+    },
+    {
+      "phase": "rollout",
+      "epoch": 600,
+      "loss": 0.1492429150693515,
+      "mean_cost": 0.1776348798513821,
+      "stationarity_rms": 0.0006977279501679643,
+      "raw_stationarity_rms": 0.0006977279501679643,
+      "elapsed_seconds": 470.52565710101044,
+      "train_rollout_cost": 0.14923987998020993,
+      "train_stationarity_mse": 3.0350891415829984e-07,
+      "stationarity_weight": 10.0
+    }
+  ],
+  "aggregation": [],
+  "best_validation_cost": 0.1776348798513821,
+  "elapsed_seconds": 470.54986635100795
+}

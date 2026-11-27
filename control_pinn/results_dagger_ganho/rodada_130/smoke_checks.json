@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "arms": [
+    "A",
+    "uniform",
+    "gain"
+  ],
+  "state_time_target_alignment": true,
+  "updates_per_arm": 2,
+  "normalizations_preserved": true
+}

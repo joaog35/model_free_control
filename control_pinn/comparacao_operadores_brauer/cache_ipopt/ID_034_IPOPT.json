@@ -1,0 +1,16 @@
+{
+  "case": "ID_034",
+  "group": "ID",
+  "method": "IPOPT",
+  "signature": "d42d9068fadd1b3c9bee551c0fd186bf9f7fc78fda83340a2156abb1b3934f06",
+  "J": 1.434588609262348,
+  "valid": true,
+  "total_ms": 26.199465,
+  "guess_ms": 9.276085,
+  "status": "Solve_Succeeded",
+  "iterations": 2,
+  "solve_s": 0.01095334702404216,
+  "evaluation_s": 0.005106715019792318,
+  "solver_J": 1.434588609262349,
+  "solver_replay_linf": 8.881784197001252e-16
+}

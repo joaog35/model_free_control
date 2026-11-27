@@ -1,0 +1,104 @@
+[
+  {
+    "case": "caso_1",
+    "method": "IPOPT",
+    "max_z": 4.440892098500626e-16,
+    "abs_cost": 2.220446049250313e-16
+  },
+  {
+    "case": "caso_1",
+    "method": "OCP-PINN",
+    "max_z": 6.661338147750939e-16,
+    "abs_cost": 4.440892098500626e-16
+  },
+  {
+    "case": "caso_1",
+    "method": "MIONet",
+    "max_z": 3.3306690738754696e-16,
+    "abs_cost": 4.440892098500626e-16
+  },
+  {
+    "case": "caso_1",
+    "method": "Sem controle",
+    "max_z": 9.992007221626409e-16,
+    "abs_cost": 3.552713678800501e-15
+  },
+  {
+    "case": "caso_4",
+    "method": "IPOPT",
+    "max_z": 8.881784197001252e-16,
+    "abs_cost": 3.3306690738754696e-16
+  },
+  {
+    "case": "caso_4",
+    "method": "OCP-PINN",
+    "max_z": 1.1102230246251565e-15,
+    "abs_cost": 0.0
+  },
+  {
+    "case": "caso_4",
+    "method": "MIONet",
+    "max_z": 9.992007221626409e-16,
+    "abs_cost": 1.1102230246251565e-15
+  },
+  {
+    "case": "caso_4",
+    "method": "Sem controle",
+    "max_z": 8.881784197001252e-16,
+    "abs_cost": 0.0
+  },
+  {
+    "case": "amplitude_006",
+    "method": "IPOPT",
+    "max_z": 1.27675647831893e-15,
+    "abs_cost": 0.0
+  },
+  {
+    "case": "amplitude_006",
+    "method": "MIONet",
+    "max_z": 1.0297318553398327e-14,
+    "abs_cost": 7.105427357601002e-15
+  },
+  {
+    "case": "amplitude_006",
+    "method": "Sem controle",
+    "max_z": 3.0908053894052046e-12,
+    "abs_cost": 2.589928271845565e-12
+  },
+  {
+    "case": "amplitude_011",
+    "method": "IPOPT",
+    "max_z": 1.4432899320127035e-15,
+    "abs_cost": 2.220446049250313e-16
+  },
+  {
+    "case": "amplitude_011",
+    "method": "MIONet",
+    "max_z": 1.2212453270876722e-15,
+    "abs_cost": 1.7763568394002505e-15
+  },
+  {
+    "case": "amplitude_011",
+    "method": "Sem controle",
+    "max_z": 4.122813201945519e-13,
+    "abs_cost": 7.283063041541027e-14
+  },
+  {
+    "case": "frequencia_020",
+    "method": "IPOPT",
+    "max_z": 6.938893903907228e-16,
+    "abs_cost": 0.0
+  },
+  {
+    "case": "frequencia_020",
+    "method": "MIONet",
+    "max_z": 7.771561172376096e-16,
+    "abs_cost": 4.440892098500626e-16
+  },
+  {
+    "case": "frequencia_020",
+    "method": "Sem controle",
+    "max_z": 9.992007221626409e-16,
+    "abs_cost": 5.329070518200751e-15
+  }
+]

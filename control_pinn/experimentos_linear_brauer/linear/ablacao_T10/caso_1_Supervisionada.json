@@ -1,0 +1,17 @@
+{
+  "case": "caso_1",
+  "group": "ilustrativo",
+  "method": "Supervisionada",
+  "signature": "37b0cef07263e6e263462cca1e18ef8df5edee08fce61201c2ca1109b32a2593dc7260a2d902f3e7dbdb5577fe85ae902486bc28ff2250f3c9078561531550dd",
+  "status": "executado",
+  "inference_s": 0.06243558815913275,
+  "evaluation_s": 0.06813956500263885,
+  "valid": true,
+  "J": 28.553970350062215,
+  "B_min_T": -1.4841057958699497,
+  "B_max_T": 1.4749280803322646,
+  "abs_B_min_T": 2.4845433551669294e-07,
+  "abs_B_max_T": 1.4841057958699497,
+  "nu_min": 400.0,
+  "nu_max": 400.0
+}

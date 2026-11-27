@@ -1,0 +1,17 @@
+{
+  "case": "ID_036",
+  "group": "ID",
+  "method": "MIONet",
+  "signature": "405ab39197f8f87c905e883c3a6fa316aaadbcebded938ac8daccaf215380a251fb1b548aebb5b7ee305c262c8ce9d86fe61ac6ae02f1129c2e7a5eae6619e95",
+  "status": "executado",
+  "inference_s": 0.010655910067725927,
+  "evaluation_s": 0.016451055009383708,
+  "valid": true,
+  "J": 0.9522962907107301,
+  "B_min_T": -0.46244109690642926,
+  "B_max_T": 0.6361496215072111,
+  "abs_B_min_T": 0.0002618617871712192,
+  "abs_B_max_T": 0.6361496215072111,
+  "nu_min": 400.0000005654414,
+  "nu_max": 405.3446629648351
+}

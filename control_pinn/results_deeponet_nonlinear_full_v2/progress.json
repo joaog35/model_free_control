@@ -1,0 +1,16 @@
+{
+  "latest": {
+    "phase": "rollout",
+    "epoch": 600,
+    "loss": 0.1492429150693515,
+    "mean_cost": 0.1776348798513821,
+    "stationarity_rms": 0.0006977279501679643,
+    "raw_stationarity_rms": 0.0006977279501679643,
+    "elapsed_seconds": 470.52565710101044,
+    "train_rollout_cost": 0.14923987998020993,
+    "train_stationarity_mse": 3.0350891415829984e-07,
+    "stationarity_weight": 10.0
+  },
+  "best_validation_cost": 0.1776348798513821,
+  "aggregation": []
+}

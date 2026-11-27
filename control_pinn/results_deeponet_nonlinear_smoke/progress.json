@@ -1,0 +1,23 @@
+{
+  "latest": {
+    "phase": "dagger_1_rollout",
+    "epoch": 1,
+    "loss": 0.19047249356661972,
+    "mean_cost": 0.17608862172408207,
+    "stationarity_rms": 0.04342399125487943,
+    "raw_stationarity_rms": 0.04342399125487943,
+    "elapsed_seconds": 0.5137032619677484,
+    "train_rollout_cost": 0.1709120944626136,
+    "train_stationarity_mse": 0.001956039910400613,
+    "stationarity_weight": 10.0
+  },
+  "best_validation_cost": 0.16862994451545268,
+  "aggregation": [
+    {
+      "round": 1,
+      "before": 6,
+      "collected": 6,
+      "after": 12
+    }
+  ]
+}

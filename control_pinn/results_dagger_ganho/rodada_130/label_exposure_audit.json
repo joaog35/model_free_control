@@ -1,0 +1,22 @@
+{
+  "10": {
+    "total_profiles": 83200,
+    "per_band": [
+      13775,
+      41451,
+      14092,
+      13882
+    ],
+    "same_band_exposure_in_every_batch": true
+  },
+  "11": {
+    "total_profiles": 83200,
+    "per_band": [
+      13860,
+      41489,
+      13977,
+      13874
+    ],
+    "same_band_exposure_in_every_batch": true
+  }
+}

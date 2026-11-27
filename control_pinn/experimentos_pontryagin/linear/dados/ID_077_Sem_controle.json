@@ -1,0 +1,16 @@
+{
+  "case": "ID_077",
+  "group": "ID",
+  "method": "Sem controle",
+  "signature": "af3bde575e5537d644a6cce1a1c6ad935e5c4bdb7873ac757cdadedab622ecc1",
+  "status": "executado",
+  "evaluation_s": 0.0010185979772359133,
+  "valid": true,
+  "J": 1.5315789406402682,
+  "B_min_T": -0.5057225717998031,
+  "B_max_T": 0.5138077353062926,
+  "abs_B_min_T": 5.522147206452749e-05,
+  "abs_B_max_T": 0.5138077353062926,
+  "nu_min": 400.0,
+  "nu_max": 400.0
+}

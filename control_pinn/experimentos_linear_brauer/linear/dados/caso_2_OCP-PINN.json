@@ -1,0 +1,23 @@
+{
+  "case": "caso_2",
+  "group": "ilustrativo",
+  "method": "OCP-PINN",
+  "signature": "4eb60177a1e917bbfe1b588628eadd51d1b279c5aa397cf57eaf687a491f559ecpu",
+  "status": "limite_iteracoes",
+  "iterations": 450,
+  "training_s": 4.498645588988438,
+  "evaluation_s": 0.0015979620511643589,
+  "training_device": "cpu",
+  "grad_linf": 0.00032590085432898403,
+  "prediction_rmse": 0.0020158850654119665,
+  "prediction_linf": 0.01908527941358365,
+  "weights_sha256": "6811765a8e915dd2574db7c3addae4b47ac22303eb5a852ef29a51a883bf2a69",
+  "valid": true,
+  "J": 0.5439740726261533,
+  "B_min_T": -0.3444563944479661,
+  "B_max_T": 0.3441850514717176,
+  "abs_B_min_T": 0.0,
+  "abs_B_max_T": 0.3444563944479661,
+  "nu_min": 400.0,
+  "nu_max": 400.0
+}

@@ -1,0 +1,21 @@
+{
+  "case": "ID_030",
+  "group": "ID",
+  "method": "IPOPT",
+  "signature": "4eb60177a1e917bbfe1b588628eadd51d1b279c5aa397cf57eaf687a491f559e",
+  "status": "Solve_Succeeded",
+  "iterations": 1,
+  "solve_s": 0.009461593988817185,
+  "evaluation_s": 0.0012935579870827496,
+  "solver_J": 1.360188476681011,
+  "solver_replay_linf": 1.2545520178264269e-14,
+  "guess_s": 0.0011468419688753784,
+  "valid": true,
+  "J": 1.3601884766810126,
+  "B_min_T": -0.3905992671011712,
+  "B_max_T": 0.7030300993327514,
+  "abs_B_min_T": 0.00011200093800192712,
+  "abs_B_max_T": 0.7030300993327514,
+  "nu_min": 400.0,
+  "nu_max": 400.0
+}

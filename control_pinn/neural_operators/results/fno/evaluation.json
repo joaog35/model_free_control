@@ -1,0 +1,37 @@
+{
+  "cases": [
+    {
+      "validation_case_index": 0,
+      "valid": true,
+      "J": 0.7514708075708436,
+      "field_rms_T": 0.07164273971572868,
+      "control_peak": 6.832301768774252,
+      "control_rms": 0.5720809684669255,
+      "inference_mean_ms": 0.4664719889038488,
+      "max_dynamics_residual": 0.0
+    },
+    {
+      "validation_case_index": 1,
+      "valid": true,
+      "J": 0.1232090079494333,
+      "field_rms_T": 0.029319431385536568,
+      "control_peak": 2.528322758035736,
+      "control_rms": 0.2283689261811127,
+      "inference_mean_ms": 0.46566505119890755,
+      "max_dynamics_residual": 0.0
+    },
+    {
+      "validation_case_index": 2,
+      "valid": true,
+      "J": 0.3683849952500883,
+      "field_rms_T": 0.04969017174433417,
+      "control_peak": 3.6449536745364592,
+      "control_rms": 0.4053603727570472,
+      "inference_mean_ms": 0.4645418449255981,
+      "max_dynamics_residual": 0.0
+    }
+  ],
+  "valid": 3,
+  "failed": 0,
+  "device": "cuda:1"
+}

@@ -1,0 +1,11 @@
+{
+  "cut_s": 0.54,
+  "threshold": 0.05,
+  "min_intervals": 20,
+  "source": "tolerância IPOPT",
+  "first_persistent_crossing_s": 0.54,
+  "minimum_ipopt_relative_pct": 0.08833193711058333,
+  "terminal_ipopt_relative_pct": 1.408965694493242,
+  "full_color_limit": 7.211834211861922,
+  "late_color_limit": 0.31220136117378644
+}

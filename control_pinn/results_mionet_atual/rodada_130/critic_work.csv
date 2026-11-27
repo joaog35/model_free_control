@@ -1,0 +1,9 @@
+seed,variant,scalar_created,selected_pair_verified,actor_updates,critic_refresh_calls,critic_query_calls,scalar_optimizer_updates,critic_creation_seconds,critic_refresh_seconds,critic_query_seconds
+10,A,False,False,2600,0,0,0,0.0,0.0,0.0
+10,B,True,True,2600,130,2600,52000,0.5823608569917269,126.49865786015289,58.63822999721742
+10,C,True,True,2600,130,2600,52000,0.5276202809764072,126.90754593393649,58.305819887435064
+10,D_no_state,False,False,2600,0,0,0,0.0,0.0,0.0
+11,A,False,False,2600,0,0,0,0.0,0.0,0.0
+11,B,True,True,2600,130,2600,52000,0.5316857840225566,128.03382008694462,60.45258019628818
+11,C,True,True,2600,130,2600,52000,0.5256997779943049,128.4445625669905,60.293166977207875
+11,D_no_state,False,False,2600,0,0,0,0.0,0.0,0.0

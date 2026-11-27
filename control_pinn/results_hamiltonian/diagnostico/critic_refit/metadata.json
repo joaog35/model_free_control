@@ -1,0 +1,18 @@
+{
+  "reference_sha": "59f5278edfadcc353c9638232064d7731c323995842794999364eb3dcd10ce9c",
+  "coverage_actor_sha": "da29cfe39d8c07063e6d49bdbe54b4393645cc32cacada251376aa85548aafd1",
+  "critic_steps": 2000,
+  "logs": [
+    {
+      "epoch": 1,
+      "samples": 26292,
+      "critic_holdout_rmse": 0.011116726963419633
+    }
+  ],
+  "training_cases": [
+    69,
+    1,
+    48,
+    3
+  ]
+}

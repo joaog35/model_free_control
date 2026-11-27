@@ -1,0 +1,14 @@
+{
+  "train_cases": [
+    69,
+    1,
+    48,
+    3
+  ],
+  "seed": 20261215,
+  "updates": 600,
+  "batch_size": 128,
+  "initial_fraction": 0.75,
+  "learning_rate": 0.0001,
+  "initial_actor": "results_hamiltonian/full_run/both/mionet.pt"
+}

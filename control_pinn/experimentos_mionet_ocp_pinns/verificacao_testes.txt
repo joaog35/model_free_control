@@ -1,0 +1,18 @@
+.........VERIFICATION {"max_adjoint_fd_error": 8.277484253582656e-11, "max_adjoint_autograd_error": 0.0, "outer_gradient_analytical": -0.00015210977130448024, "outer_gradient_fd": -0.0001521097709594743}
+.{"stage": "IPOPT data", "split": "train", "case": 1, "total": 2, "cost": 0.04942447609114049}
+{"stage": "IPOPT data", "split": "train", "case": 2, "total": 2, "cost": 0.1703978297788954}
+{"stage": "IPOPT data", "split": "validation", "case": 1, "total": 1, "cost": 0.11011359319588396}
+{"stage": "IPOPT data", "split": "test", "case": 1, "total": 1, "cost": 0.8371468515977754}
+{"phase": "pretrain", "epoch": 1, "loss": 0.31878952321211923, "mean_cost": 0.22363392185402378, "stationarity_rms": 0.053159608579847764, "raw_stationarity_rms": 0.053159608579847764, "elapsed_seconds": 0.23119959700852633}
+{"phase": "pretrain", "epoch": 2, "loss": 0.24704887275338194, "mean_cost": 0.19058730167570126, "stationarity_rms": 0.043285786533767155, "raw_stationarity_rms": 0.043285786533767155, "elapsed_seconds": 0.23383817198919132}
+{"phase": "rollout", "epoch": 1, "loss": 0.27086016085870934, "mean_cost": 0.17402557251985276, "stationarity_rms": 0.03792458286997758, "raw_stationarity_rms": 0.03792458286997756, "elapsed_seconds": 0.23915442504221573, "train_rollout_cost": 0.24161363796381286, "train_stationarity_mse": 0.002924652289489647, "stationarity_weight": 10.0}
+{"phase": "rollout", "epoch": 2, "loss": 0.25360940249075564, "mean_cost": 0.16862994451545268, "stationarity_rms": 0.03616176502589008, "raw_stationarity_rms": 0.03616176502589008, "elapsed_seconds": 0.24387852102518082, "train_rollout_cost": 0.2269071391773934, "train_stationarity_mse": 0.002670226331336225, "stationarity_weight": 10.0}
+{"stage": "DAgger IPOPT suffix", "case": 1, "cases": 2, "step": 3, "steps": 3}
+{"stage": "DAgger IPOPT suffix", "case": 2, "cases": 2, "step": 3, "steps": 3}
+{"phase": "dagger_1_supervised", "epoch": 1, "loss": 0.21840341956542914, "mean_cost": 0.169196991075453, "stationarity_rms": 0.04055684962577247, "raw_stationarity_rms": 0.04055684962577247, "elapsed_seconds": 0.2882821360253729}
+{"phase": "dagger_1_rollout", "epoch": 1, "loss": 0.19047249356661972, "mean_cost": 0.17608862172408207, "stationarity_rms": 0.04342399125487943, "raw_stationarity_rms": 0.04342399125487943, "elapsed_seconds": 0.29256458004238084, "train_rollout_cost": 0.1709120944626136, "train_stationarity_mse": 0.001956039910400613, "stationarity_weight": 10.0}
+..
+----------------------------------------------------------------------
+Ran 12 tests in 1.124s
+
+OK

@@ -1,0 +1,8 @@
+{
+  "valid_labels": 48,
+  "training_cases": 12,
+  "source_checkpoint_unchanged": true,
+  "unique_steps": true,
+  "pre_action_states_verified": true,
+  "max_rollout_dynamics_residual": 2.220446049250313e-16
+}

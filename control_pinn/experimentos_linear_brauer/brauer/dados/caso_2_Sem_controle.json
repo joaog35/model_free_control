@@ -1,0 +1,16 @@
+{
+  "case": "caso_2",
+  "group": "ilustrativo",
+  "method": "Sem controle",
+  "signature": "405ab39197f8f87c905e883c3a6fa316aaadbcebded938ac8daccaf215380a25",
+  "status": "executado",
+  "evaluation_s": 0.005642355012241751,
+  "valid": true,
+  "J": 4.715534070555559,
+  "B_min_T": -0.019582487641163236,
+  "B_max_T": 0.019582487641163222,
+  "abs_B_min_T": 0.0,
+  "abs_B_max_T": 0.019582487641163236,
+  "nu_min": 400.0,
+  "nu_max": 400.00316344116555
+}

@@ -1,0 +1,12 @@
+{
+  "input_files_unchanged": true,
+  "training_jobs": 6,
+  "actor_updates_per_job": 2600,
+  "dagger_profiles_per_augmented_job": 83200,
+  "labels_per_augmented_job": 48,
+  "all_labels_training_split": true,
+  "solves": 144,
+  "failed_solves": 0,
+  "gain_selection_higher_total_gain_than_uniform": true,
+  "training_core_matches_launch": true
+}

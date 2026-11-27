@@ -1,0 +1,9 @@
+{
+  "identical_actions_zero": true,
+  "actor_gradient_l1": 236.62528981268406,
+  "critic_gradients_none": true,
+  "reference_gradients_none": true,
+  "hamiltonian_mean": 2.4390436010435224e-05,
+  "hamiltonian_relu": 2.4557113647460938e-05,
+  "hamiltonian_positive_fraction": 0.25
+}

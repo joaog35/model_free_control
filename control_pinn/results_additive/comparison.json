@@ -1,0 +1,59 @@
+{
+  "dataset": "results_stage1/small_baseline/dataset.npz",
+  "dataset_sha256": "df92f8c98fef52606f9d3f3517d29bf253e7c187103822a0d140dbcd787c5cac",
+  "test_indices": [
+    4,
+    15,
+    0,
+    3
+  ],
+  "rows": [
+    {
+      "architecture": "product",
+      "checkpoint": "results_stage1/paired_reconstructed/mionet.pt",
+      "reused": true,
+      "best_epoch": 120,
+      "mean_cost": 1.547706812620163,
+      "ipopt_cost": 0.13813298841438257,
+      "absolute_gap": 1.4095738242057805,
+      "relative_gap": 10.204469188614281,
+      "control_rmse": 0.07311517578818302,
+      "actor_parameters": 13857,
+      "training_seconds": 13.990965799999685,
+      "mean_cost_parts": {
+        "field_tracking": 1.5457820892333984,
+        "potential_tracking": 0.0,
+        "control_effort": 0.0019247608724981546
+      },
+      "ipopt_mean_cost_parts": {
+        "field_tracking": 0.1324150115251541,
+        "potential_tracking": 0.0,
+        "control_effort": 0.005717969965189695
+      }
+    },
+    {
+      "architecture": "additive",
+      "checkpoint": "results_additive/small/mionet.pt",
+      "reused": false,
+      "best_epoch": 110,
+      "mean_cost": 0.3270285874605179,
+      "ipopt_cost": 0.13813298841438257,
+      "absolute_gap": 0.18889559904613532,
+      "relative_gap": 1.3674908594569093,
+      "control_rmse": 0.032985913237039574,
+      "actor_parameters": 10593,
+      "training_seconds": 12.282007483998314,
+      "mean_cost_parts": {
+        "field_tracking": 0.322649747133255,
+        "potential_tracking": 0.0,
+        "control_effort": 0.004378813784569502
+      },
+      "ipopt_mean_cost_parts": {
+        "field_tracking": 0.1324150115251541,
+        "potential_tracking": 0.0,
+        "control_effort": 0.005717969965189695
+      }
+    }
+  ],
+  "cost_reduction_fraction": 0.7887012031000363
+}

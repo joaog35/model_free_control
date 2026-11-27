@@ -368,30 +368,30 @@ class MagneticDiffusionEnv:
     passo = step
 
 
-def _result(model, states, controls, **metadata):
+def _result(model, states, controls, start=0, **metadata):
     c = model.config
     states, controls = np.asarray(states), np.asarray(controls)
-    stage = np.array([model.stage_cost(z, u, k)
+    stage = np.array([model.stage_cost(z, u, start + k)
                       for k, (z, u) in enumerate(zip(states[:-1], controls))])
-    discount = c.gamma ** np.arange(c.n_steps)
+    discount = c.gamma ** np.arange(len(controls))
     increments = stage * discount
-    increments[-1] += (c.gamma ** c.n_steps * c.terminal_weight / c.dt *
+    increments[-1] += (c.gamma ** len(controls) * c.terminal_weight / c.dt *
                        model.state_cost(states[-1], c.n_steps))
     cumulative_sum = np.r_[0., np.cumsum(increments)]
     multiplier = c.stage_multiplier
     potential = c.potential_scale * np.pad(states, ((0, 0), (1, 1)))
     field = -np.diff(potential, axis=1) / model.h
-    reference_states = model.reference_states
+    reference_states = model.reference_states[start:]
     reference_potential = c.potential_scale * np.pad(reference_states, ((0, 0), (1, 1)))
     reference_field = -np.diff(reference_potential, axis=1) / model.h
     state_error = states - reference_states
     field_error = field - reference_field
     residual = states[1:] - (
-        states[:-1] @ model.Ad.T + controls @ model.Bd.T + model.offsets
+        states[:-1] @ model.Ad.T + controls @ model.Bd.T + model.offsets[start:]
     )
     result = dict(
         success=True, message="Success", config=asdict(c),
-        t=np.arange(c.n_steps + 1) * c.dt,
+        t=np.arange(start, c.n_steps + 1) * c.dt,
         X=states, U=controls, x=states, u=controls,
         x_grid=model.x, x_field=model.x_field, x_control=model.x_control,
         potential=potential, magnetic_field=field,
@@ -419,19 +419,23 @@ def _result(model, states, controls, **metadata):
     return result
 
 
-def rollout_controls(config, controls, x0=None):
+def rollout_controls(config, controls, x0=None, start=0):
     """Replay piecewise-constant controls using the SAME discrete plant."""
     model = LinearMagneticModel(config)
     controls = np.asarray(controls, dtype=float)
-    if controls.size != config.n_steps * model.m:
+    if isinstance(start, (bool, np.bool_)) or not isinstance(start, (int, np.integer)) or not 0 <= start < config.n_steps:
+        raise ValueError("start must be an action step in [0,N-1].")
+    start = int(start)
+    remaining = config.n_steps - start
+    if controls.size != remaining * model.m:
         raise ValueError("Controls must have shape (n_steps, action_dim).")
-    controls = controls.reshape(config.n_steps, model.m)
+    controls = controls.reshape(remaining, model.m)
     controls = np.array([model.bounded_action(u) for u in controls])
-    states = np.zeros((config.n_steps + 1, model.n))
+    states = np.zeros((remaining + 1, model.n))
     states[0] = model.initial_state(x0)
     for k, action in enumerate(controls):
-        states[k + 1] = model.transition(states[k], action, k)
-    return _result(model, states, controls, method="control_replay")
+        states[k + 1] = model.transition(states[k], action, start + k)
+    return _result(model, states, controls, start=start, method="control_replay")
 
 
 def rollout_policy(config, policy: Callable, x0=None):
@@ -448,8 +452,11 @@ def rollout_policy(config, policy: Callable, x0=None):
     return _result(env.model, states, controls, method="feedback_policy")
 
 
-def solve_magnetic_ipopt(config=None, x0=None, initial_controls=None):
-    """Solve the full finite-horizon convex quadratic problem using IPOPT.
+def solve_magnetic_ipopt(config=None, x0=None, initial_controls=None, start=0):
+    """Solve steps start..N-1 with the ORIGINAL reference, forcing and terminal T.
+
+    The returned suffix cost discounts relative to start (gamma**0 initially).
+    initial_controls supplies a primal warm start; no dual multipliers reused.
 
     Return the legacy numerical-benchmark keys t, X, U, J, J_discrete and
     J_continuous, plus physical fields and solver diagnostics.
@@ -458,28 +465,32 @@ def solve_magnetic_ipopt(config=None, x0=None, initial_controls=None):
 
     c = ProblemConfig() if config is None else config
     model = LinearMagneticModel(c)
+    if isinstance(start, (bool, np.bool_)) or not isinstance(start, (int, np.integer)) or not 0 <= start < c.n_steps:
+        raise ValueError("start must be an action step in [0,N-1].")
+    start = int(start)
+    remaining = c.n_steps - start
     initial = model.initial_state(x0)
     if initial_controls is None:
-        initial_controls = np.zeros((c.n_steps, model.m))
-    guess = rollout_controls(c, initial_controls, initial)
+        initial_controls = np.zeros((remaining, model.m))
+    guess = rollout_controls(c, initial_controls, initial, start=start)
     opti = ca.Opti()
-    X = opti.variable(model.n, c.n_steps + 1)
-    U = opti.variable(model.m, c.n_steps)
+    X = opti.variable(model.n, remaining + 1)
+    U = opti.variable(model.m, remaining)
     dm = lambda matrix: ca.DM(csc_matrix(matrix))
     opti.subject_to(X[:, 0] == initial)
     # Sparse FEM residual, scaled by h to improve numerical conditioning.
     residual = (dm(model.lhs) @ X[:, 1:] - dm(model.mass) @ X[:, :-1] -
                 dm(c.dt * model.input_rate * model.control_load) @ U -
-                ca.DM(c.dt * model.input_rate * model.forcing_load)) / model.h
+                ca.DM(c.dt * model.input_rate * model.forcing_load[:, start:])) / model.h
     opti.subject_to(ca.vec(residual) == 0)
     if c.action_limit is not None:
         opti.subject_to(opti.bounded(-c.action_limit, U, c.action_limit))
-    error = X - ca.DM(model.reference_states.T)
+    error = X - ca.DM(model.reference_states[start:].T)
     state_costs = ca.sum1(error[:, :-1] * (dm(model.Q) @ error[:, :-1]))
     action_costs = ca.sum1(U * (dm(model.R) @ U))
-    discount = ca.DM(c.gamma ** np.arange(c.n_steps))
+    discount = ca.DM(c.gamma ** np.arange(remaining))
     objective = c.stage_multiplier * ca.dot((state_costs + action_costs).T, discount)
-    objective += (c.gamma ** c.n_steps * c.stage_multiplier / c.dt *
+    objective += (c.gamma ** remaining * c.stage_multiplier / c.dt *
                   c.terminal_weight *
                   ca.mtimes([error[:, -1].T, dm(model.Q), error[:, -1]]))
     opti.minimize(objective)
@@ -500,18 +511,24 @@ def solve_magnetic_ipopt(config=None, x0=None, initial_controls=None):
         status = opti.stats().get("return_status", "Unknown")
         raise RuntimeError(f"IPOPT failed ({status}); no benchmark was accepted.") from exc
     stats = solution.stats()
-    states = np.asarray(solution.value(X)).reshape(model.n, c.n_steps + 1).T
-    controls = np.asarray(solution.value(U)).reshape(model.m, c.n_steps).T
+    if not stats.get("success", False):
+        raise RuntimeError("IPOPT did not report convergence; label rejected.")
+    states = np.asarray(solution.value(X)).reshape(model.n, remaining + 1).T
+    controls = np.asarray(solution.value(U)).reshape(model.m, remaining).T
     result = _result(
-        model, states, controls, method="ipopt",
+        model, states, controls, start=start, method="ipopt",
+        start_step=start, discount_origin="relative to start; original terminal T retained",
         message=str(stats["return_status"]), iterations=int(stats["iter_count"]),
         solve_time_seconds=time.perf_counter() - started,
         solver_objective=float(solution.value(objective)),
     )
     bound_error = (0. if c.action_limit is None else
                    max(0., float(np.max(np.abs(controls))) - c.action_limit))
-    if result["max_dynamics_residual"] > 1e-6 or bound_error > 1e-7:
+    initial_error = float(np.max(np.abs(states[0]-initial)))
+    if (not np.isfinite(states).all() or not np.isfinite(controls).all() or not np.isfinite(result["J"])
+            or result["max_dynamics_residual"] > 1e-6 or bound_error > 1e-7 or initial_error > 1e-7):
         raise RuntimeError("IPOPT returned a trajectory that failed feasibility checks.")
+    result["max_initial_residual"] = initial_error
     result["max_bound_violation"] = bound_error
     return result
 

@@ -1,0 +1,30 @@
+{
+  "checkpoint": "/home/joaog35/model_free_control/control_pinn/results_mionet_atual/rodada_130/seed_10/A/mionet.pt",
+  "checkpoint_sha": "948f6be8eca96a162f09ab5a224f0223c4ee82964c54df5c145aedc5248fa34e",
+  "dataset_sha": "185b68d76718120997a962dc22c569b8fb2ca249aa462443ce41c51811cb957e",
+  "cases": [
+    29,
+    30,
+    9,
+    85,
+    80,
+    31,
+    72,
+    19,
+    4,
+    40,
+    11,
+    0
+  ],
+  "precision": "float64",
+  "cuts": [
+    40,
+    80,
+    200
+  ],
+  "blocks": [
+    1,
+    8
+  ],
+  "equivalent_historical_policy": "historical_previous"
+}

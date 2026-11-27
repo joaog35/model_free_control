@@ -1,0 +1,16 @@
+{
+  "case": "frequencia_027",
+  "group": "frequencia",
+  "method": "IPOPT",
+  "signature": "d42d9068fadd1b3c9bee551c0fd186bf9f7fc78fda83340a2156abb1b3934f06",
+  "J": 1.9522820989311396,
+  "valid": true,
+  "total_ms": 27.407561,
+  "guess_ms": 9.4699,
+  "status": "Solve_Succeeded",
+  "iterations": 2,
+  "solve_s": 0.011862339975778013,
+  "evaluation_s": 0.005174223042558879,
+  "solver_J": 1.9522820989314185,
+  "solver_replay_linf": 2.5454638397093277e-12
+}

@@ -1,0 +1,16 @@
+{
+  "case": "amplitude_029",
+  "group": "amplitude",
+  "method": "Sem controle",
+  "signature": "c31636a532ca10e16b746f42d8149f63131351bcd9fd80ae375441407f61bd10",
+  "status": "executado",
+  "evaluation_s": 0.005248061032034457,
+  "valid": true,
+  "J": 4.6770607231587125,
+  "B_min_T": -1.0570042944332922,
+  "B_max_T": 0.6279447647868149,
+  "abs_B_min_T": 0.00036471181979635947,
+  "abs_B_max_T": 1.0570042944332922,
+  "nu_min": 400.00000109683947,
+  "nu_max": 439.12485792647846
+}

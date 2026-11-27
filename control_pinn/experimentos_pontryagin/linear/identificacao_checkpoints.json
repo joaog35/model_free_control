@@ -1,0 +1,74 @@
+[
+  {
+    "phase": "supervision",
+    "selected": {
+      "epoch": 900,
+      "train_mse": 0.0013245155399919776,
+      "validation_valid": true,
+      "validation_mse": 0.009752545904330839,
+      "validation_loss": 0.009752545904330839,
+      "validation_cost": 1.4529692725864396,
+      "teacher_cost": 1.408201814711289,
+      "validation_gap": 0.04476745787515063,
+      "elapsed_seconds": 39.398361277009826
+    },
+    "training_seconds": 159.04432052798802,
+    "device": "cuda:0",
+    "dtype": "torch.float64",
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "parameters": 156417,
+    "label": "Supervisão 2 s",
+    "directory": "treino_T2",
+    "best_sha256": "181a24142a8288096fd388f12c43956f1064e66f876942432a965fdcb82b93e7",
+    "last_sha256": "039658ea2cca95c9e7148459c7f0d1c7425cf46424651c3d7afde090c994a218"
+  },
+  {
+    "phase": "supervision",
+    "selected": {
+      "epoch": 55,
+      "train_mse": 0.07934542706204728,
+      "validation_valid": true,
+      "validation_mse": 0.03235579359456079,
+      "validation_loss": 0.03235579359456079,
+      "validation_cost": 8.454338944671266,
+      "teacher_cost": 1.0828465848394615,
+      "validation_gap": 7.3714923598318025,
+      "elapsed_seconds": 3.010249501967337
+    },
+    "training_seconds": 15.380997625994496,
+    "device": "cuda:0",
+    "dtype": "torch.float64",
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "parameters": 156417,
+    "label": "Supervisão 10 s",
+    "directory": "treino_T10",
+    "best_sha256": "b47c8317673a6bf2ea14a69643d1feaaa7d6a68fb95c37f3858ac00810c65534",
+    "last_sha256": "427dc1cce3f0635d3ea74dbf2a15c752723d56fa82a429d806687248c15d65e9"
+  },
+  {
+    "phase": "refinement",
+    "selected": {
+      "epoch": 20,
+      "objective": 2.461895921428452,
+      "middle_start": 234,
+      "skipped_updates": 0,
+      "validation_valid": true,
+      "validation_mse": 0.030574109151242167,
+      "validation_loss": 0.030574109151242167,
+      "validation_cost": 7.996599173462805,
+      "teacher_cost": 1.0828465848394615,
+      "validation_gap": 6.913752588623343,
+      "elapsed_seconds": 1.5955816350178793
+    },
+    "training_seconds": 17.242775799997617,
+    "device": "cuda:0",
+    "dtype": "torch.float64",
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "parameters": 156417,
+    "source_sha256": "b47c8317673a6bf2ea14a69643d1feaaa7d6a68fb95c37f3858ac00810c65534",
+    "label": "Refinamento 10 s",
+    "directory": "treino_T10/refined",
+    "best_sha256": "74af56050d839e0afcaeddd313eff51f6bb8a5e624ed180dee7fac3e9a5621f8",
+    "last_sha256": "26f1ed0698cce64b3eedfa50837dc4b579fe19b3026c1703cd9ae8b63987c5ed"
+  }
+]

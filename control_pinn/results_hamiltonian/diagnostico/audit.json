@@ -1,0 +1,12 @@
+{
+  "code_sha256": {
+    "diagnostico_mionet.py": "46631ddd46742ff36a0551b1cd310d8fca082f06af8af360754321d1da08f34c",
+    "relatorio_diagnostico.py": "aa1369da7eb9e16ee4984c697c8425571f6c6ae21391f3c90768ccd85cd6b63c",
+    "test_diagnostico_mionet.py": "3682ffd1108e03db072b752a8f9064c36009f3441f9b1201e4b1414e54d3a0c2"
+  },
+  "experiment_sha256": {
+    "results_hamiltonian/full_run/both/config_mionet_resolved.json": "93ac2bd54c91e2108d010ee9e031ab77a1afad1405de886cb6796fb2fe39edda",
+    "results_hamiltonian/full_run/both/loss_history.csv": "91a2532480c0f7513d9c36de074cadefa1706f54be1a52b562b05867a8453ce1",
+    "results_hamiltonian/full_run/both/training_summary.json": "a93a59ef80f4da23a44c3fdfb15048198dce8ef607c48bde308ae564935b9450"
+  }
+}

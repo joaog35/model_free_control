@@ -1,0 +1,105 @@
+{
+  "problem": {
+    "n_elements": 4,
+    "T": 0.06,
+    "dt": 0.02,
+    "action_limit": 1.0,
+    "include_remaining_time": false,
+    "reference_modes": [
+      0.3,
+      0.1
+    ],
+    "reference_mode_numbers": [
+      1,
+      2
+    ],
+    "reference_frequencies": [
+      0,
+      1
+    ],
+    "reference_phases": [
+      1.5707963267948966,
+      0.4
+    ],
+    "terminal_weight": 0.03,
+    "gamma": 1.0,
+    "forcing_amplitude": 0.02
+  },
+  "sampling": {
+    "seed": 42,
+    "initial_terms": [
+      {
+        "spatial_modes": [
+          1
+        ],
+        "amplitude": [
+          -1.0,
+          1.0
+        ],
+        "probability": 1.0
+      },
+      {
+        "spatial_modes": [
+          2
+        ],
+        "amplitude": [
+          -0.4,
+          0.4
+        ],
+        "probability": 1.0
+      }
+    ],
+    "reference_terms": []
+  },
+  "dataset": {
+    "train_cases": 2,
+    "validation_cases": 1,
+    "test_cases": 1
+  },
+  "training": {
+    "device": "cpu",
+    "dtype": "float64",
+    "cpu_threads": 1,
+    "seed": 10,
+    "pretrain_epochs": 2,
+    "rollout_epochs": 2,
+    "pretrain_learning_rate": 0.001,
+    "rollout_learning_rate": 0.0003,
+    "min_learning_rate": 1e-06,
+    "supervised_batch_size": 8,
+    "rollout_batch_size": 2,
+    "validate_every": 1,
+    "stationarity_weight": 0.0,
+    "projection_alpha": 1.0,
+    "gradient_clip": 10.0
+  },
+  "dagger": {
+    "rounds": 0,
+    "pretrain_epochs": 1,
+    "rollout_epochs": 1
+  },
+  "evaluation": {
+    "initial_modes": [
+      0.8
+    ],
+    "initial_mode_numbers": [
+      3
+    ]
+  },
+  "dynamics": {
+    "nonlinear_strength": 0.5
+  },
+  "model": {
+    "latent_dim": 64,
+    "branch_hidden": [
+      64,
+      64,
+      64
+    ],
+    "trunk_hidden": [
+      64,
+      64,
+      64
+    ]
+  }
+}

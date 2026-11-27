@@ -1,0 +1,13 @@
+policy,step,stratum,cases,mean_error,mean_recovered
+historical_candidate,40,lowest_error_quartile,29 11 31,0.04923577147053968,0.0011332909046218008
+historical_candidate,40,highest_error_quartile,30 19 72,0.6250706228812813,0.513154227192424
+historical_candidate,80,lowest_error_quartile,29 11 31,0.050404682926909826,0.0018376603646327709
+historical_candidate,80,highest_error_quartile,30 19 72,0.590963502061653,0.42880705835944305
+historical_candidate,200,lowest_error_quartile,11 80 29,0.04020787602279205,0.0018529671105350098
+historical_candidate,200,highest_error_quartile,85 19 72,0.49299597751248553,0.22553839149699226
+historical_previous,40,lowest_error_quartile,4 29 11,0.08214103588353303,0.007511297164348725
+historical_previous,40,highest_error_quartile,30 19 72,0.6092629115162325,0.3388623139264138
+historical_previous,80,lowest_error_quartile,29 11 80,0.09076537831312032,0.004697275027186185
+historical_previous,80,highest_error_quartile,0 19 72,0.5587426783662806,0.248543674004802
+historical_previous,200,lowest_error_quartile,11 80 9,0.0993310748609118,0.01804846515308191
+historical_previous,200,highest_error_quartile,40 72 19,0.39529650098814856,0.12951869105106686

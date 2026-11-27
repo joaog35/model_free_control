@@ -1,0 +1,14 @@
+NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running.
+
+ls: não é possível acessar '/dev/nvidiactl': Arquivo ou diretório inexistente
+ls: não é possível acessar '/dev/nvidia0': Arquivo ou diretório inexistente
+ls: não é possível acessar '/dev/nvidia1': Arquivo ou diretório inexistente
+ls: não é possível acessar '/dev/nvidia-uvm': Arquivo ou diretório inexistente
+/proc/driver/nvidia/gpus/0000:03:00.0/information:Model: 		 NVIDIA GeForce RTX 5090
+/proc/driver/nvidia/gpus/0000:01:00.0/information:Model: 		 NVIDIA GeForce RTX 5090
+usage: avaliar.py [-h] [--parte {ipopt,pinn,tudo}] [--pinn-device PINN_DEVICE]
+                  [--caso-pinn {1,2,3,4} [{1,2,3,4} ...]]
+avaliar.py: error: cuda:0 indisponível nesta sessão
+usage: avaliar.py [-h] [--parte {ipopt,pinn,tudo}] [--pinn-device PINN_DEVICE]
+                  [--caso-pinn {1,2,3,4} [{1,2,3,4} ...]]
+avaliar.py: error: cuda:1 indisponível nesta sessão

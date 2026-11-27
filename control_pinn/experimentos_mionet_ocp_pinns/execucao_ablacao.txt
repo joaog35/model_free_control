@@ -1,0 +1,12 @@
+{'case': 1, 'method': 'IPOPT', 'J': 0.2259637779753893, 'status': 'Solve_Succeeded', 'iterations': 3, 'solve_s': 0.1523598909843713, 'evaluation_s': 0.028625498991459608, 'solver_J': 0.22596377797538938, 'solver_replay_linf': 1.016547956922409e-15}
+{'case': 1, 'method': 'supervisionada', 'J': 0.22864155768305333, 'evaluation_s': 0.09065642801579088, 'inference_s': 0.05722464883001521}
+{'case': 1, 'method': 'refinada', 'J': 0.22666340923411535, 'evaluation_s': 0.08443545998306945, 'inference_s': 0.05144093808485195}
+{'case': 2, 'method': 'IPOPT', 'J': 0.060000072134100094, 'status': 'Solve_Succeeded', 'iterations': 2, 'solve_s': 0.060029566986486316, 'evaluation_s': 0.028683838027063757, 'solver_J': 0.06000007210665005, 'solver_replay_linf': 3.232965617439021e-09}
+{'case': 2, 'method': 'supervisionada', 'J': 0.06301332933296604, 'evaluation_s': 0.08461392699973658, 'inference_s': 0.051371111476328224}
+{'case': 2, 'method': 'refinada', 'J': 0.06146311454753418, 'evaluation_s': 0.08272030600346625, 'inference_s': 0.04949367523659021}
+{'case': 3, 'method': 'IPOPT', 'J': 0.17632855045637033, 'status': 'Solve_Succeeded', 'iterations': 3, 'solve_s': 0.07146472600288689, 'evaluation_s': 0.02850411005783826, 'solver_J': 0.17632855045637122, 'solver_replay_linf': 3.209099652679015e-13}
+{'case': 3, 'method': 'supervisionada', 'J': 0.19088948803257566, 'evaluation_s': 0.08255945303244516, 'inference_s': 0.049645825813058764}
+{'case': 3, 'method': 'refinada', 'J': 0.18576416630878126, 'evaluation_s': 0.08157923596445471, 'inference_s': 0.048745038046035916}
+{'case': 4, 'method': 'IPOPT', 'J': 0.23777512929348316, 'status': 'Solve_Succeeded', 'iterations': 3, 'solve_s': 0.07209461298771203, 'evaluation_s': 0.028638543968554586, 'solver_J': 0.23777512929325115, 'solver_replay_linf': 9.780065646225466e-12}
+{'case': 4, 'method': 'supervisionada', 'J': 0.458900477508591, 'evaluation_s': 0.08233165397541597, 'inference_s': 0.04937688721111044}
+{'case': 4, 'method': 'refinada', 'J': 0.3501426021780348, 'evaluation_s': 0.08175129897426814, 'inference_s': 0.04876999801490456}

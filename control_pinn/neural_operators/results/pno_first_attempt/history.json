@@ -1,0 +1,26 @@
+[
+  {
+    "value": 0.9652922657472157,
+    "eta": 0.9339340971592712,
+    "gradient": 1.5562585787476921,
+    "terminal_value": 0.05184726548881611,
+    "terminal_gradient": 0.5840154903951842,
+    "consistency": 0.5789418951273733,
+    "stationarity_rms": 0.021206205025918697,
+    "rollout_J_mean": 12.658035016524867,
+    "iteration": 1,
+    "training_seconds": 0.2948331090155989
+  },
+  {
+    "value": 0.29402193830550255,
+    "eta": 1.2529143806892746,
+    "gradient": 1.352963773736381,
+    "terminal_value": 0.035552168090111066,
+    "terminal_gradient": 0.12637126291475148,
+    "consistency": 0.13187010887525683,
+    "stationarity_rms": 0.024466137893261915,
+    "rollout_J_mean": 9.570041076434224,
+    "iteration": 2,
+    "training_seconds": 0.4971841970109381
+  }
+]

@@ -1,0 +1,83 @@
+{
+  "checkpoint": "results_sampling/full/adaptive/mionet.pt",
+  "checkpoint_sha": "59f5278edfadcc353c9638232064d7731c323995842794999364eb3dcd10ce9c",
+  "collection": {
+    "checkpoint_sha": "59f5278edfadcc353c9638232064d7731c323995842794999364eb3dcd10ce9c",
+    "planned": 48,
+    "valid_total": 48,
+    "valid_this_checkpoint": 48,
+    "added_this_call": 48,
+    "reused_this_call": 0,
+    "failed_this_call": 0,
+    "cumulative_seconds": 34.98496199600049,
+    "labels_path": "/home/joaog35/model_free_control/control_pinn/results_dagger/pilot/collection/labels.npz"
+  },
+  "suffix_verification": {
+    "case": 69,
+    "step": 266,
+    "first_action_max_error": 5.007799730449847e-14,
+    "suffix_cost": 0.005314463473765379,
+    "original_tail_cost": 0.005314463473765421,
+    "cost_error": 4.2500725161431774e-17,
+    "start_time": 0.665,
+    "terminal_time": 2.0,
+    "reference_frequencies": [
+      0.0,
+      0.23207777154090922
+    ]
+  },
+  "validation": [
+    {
+      "arm": "initial_checkpoint",
+      "mean_cost": 2.0271864533424377,
+      "cost_parts": {
+        "field_tracking": 1.9543649752934773,
+        "potential_tracking": 0.0,
+        "control_effort": 0.07282144327958424
+      },
+      "ipopt_cost": 1.0841254270844616,
+      "absolute_gap": 0.9430610262579762,
+      "relative_gap": 0.8698818445704665
+    },
+    {
+      "arm": "original_only",
+      "mean_cost": 2.0271864533424377,
+      "ipopt_cost": 1.0841254270844616,
+      "absolute_gap": 0.9430610262579762,
+      "relative_gap": 0.8698818445704665,
+      "cost_parts": {
+        "field_tracking": 1.9543649752934773,
+        "potential_tracking": 0.0,
+        "control_effort": 0.07282144327958424
+      },
+      "updates": 600,
+      "best_epoch": 0,
+      "dagger_profiles": 0,
+      "last_actor_max_parameter_change": 0.018282972276210785
+    },
+    {
+      "arm": "dagger",
+      "mean_cost": 2.0271864533424377,
+      "ipopt_cost": 1.0841254270844616,
+      "absolute_gap": 0.9430610262579762,
+      "relative_gap": 0.8698818445704665,
+      "cost_parts": {
+        "field_tracking": 1.9543649752934773,
+        "potential_tracking": 0.0,
+        "control_effort": 0.07282144327958424
+      },
+      "updates": 600,
+      "best_epoch": 0,
+      "dagger_profiles": 19200,
+      "last_actor_max_parameter_change": 0.021586798131465912
+    }
+  ],
+  "comparison_reduction": 0.0,
+  "sampler": "40/40/20 adaptive on original profiles; uniform aggregated DAgger profiles",
+  "optimizer": "Both arms restart Adam and scheduler; checkpoint weights and normalizations retained",
+  "ipopt_validation_parts": {
+    "field_tracking": 1.0026429096857707,
+    "potential_tracking": 0.0,
+    "control_effort": 0.08148210123181343
+  }
+}

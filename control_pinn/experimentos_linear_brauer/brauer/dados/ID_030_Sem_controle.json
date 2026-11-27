@@ -1,0 +1,16 @@
+{
+  "case": "ID_030",
+  "group": "ID",
+  "method": "Sem controle",
+  "signature": "405ab39197f8f87c905e883c3a6fa316aaadbcebded938ac8daccaf215380a25",
+  "status": "executado",
+  "evaluation_s": 0.005319847026839852,
+  "valid": true,
+  "J": 12.683940013446723,
+  "B_min_T": -0.29558351022889606,
+  "B_max_T": 0.4400260000269158,
+  "abs_B_min_T": 9.025947197212336e-05,
+  "abs_B_max_T": 0.4400260000269158,
+  "nu_min": 400.0000000671783,
+  "nu_max": 401.98438888871135
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "start_step": 0,
+    "time": 0.0,
+    "max_action_error": 2.4424906541753444e-15,
+    "ipopt_cost": 0.083673733907222
+  },
+  {
+    "start_step": 4,
+    "time": 0.04,
+    "max_action_error": 1.9984014443252818e-15,
+    "ipopt_cost": 0.09361129565674961
+  },
+  {
+    "start_step": 7,
+    "time": 0.07,
+    "max_action_error": 3.1225022567582528e-15,
+    "ipopt_cost": 0.03269246361803231
+  }
+]

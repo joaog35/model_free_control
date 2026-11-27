@@ -1,0 +1,562 @@
+{
+  "signature": "10b8ac7905679dff35e404208b6ef0087fa6a29feda2226a80d7b33e5869a21e",
+  "cases": [
+    {
+      "split": "train",
+      "case_id": 0,
+      "cost": 0.1673143675448584,
+      "residual": 3.3306690738754696e-16,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 1,
+      "cost": 0.15752241944701426,
+      "residual": 2.7755575615628914e-16,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 2,
+      "cost": 0.1622867870167045,
+      "residual": 6.245004513516506e-14,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 3,
+      "cost": 0.011214807483394418,
+      "residual": 3.3306690738754696e-16,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 4,
+      "cost": 0.33400743843688946,
+      "residual": 4.480193993572357e-12,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 5,
+      "cost": 0.20306339059138143,
+      "residual": 2.7977620220553945e-13,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 6,
+      "cost": 0.18989644307049863,
+      "residual": 3.3306690738754696e-16,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 7,
+      "cost": 0.2562846333726351,
+      "residual": 6.938893903907228e-15,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 8,
+      "cost": 0.09308258851157608,
+      "residual": 6.106226635438361e-16,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 9,
+      "cost": 0.010976429412202915,
+      "residual": 2.7755575615628914e-16,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 10,
+      "cost": 0.1329380214984185,
+      "residual": 4.3298697960381105e-15,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 11,
+      "cost": 0.07268140193225126,
+      "residual": 2.7755575615628914e-16,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 12,
+      "cost": 0.09047355261242249,
+      "residual": 3.3306690738754696e-16,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 13,
+      "cost": 0.03394965997324725,
+      "residual": 3.3306690738754696e-16,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 14,
+      "cost": 0.0834634017073895,
+      "residual": 3.3306690738754696e-16,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 15,
+      "cost": 0.23238675010180435,
+      "residual": 1.0880185641326534e-14,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 16,
+      "cost": 0.08038774544737358,
+      "residual": 2.7755575615628914e-16,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 17,
+      "cost": 0.06526876454081093,
+      "residual": 3.3306690738754696e-16,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 18,
+      "cost": 0.09477173026014239,
+      "residual": 1.7208456881689926e-15,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 19,
+      "cost": 0.16666602022649082,
+      "residual": 4.407030296249559e-13,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 20,
+      "cost": 0.15513837452094156,
+      "residual": 1.0852430065710905e-14,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 21,
+      "cost": 0.20792435715373947,
+      "residual": 3.885780586188048e-16,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 22,
+      "cost": 0.07617753153986898,
+      "residual": 1.8540724511240114e-14,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 23,
+      "cost": 0.19641289471198126,
+      "residual": 9.903189379656396e-14,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 24,
+      "cost": 0.0066484659884397624,
+      "residual": 3.3306690738754696e-16,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 25,
+      "cost": 0.06191882879881107,
+      "residual": 3.497202527569243e-15,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 26,
+      "cost": 0.3590968459864668,
+      "residual": 7.216449660063518e-16,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 27,
+      "cost": 0.06220653909203262,
+      "residual": 3.3306690738754696e-16,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 28,
+      "cost": 0.2046474132157277,
+      "residual": 2.8388402739665253e-13,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 29,
+      "cost": 0.047294801770047835,
+      "residual": 2.7755575615628914e-16,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 30,
+      "cost": 0.24506632253387195,
+      "residual": 1.1058376436778872e-12,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 31,
+      "cost": 0.1441456976079171,
+      "residual": 8.881784197001252e-16,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 32,
+      "cost": 0.40465232816007285,
+      "residual": 4.598654790299861e-12,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 33,
+      "cost": 0.3373115829987077,
+      "residual": 2.9204416662764743e-13,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 34,
+      "cost": 0.13147026914061313,
+      "residual": 7.494005416219807e-15,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 35,
+      "cost": 0.13629040558026198,
+      "residual": 7.993605777301127e-15,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 36,
+      "cost": 0.0860863664696666,
+      "residual": 3.885780586188048e-16,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 37,
+      "cost": 0.2684402557063094,
+      "residual": 8.72635297355373e-14,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 38,
+      "cost": 0.03812350450643858,
+      "residual": 3.3306690738754696e-16,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 39,
+      "cost": 0.03651164953664908,
+      "residual": 3.3306690738754696e-16,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 40,
+      "cost": 0.11123920479053655,
+      "residual": 1.1102230246251565e-15,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 41,
+      "cost": 0.04719274399767866,
+      "residual": 2.7755575615628914e-16,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 42,
+      "cost": 0.4285319463550897,
+      "residual": 4.939937348069634e-13,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 43,
+      "cost": 0.027932235402828173,
+      "residual": 2.7755575615628914e-16,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 44,
+      "cost": 0.10427770041062866,
+      "residual": 2.220446049250313e-16,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 45,
+      "cost": 0.1407453895781737,
+      "residual": 2.888522754318501e-13,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 46,
+      "cost": 0.09358914089776264,
+      "residual": 4.440892098500626e-16,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 47,
+      "cost": 0.12955192723594433,
+      "residual": 1.6653345369377348e-15,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 48,
+      "cost": 0.3788882286954424,
+      "residual": 7.119860256921129e-13,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 49,
+      "cost": 0.15678218797502685,
+      "residual": 4.718447854656915e-15,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 50,
+      "cost": 0.03744682583889301,
+      "residual": 3.3306690738754696e-16,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 51,
+      "cost": 0.13640757739891185,
+      "residual": 9.992007221626409e-16,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 52,
+      "cost": 0.11769596491971702,
+      "residual": 1.8318679906315083e-15,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 53,
+      "cost": 0.04435186876084131,
+      "residual": 3.3306690738754696e-16,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 54,
+      "cost": 0.21728952648537714,
+      "residual": 1.1213252548714081e-14,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 55,
+      "cost": 0.04293428469881359,
+      "residual": 2.7755575615628914e-16,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 56,
+      "cost": 0.024718290997883727,
+      "residual": 2.7755575615628914e-16,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 57,
+      "cost": 0.3657182997540493,
+      "residual": 8.825162822745369e-13,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 58,
+      "cost": 0.021275708505689012,
+      "residual": 2.7755575615628914e-16,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 59,
+      "cost": 0.13301916769161745,
+      "residual": 6.661338147750939e-16,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 60,
+      "cost": 0.24766123723531344,
+      "residual": 1.017519402068956e-13,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 61,
+      "cost": 0.20179085284046638,
+      "residual": 4.3021142204224816e-14,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 62,
+      "cost": 0.13709642992789214,
+      "residual": 9.992007221626409e-16,
+      "iterations": 3
+    },
+    {
+      "split": "train",
+      "case_id": 63,
+      "cost": 0.1310846187222082,
+      "residual": 9.048317650695026e-15,
+      "iterations": 3
+    },
+    {
+      "split": "validation",
+      "case_id": 64,
+      "cost": 0.16593769439804604,
+      "residual": 1.7708057242771247e-14,
+      "iterations": 3
+    },
+    {
+      "split": "validation",
+      "case_id": 65,
+      "cost": 0.11736356306197875,
+      "residual": 3.3306690738754696e-16,
+      "iterations": 3
+    },
+    {
+      "split": "validation",
+      "case_id": 66,
+      "cost": 0.117289663216142,
+      "residual": 9.048317650695026e-15,
+      "iterations": 3
+    },
+    {
+      "split": "validation",
+      "case_id": 67,
+      "cost": 0.10710240576466667,
+      "residual": 6.050715484207103e-15,
+      "iterations": 3
+    },
+    {
+      "split": "validation",
+      "case_id": 68,
+      "cost": 0.07386940651863963,
+      "residual": 3.3306690738754696e-16,
+      "iterations": 3
+    },
+    {
+      "split": "validation",
+      "case_id": 69,
+      "cost": 0.14179103041319485,
+      "residual": 9.43689570931383e-15,
+      "iterations": 3
+    },
+    {
+      "split": "validation",
+      "case_id": 70,
+      "cost": 0.3358971370518593,
+      "residual": 7.771561172376096e-16,
+      "iterations": 3
+    },
+    {
+      "split": "validation",
+      "case_id": 71,
+      "cost": 0.2581630052006871,
+      "residual": 5.81756864903582e-14,
+      "iterations": 3
+    },
+    {
+      "split": "validation",
+      "case_id": 72,
+      "cost": 0.21516965509328437,
+      "residual": 4.218847493575595e-15,
+      "iterations": 3
+    },
+    {
+      "split": "validation",
+      "case_id": 73,
+      "cost": 0.2156961716876701,
+      "residual": 5.945244296867713e-14,
+      "iterations": 3
+    },
+    {
+      "split": "validation",
+      "case_id": 74,
+      "cost": 0.14111834114648478,
+      "residual": 5.828670879282072e-15,
+      "iterations": 3
+    },
+    {
+      "split": "validation",
+      "case_id": 75,
+      "cost": 0.16288179203711653,
+      "residual": 1.655897641228421e-13,
+      "iterations": 3
+    },
+    {
+      "split": "test",
+      "case_id": 76,
+      "cost": 1.1729446737156908,
+      "residual": 9.429462766163965e-11,
+      "iterations": 3
+    }
+  ],
+  "fixed_reference": {
+    "reference_modes": [
+      0.3,
+      0.1
+    ],
+    "reference_mode_numbers": [
+      1,
+      2
+    ],
+    "reference_frequencies": [
+      0,
+      1
+    ],
+    "reference_phases": [
+      1.5707963267948966,
+      0.4
+    ]
+  }
+}

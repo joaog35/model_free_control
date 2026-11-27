@@ -1,0 +1,62 @@
+{
+  "initial": "/home/joaog35/model_free_control/control_pinn/results_sampling/full/adaptive/mionet.pt",
+  "checkpoint_sha": "59f5278edfadcc353c9638232064d7731c323995842794999364eb3dcd10ce9c",
+  "dataset_sha": "185b68d76718120997a962dc22c569b8fb2ca249aa462443ce41c51811cb957e",
+  "dataset_signature": "80294c86f45620047675a91625009a5ddd6543f951f7f323d4d7b7fe26ca18bd",
+  "collection_seed": 20261115,
+  "cases": [
+    6,
+    35,
+    75,
+    23,
+    26,
+    57,
+    36,
+    83,
+    49,
+    71,
+    53,
+    7,
+    86,
+    38,
+    37,
+    24
+  ],
+  "steps": [
+    8,
+    24,
+    40,
+    56,
+    72,
+    180,
+    220,
+    400,
+    640
+  ],
+  "bands": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3
+  ],
+  "band_names": [
+    "before_5",
+    "from_5_to_10",
+    "around_25",
+    "remaining"
+  ],
+  "selection_seed": 20261116,
+  "quotas": [
+    8,
+    24,
+    8,
+    8
+  ],
+  "max_per_trajectory": 4,
+  "block_steps": 8
+}

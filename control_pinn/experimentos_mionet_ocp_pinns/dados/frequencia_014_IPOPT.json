@@ -1,0 +1,13 @@
+{
+  "case": "frequencia_014",
+  "method": "IPOPT",
+  "signature": "95c71522fdc46d97ddc1a9da82e3002b9e27bb168ebd5b8c20569a7bea20bfbd",
+  "status": "Solve_Succeeded",
+  "iterations": 4,
+  "solve_s": 0.016974680998828262,
+  "evaluation_s": 0.0062039889744482934,
+  "solver_J": 0.4304385553294316,
+  "solver_replay_linf": 1.4432899320127035e-15,
+  "valid": true,
+  "J": 0.43043855532943354
+}

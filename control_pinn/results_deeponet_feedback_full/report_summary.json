@@ -1,0 +1,42 @@
+{
+  "test_cases": 24,
+  "mean_network_cost": 0.2582718205642364,
+  "mean_teacher_cost": 0.25744758389175765,
+  "mean_gap": 0.0008242366724787587,
+  "mean_relative_gap_percent": 0.4587508485023837,
+  "median_relative_gap_percent": 0.3871862067083536,
+  "max_relative_gap_percent": 1.4829114310061593,
+  "mean_action_rmse": 0.006556731280952303,
+  "representative": {
+    "case": 0,
+    "network_cost": 0.41994645012689297,
+    "teacher_cost": 0.41928564503974824,
+    "gap": 0.0006608050871447224,
+    "relative_gap": 0.0015760260217877913,
+    "action_rmse": 0.006158790426736191
+  },
+  "disturbance": {
+    "case": 0,
+    "network_cost": 0.4232597226435165,
+    "teacher_cost": 0.4226007497191167,
+    "gap": 0.0006589729243998144,
+    "relative_gap": 0.0015593273907767635,
+    "action_rmse": 0.006178250859585264
+  },
+  "aggregation": [
+    {
+      "round": 1,
+      "before": 76800,
+      "collected": 25600,
+      "after": 102400
+    },
+    {
+      "round": 2,
+      "before": 102400,
+      "collected": 25600,
+      "after": 128000
+    }
+  ],
+  "adam_best_validation_gap": 0.007129499933232725,
+  "final_best_validation_gap": 0.0008289952715363671
+}

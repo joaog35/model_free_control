@@ -1,0 +1,13 @@
+{
+  "case": "amplitude_013",
+  "method": "IPOPT",
+  "signature": "95c71522fdc46d97ddc1a9da82e3002b9e27bb168ebd5b8c20569a7bea20bfbd",
+  "status": "Solve_Succeeded",
+  "iterations": 3,
+  "solve_s": 0.014103475958108902,
+  "evaluation_s": 0.006171988963615149,
+  "solver_J": 0.7619425618762098,
+  "solver_replay_linf": 7.695188930512131e-11,
+  "valid": true,
+  "J": 0.7619425618763169
+}

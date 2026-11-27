@@ -1,0 +1,16 @@
+{
+  "case": "tres_modos",
+  "group": "ilustrativo",
+  "method": "IPOPT",
+  "signature": "d42d9068fadd1b3c9bee551c0fd186bf9f7fc78fda83340a2156abb1b3934f06",
+  "J": 1.6257319822091278,
+  "valid": true,
+  "total_ms": 45.860625,
+  "guess_ms": 9.657684,
+  "status": "Solve_Succeeded",
+  "iterations": 2,
+  "solve_s": 0.029941357963252813,
+  "evaluation_s": 0.005250336951576173,
+  "solver_J": 1.6257319822091651,
+  "solver_replay_linf": 2.0239365738916604e-13
+}

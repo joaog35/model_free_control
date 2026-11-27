@@ -1,0 +1,10 @@
+{
+  "case": "grade_04_06",
+  "method": "MIONet",
+  "signature": "95c71522fdc46d97ddc1a9da82e3002b9e27bb168ebd5b8c20569a7bea20bfbd",
+  "status": "executado",
+  "inference_s": 0.010012697021011263,
+  "evaluation_s": 0.01711605698801577,
+  "valid": true,
+  "J": 0.11340691678956957
+}

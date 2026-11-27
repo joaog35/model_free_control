@@ -1,0 +1,16 @@
+{
+  "case": "frequencia_029",
+  "group": "frequencia",
+  "method": "Sem controle",
+  "signature": "c31636a532ca10e16b746f42d8149f63131351bcd9fd80ae375441407f61bd10",
+  "status": "executado",
+  "evaluation_s": 0.005228394002187997,
+  "valid": true,
+  "J": 7.849577955402718,
+  "B_min_T": -0.837912671128247,
+  "B_max_T": 0.5899997857630751,
+  "abs_B_min_T": 0.0003005956108684404,
+  "abs_B_max_T": 0.837912671128247,
+  "nu_min": 400.00000074508984,
+  "nu_max": 413.63627759701836
+}

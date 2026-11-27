@@ -1,0 +1,7 @@
+{
+  "device": "cpu",
+  "dtype": "torch.float64",
+  "torch_version": "2.12.1+cu130",
+  "cuda_version": "13.0",
+  "gpu": null
+}

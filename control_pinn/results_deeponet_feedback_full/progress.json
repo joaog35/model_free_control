@@ -1,0 +1,26 @@
+{
+  "latest": {
+    "round": 2,
+    "epoch": 400,
+    "mse": 0.0004942198383468886,
+    "validation_mean_gap": 0.007129499933232725,
+    "validation_mean_relative_gap": 0.049851146274485725,
+    "learning_rate": 0.001,
+    "examples": 128000
+  },
+  "best_validation_gap": 0.007129499933232725,
+  "aggregation": [
+    {
+      "round": 1,
+      "before": 76800,
+      "collected": 25600,
+      "after": 102400
+    },
+    {
+      "round": 2,
+      "before": 102400,
+      "collected": 25600,
+      "after": 128000
+    }
+  ]
+}

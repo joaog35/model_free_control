@@ -1,0 +1,21 @@
+{
+  "case": "grade_01_12",
+  "group": "grade",
+  "method": "IPOPT",
+  "signature": "405ab39197f8f87c905e883c3a6fa316aaadbcebded938ac8daccaf215380a25",
+  "status": "Solve_Succeeded",
+  "iterations": 2,
+  "solve_s": 0.010793043009471148,
+  "evaluation_s": 0.005350724968593568,
+  "solver_J": 7.945619775758504,
+  "solver_replay_linf": 8.881784197001252e-16,
+  "guess_s": 0.009747072006575763,
+  "valid": true,
+  "J": 7.945619775758512,
+  "B_min_T": -1.011718227615982,
+  "B_max_T": 0.734433799399378,
+  "abs_B_min_T": 9.285466851000068e-05,
+  "abs_B_max_T": 1.011718227615982,
+  "nu_min": 400.0000000710969,
+  "nu_max": 431.22829460453346
+}

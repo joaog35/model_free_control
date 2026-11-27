@@ -1,0 +1,159 @@
+{
+  "problem": {
+    "length": 0.1,
+    "n_elements": 24,
+    "relative_permeability": 1989.4367886486916,
+    "conductivity": 6000000.0,
+    "potential_scale": 0.022,
+    "magnetic_field_scale": 1.0999999999999999,
+    "current_density_scale": 100000.0,
+    "T": 2,
+    "dt": 0.02,
+    "gamma": 1.0,
+    "cost_convention": "sum",
+    "q_potential": 0.0,
+    "q_field": 1.0,
+    "r": 0.01,
+    "terminal_weight": 0.03,
+    "action_limit": null,
+    "initial_modes": [
+      1.0,
+      0.25
+    ],
+    "initial_mode_numbers": [
+      1,
+      2
+    ],
+    "reference_modes": [
+      0.5,
+      0.15
+    ],
+    "reference_mode_numbers": [
+      1,
+      2
+    ],
+    "reference_frequencies": [],
+    "reference_phases": [],
+    "forcing_amplitude": 0.02,
+    "forcing_mode": 1,
+    "forcing_frequency": 0.0,
+    "include_remaining_time": false,
+    "seed": 10,
+    "ipopt_tol": 1e-09,
+    "ipopt_max_iter": 1000,
+    "ipopt_print_level": 0
+  },
+  "material": "brauer",
+  "versions": {
+    "python": "3.12.13",
+    "numpy": "2.5.1",
+    "scipy": "1.18.0",
+    "casadi": "3.8.2",
+    "torch": "2.12.1+cu130"
+  },
+  "sources": {
+    "control_pinn/comparacao_operadores_brauer/avaliar_operadores.py": "7884e4d69539fc94cd5cd223adfc6790c55103f27e30ef112fc6196ebf42099a",
+    "control_pinn/experimentos_pontryagin/plantas.py": "1d9a3097a7875aa0a54b007ed1e5028ce87715c217dd7182be7e81b0ccd67e7a",
+    "control_pinn/experimentos_pontryagin/executar.py": "4ef0346ebee4aae0c05655741df28c1710d8b8f544e9a9f5023978b3dba0b236",
+    "control_pinn/experimentos_mionet_ocp_pinns/avaliar.py": "bdd48c4e494825d7551abe8534ac3aaccca3eec7ca66e2dd7bf74b4bc5f5f66c",
+    "control_pinn/magnetic_diffusion_numeric.py": "8359b154439ed25cf26926e168d616cef111355419a5dc7783788150b5c3a89a",
+    "control_pinn/nonlinear_magnetic_model.py": "b530064021ec98b33a6e51f106f83d34ea8c820a92c0bc8f521faa4903543090"
+  },
+  "cache_signature": "43ff8055d351040b4ae971797cf4f0e8ddc3d3ff7704f5e4baf139f7ad805ec8",
+  "device": "cpu",
+  "dtype": "float64",
+  "workers": 6,
+  "m_min": 6,
+  "m_max": 12,
+  "n_base": 100,
+  "amplitude": 0.05,
+  "base_seed": 20261126,
+  "bootstrap_seed": 20261127,
+  "resamples": 2000,
+  "sampling": {
+    "seed": 20261126,
+    "initial_terms": [
+      {
+        "spatial_modes": [
+          1
+        ],
+        "amplitude": [
+          -1.0,
+          1.0
+        ],
+        "probability": 1.0
+      },
+      {
+        "spatial_modes": [
+          2
+        ],
+        "amplitude": [
+          -0.4,
+          0.4
+        ],
+        "probability": 1.0
+      },
+      {
+        "spatial_modes": [
+          3,
+          4
+        ],
+        "amplitude": [
+          -0.2,
+          0.2
+        ],
+        "probability": 0.8
+      },
+      {
+        "spatial_modes": [
+          5
+        ],
+        "amplitude": [
+          -0.1,
+          0.1
+        ],
+        "probability": 0.5
+      }
+    ],
+    "reference_terms": [
+      {
+        "spatial_modes": [
+          1
+        ],
+        "amplitude": [
+          -0.6,
+          0.6
+        ]
+      },
+      {
+        "spatial_modes": [
+          2
+        ],
+        "amplitude": [
+          -0.2,
+          0.2
+        ]
+      },
+      {
+        "spatial_modes": [
+          3,
+          4
+        ],
+        "amplitude": [
+          -0.1,
+          0.1
+        ],
+        "probability": 0.8
+      }
+    ]
+  },
+  "sampler_config": "control_pinn/results_mionet_supervised_full/config.json",
+  "sampler_config_sha256": "77ff30d91749c821c324cc8be11b14a3d282f574a9d9580f05166450f68295b3",
+  "gap_floor": 1e-10,
+  "fno_spectral_modes": 8,
+  "dataset_signature": "5b45ab653337f81c04514a34cfb582839c8b6bac03b964ac02fc90cf228deebb",
+  "checkpoint": "control_pinn/neural_operators/results/fno/last.pt",
+  "checkpoint_sha256": "450b00646839f536f74f1e4a07cc658c2acfa1e3ebbfcc03eb094e1b2da738da",
+  "fno_config": "control_pinn/neural_operators/results/fno/config.json",
+  "fno_config_sha256": "aea2739e8e5a0b614f6362331b3225041d50ccdbd42578febb6c468904c238d5"
+}

@@ -1,0 +1,2 @@
+Replays verificados: 1171, maior erro nodal = 0, maior erro de custo = 0
+56 links locais, 18 PNG, 18 PDF e assinatura do cache verificados.

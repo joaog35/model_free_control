@@ -1,0 +1,74 @@
+{
+  "status": "limite_iteracoes",
+  "iterations": 900,
+  "closure_calls": 1009,
+  "training_s": 132.31253949401435,
+  "selected": {
+    "phase": "lbfgs",
+    "step": 900,
+    "elapsed_s": 132.307231305982,
+    "loss": 0.00020458322468796503,
+    "validation_loss": 0.00021700677594727638,
+    "gradient_linf": 0.005726865995683925,
+    "state": 5.9993080282396284e-05,
+    "adjoint": 1.702337139921453e-05,
+    "optimality": 2.7396891638612485e-05,
+    "initial": 2.4692843964158617e-07,
+    "terminal": 2.2102197358552498e-07,
+    "data": 0.0,
+    "validation_state": 5.695811063381573e-05,
+    "validation_adjoint": 2.2778026393333084e-05,
+    "validation_optimality": 2.065513207976602e-05,
+    "validation_initial": 2.4692843964158617e-07,
+    "validation_terminal": 2.3789847908473227e-07,
+    "validation_data": 0.0
+  },
+  "grad_linf": 0.005726865995683925,
+  "case": "caso_1",
+  "group": "ilustrativo",
+  "method": "OCP-PINN",
+  "valid": true,
+  "J": 1.8441345534027505,
+  "B_min_T": -0.9613120033798906,
+  "B_max_T": 0.5056606863168405,
+  "abs_B_min_T": 3.101927386516142e-05,
+  "abs_B_max_T": 0.9613120033798906,
+  "nu_min": 400.00000000793426,
+  "nu_max": 424.42881127905576,
+  "diagnostic": {
+    "state": {
+      "normalized_rmse": 0.007552953422129717,
+      "raw_rmse": 0.0037764767110648584,
+      "raw_linf": 0.02622413359495025
+    },
+    "adjoint": {
+      "normalized_rmse": 0.004961905565926196,
+      "raw_rmse": 0.004961905565926196,
+      "raw_linf": 0.07740647527471187
+    },
+    "optimality": {
+      "normalized_rmse": 0.004640175446442343,
+      "raw_rmse": 0.004640175446442343,
+      "raw_linf": 0.02787061691783821
+    },
+    "initial": {
+      "normalized_rmse": 0.0004983822005181055,
+      "raw_rmse": 0.0004983822005181055,
+      "raw_linf": 0.0010034717957837502
+    },
+    "terminal": {
+      "normalized_rmse": 0.0004862665195503799,
+      "raw_rmse": 0.0003392916615076316,
+      "raw_linf": 0.0006519357992382266
+    },
+    "boundary": {
+      "z_linf": 0.0,
+      "P_linf": 0.0
+    }
+  },
+  "training_device": "cuda:1",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "inference_s": 0.002425928949378431,
+  "evaluation_s": 0.005658587964717299,
+  "weights_sha256": "ed0c0cc2f1f2c6b820b9e10e1030a747fe194039de33c8b1653fd1dd7b6e6a3a"
+}

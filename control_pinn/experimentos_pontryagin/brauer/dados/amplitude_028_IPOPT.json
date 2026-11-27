@@ -1,0 +1,21 @@
+{
+  "case": "amplitude_028",
+  "group": "amplitude",
+  "method": "IPOPT",
+  "signature": "c31636a532ca10e16b746f42d8149f63131351bcd9fd80ae375441407f61bd10",
+  "status": "Solve_Succeeded",
+  "iterations": 2,
+  "solve_s": 0.011313732014968991,
+  "evaluation_s": 0.0054587070480920374,
+  "solver_J": 1.767704528897944,
+  "solver_replay_linf": 9.992007221626409e-16,
+  "guess_s": 0.009778471023309976,
+  "valid": true,
+  "J": 1.7677045288979443,
+  "B_min_T": -0.7202525212022866,
+  "B_max_T": 0.4773223884564295,
+  "abs_B_min_T": 0.0005310069739006967,
+  "abs_B_max_T": 0.7202525212022866,
+  "nu_min": 400.0000023251122,
+  "nu_max": 407.91322193149716
+}

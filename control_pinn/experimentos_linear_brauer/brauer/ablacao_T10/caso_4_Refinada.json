@@ -1,0 +1,17 @@
+{
+  "case": "caso_4",
+  "group": "ilustrativo",
+  "method": "Refinada",
+  "signature": "a7766e5ce66b79b38aa98630564f75998386bd6323604d961e3402f217c6352b46aa290daa938d2fac1f3341581d92f2bef2ca4bd7f3e6d5d5501711214a3b65",
+  "status": "executado",
+  "inference_s": 0.056244270934257656,
+  "evaluation_s": 0.0860340140061453,
+  "valid": true,
+  "J": 14.658173924428024,
+  "B_min_T": -1.4082889441017343,
+  "B_max_T": 0.7049629535356051,
+  "abs_B_min_T": 4.192158172829086e-05,
+  "abs_B_max_T": 1.4082889441017343,
+  "nu_min": 400.00000001449166,
+  "nu_max": 677.3009294563451
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "phase": "supervision",
+    "selected": {
+      "epoch": 630,
+      "train_mse": 0.0023258204967801913,
+      "validation_valid": true,
+      "validation_mse": 0.00779070156893524,
+      "validation_loss": 0.00779070156893524,
+      "validation_cost": 1.4641949513422443,
+      "teacher_cost": 1.4079401518524446,
+      "validation_gap": 0.05625479948979979,
+      "elapsed_seconds": 28.63476891099708
+    },
+    "training_seconds": 135.03745226602769,
+    "device": "cuda:1",
+    "dtype": "torch.float64",
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "parameters": 156417,
+    "label": "Supervisão 2 s",
+    "directory": "treino_T2",
+    "best_sha256": "1fb1b548aebb5b7ee305c262c8ce9d86fe61ac6ae02f1129c2e7a5eae6619e95",
+    "last_sha256": "d8a9fcc464159e8cfdd961a34d670415f3c002925289a36af861b70c1de6213e"
+  },
+  {
+    "phase": "supervision",
+    "selected": {
+      "epoch": 65,
+      "train_mse": 0.07261707451225184,
+      "validation_valid": true,
+      "validation_mse": 0.03250650943221668,
+      "validation_loss": 0.03250650943221668,
+      "validation_cost": 8.804626560583653,
+      "teacher_cost": 1.082755902935799,
+      "validation_gap": 7.721870657647855,
+      "elapsed_seconds": 10.71161525696516
+    },
+    "training_seconds": 48.534525825001765,
+    "device": "cpu",
+    "dtype": "torch.float64",
+    "gpu": null,
+    "parameters": 156417,
+    "label": "Supervisão 10 s",
+    "directory": "treino_T10",
+    "best_sha256": "43b726ff45862a88834cc67687d5df3173bd441d9eae9a79ffef3f25528f2273",
+    "last_sha256": "19e861971ebb3bedac69232cd1a2cc11578ee3a5ffec0abd134ec907f6dba406"
+  },
+  {
+    "phase": "refinement",
+    "selected": {
+      "epoch": 10,
+      "objective": 2.4012202090544363,
+      "middle_start": 361,
+      "skipped_updates": 0,
+      "validation_valid": true,
+      "validation_mse": 0.029901457078125408,
+      "validation_loss": 0.029901457078125408,
+      "validation_cost": 7.419943210159639,
+      "teacher_cost": 1.082755902935799,
+      "validation_gap": 6.337187307223839,
+      "elapsed_seconds": 1.4116975030046888
+    },
+    "training_seconds": 30.24980113899801,
+    "device": "cpu",
+    "dtype": "torch.float64",
+    "gpu": null,
+    "parameters": 156417,
+    "source_sha256": "43b726ff45862a88834cc67687d5df3173bd441d9eae9a79ffef3f25528f2273",
+    "label": "Refinamento 10 s",
+    "directory": "treino_T10/refined",
+    "best_sha256": "46aa290daa938d2fac1f3341581d92f2bef2ca4bd7f3e6d5d5501711214a3b65",
+    "last_sha256": "8eac0bf3e5009305798395314c7ed1ce43cd427b72edb9da325d64c3ff892bb9"
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "case": "caso_3",
+  "method": "MIONet",
+  "signature": "95c71522fdc46d97ddc1a9da82e3002b9e27bb168ebd5b8c20569a7bea20bfbd",
+  "status": "executado",
+  "inference_s": 0.010257908084895462,
+  "evaluation_s": 0.017706079001072794,
+  "valid": true,
+  "J": 0.17150098309289902
+}

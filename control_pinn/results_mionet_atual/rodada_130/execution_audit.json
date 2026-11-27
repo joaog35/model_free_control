@@ -1,0 +1,13 @@
+{
+  "final_analysis_sha256": {
+    "testes_mionet_atual.py": "92ecd400c691c71af25f8581b4fcd40507d12aea0933a7db773bd84382aba816",
+    "intervencoes_mionet.py": "3e881eb40251e5c7bfbfd223dc924a0b4aa97ef2fae46617c3c58e438523a336",
+    "relatorio_testes_mionet.py": "d7b5dbc5d67f18be02236678447e2fe45d5189699d6cdfb86d646c4894ac95d9",
+    "magnetic_diffusion_mionet.py": "efefbb3dcee1bec3b352fddce2327e14e246de12d466b3e21f0816a0bc39409f",
+    "mionet_hamiltonian.py": "729ca2d029129597e2c63193be367a6e7cb33098087ccc015114aaa3d81b44b7"
+  },
+  "training_code_matches_launch": {
+    "magnetic_diffusion_mionet.py": true,
+    "mionet_hamiltonian.py": true
+  }
+}

@@ -1,0 +1,495 @@
+{
+  "seed": 20261116,
+  "indices": [
+    1,
+    2,
+    3,
+    10,
+    11,
+    15,
+    16,
+    24,
+    32,
+    35,
+    36,
+    37,
+    42,
+    43,
+    47,
+    48,
+    50,
+    51,
+    52,
+    53,
+    55,
+    57,
+    58,
+    60,
+    63,
+    65,
+    69,
+    70,
+    72,
+    76,
+    77,
+    78,
+    81,
+    84,
+    88,
+    89,
+    95,
+    101,
+    106,
+    109,
+    112,
+    115,
+    118,
+    120,
+    121,
+    125,
+    126,
+    129
+  ],
+  "labels": [
+    {
+      "pool_index": 1,
+      "job_id": 1,
+      "case": 35,
+      "step": 8,
+      "band": 0,
+      "band_name": "before_5",
+      "gain": 0.010008145695683424
+    },
+    {
+      "pool_index": 2,
+      "job_id": 2,
+      "case": 75,
+      "step": 8,
+      "band": 0,
+      "band_name": "before_5",
+      "gain": 0.004791181171686004
+    },
+    {
+      "pool_index": 3,
+      "job_id": 3,
+      "case": 23,
+      "step": 8,
+      "band": 0,
+      "band_name": "before_5",
+      "gain": 0.025411231331546547
+    },
+    {
+      "pool_index": 10,
+      "job_id": 10,
+      "case": 53,
+      "step": 8,
+      "band": 0,
+      "band_name": "before_5",
+      "gain": 0.009800250266311317
+    },
+    {
+      "pool_index": 11,
+      "job_id": 11,
+      "case": 7,
+      "step": 8,
+      "band": 0,
+      "band_name": "before_5",
+      "gain": 0.028831093132619
+    },
+    {
+      "pool_index": 15,
+      "job_id": 15,
+      "case": 24,
+      "step": 8,
+      "band": 0,
+      "band_name": "before_5",
+      "gain": 0.0034573482758006313
+    },
+    {
+      "pool_index": 16,
+      "job_id": 16,
+      "case": 6,
+      "step": 24,
+      "band": 0,
+      "band_name": "before_5",
+      "gain": 0.0027245596524152343
+    },
+    {
+      "pool_index": 24,
+      "job_id": 24,
+      "case": 49,
+      "step": 24,
+      "band": 0,
+      "band_name": "before_5",
+      "gain": 0.005939092069258078
+    },
+    {
+      "pool_index": 32,
+      "job_id": 32,
+      "case": 6,
+      "step": 40,
+      "band": 1,
+      "band_name": "from_5_to_10",
+      "gain": 0.003936516931211276
+    },
+    {
+      "pool_index": 35,
+      "job_id": 35,
+      "case": 23,
+      "step": 40,
+      "band": 1,
+      "band_name": "from_5_to_10",
+      "gain": 0.020667589028812827
+    },
+    {
+      "pool_index": 36,
+      "job_id": 36,
+      "case": 26,
+      "step": 40,
+      "band": 1,
+      "band_name": "from_5_to_10",
+      "gain": 0.16983873317458587
+    },
+    {
+      "pool_index": 37,
+      "job_id": 37,
+      "case": 57,
+      "step": 40,
+      "band": 1,
+      "band_name": "from_5_to_10",
+      "gain": 0.04477931434362947
+    },
+    {
+      "pool_index": 42,
+      "job_id": 42,
+      "case": 53,
+      "step": 40,
+      "band": 1,
+      "band_name": "from_5_to_10",
+      "gain": 0.010963432548589835
+    },
+    {
+      "pool_index": 43,
+      "job_id": 43,
+      "case": 7,
+      "step": 40,
+      "band": 1,
+      "band_name": "from_5_to_10",
+      "gain": 0.008035009512949332
+    },
+    {
+      "pool_index": 47,
+      "job_id": 47,
+      "case": 24,
+      "step": 40,
+      "band": 1,
+      "band_name": "from_5_to_10",
+      "gain": 0.008074435313819878
+    },
+    {
+      "pool_index": 48,
+      "job_id": 48,
+      "case": 6,
+      "step": 56,
+      "band": 1,
+      "band_name": "from_5_to_10",
+      "gain": 0.0027645478601935614
+    },
+    {
+      "pool_index": 50,
+      "job_id": 50,
+      "case": 75,
+      "step": 56,
+      "band": 1,
+      "band_name": "from_5_to_10",
+      "gain": 0.002251944704710032
+    },
+    {
+      "pool_index": 51,
+      "job_id": 51,
+      "case": 23,
+      "step": 56,
+      "band": 1,
+      "band_name": "from_5_to_10",
+      "gain": 0.012476435827858678
+    },
+    {
+      "pool_index": 52,
+      "job_id": 52,
+      "case": 26,
+      "step": 56,
+      "band": 1,
+      "band_name": "from_5_to_10",
+      "gain": 0.1527792890126618
+    },
+    {
+      "pool_index": 53,
+      "job_id": 53,
+      "case": 57,
+      "step": 56,
+      "band": 1,
+      "band_name": "from_5_to_10",
+      "gain": 0.024518012332327477
+    },
+    {
+      "pool_index": 55,
+      "job_id": 55,
+      "case": 83,
+      "step": 56,
+      "band": 1,
+      "band_name": "from_5_to_10",
+      "gain": 0.1200157094619001
+    },
+    {
+      "pool_index": 57,
+      "job_id": 57,
+      "case": 71,
+      "step": 56,
+      "band": 1,
+      "band_name": "from_5_to_10",
+      "gain": 0.03747613248218207
+    },
+    {
+      "pool_index": 58,
+      "job_id": 58,
+      "case": 53,
+      "step": 56,
+      "band": 1,
+      "band_name": "from_5_to_10",
+      "gain": 0.009419483467411727
+    },
+    {
+      "pool_index": 60,
+      "job_id": 60,
+      "case": 86,
+      "step": 56,
+      "band": 1,
+      "band_name": "from_5_to_10",
+      "gain": 0.0013025641017755385
+    },
+    {
+      "pool_index": 63,
+      "job_id": 63,
+      "case": 24,
+      "step": 56,
+      "band": 1,
+      "band_name": "from_5_to_10",
+      "gain": 0.007553452284145862
+    },
+    {
+      "pool_index": 65,
+      "job_id": 65,
+      "case": 35,
+      "step": 72,
+      "band": 1,
+      "band_name": "from_5_to_10",
+      "gain": 0.021754018797305652
+    },
+    {
+      "pool_index": 69,
+      "job_id": 69,
+      "case": 57,
+      "step": 72,
+      "band": 1,
+      "band_name": "from_5_to_10",
+      "gain": 0.012896298014099417
+    },
+    {
+      "pool_index": 70,
+      "job_id": 70,
+      "case": 36,
+      "step": 72,
+      "band": 1,
+      "band_name": "from_5_to_10",
+      "gain": 0.005228348935062993
+    },
+    {
+      "pool_index": 72,
+      "job_id": 72,
+      "case": 49,
+      "step": 72,
+      "band": 1,
+      "band_name": "from_5_to_10",
+      "gain": 0.008277825767663116
+    },
+    {
+      "pool_index": 76,
+      "job_id": 76,
+      "case": 86,
+      "step": 72,
+      "band": 1,
+      "band_name": "from_5_to_10",
+      "gain": 0.0004601853669908007
+    },
+    {
+      "pool_index": 77,
+      "job_id": 77,
+      "case": 38,
+      "step": 72,
+      "band": 1,
+      "band_name": "from_5_to_10",
+      "gain": 0.008690188567229418
+    },
+    {
+      "pool_index": 78,
+      "job_id": 78,
+      "case": 37,
+      "step": 72,
+      "band": 1,
+      "band_name": "from_5_to_10",
+      "gain": 0.04133446172635147
+    },
+    {
+      "pool_index": 81,
+      "job_id": 81,
+      "case": 35,
+      "step": 180,
+      "band": 2,
+      "band_name": "around_25",
+      "gain": 0.07835511591338062
+    },
+    {
+      "pool_index": 84,
+      "job_id": 84,
+      "case": 26,
+      "step": 180,
+      "band": 2,
+      "band_name": "around_25",
+      "gain": 0.19770186761064434
+    },
+    {
+      "pool_index": 88,
+      "job_id": 88,
+      "case": 49,
+      "step": 180,
+      "band": 2,
+      "band_name": "around_25",
+      "gain": -0.0025939058873550858
+    },
+    {
+      "pool_index": 89,
+      "job_id": 89,
+      "case": 71,
+      "step": 180,
+      "band": 2,
+      "band_name": "around_25",
+      "gain": 0.018545105723728694
+    },
+    {
+      "pool_index": 95,
+      "job_id": 95,
+      "case": 24,
+      "step": 180,
+      "band": 2,
+      "band_name": "around_25",
+      "gain": 0.00702048230663993
+    },
+    {
+      "pool_index": 101,
+      "job_id": 101,
+      "case": 57,
+      "step": 220,
+      "band": 2,
+      "band_name": "around_25",
+      "gain": 0.01473079304657579
+    },
+    {
+      "pool_index": 106,
+      "job_id": 106,
+      "case": 53,
+      "step": 220,
+      "band": 2,
+      "band_name": "around_25",
+      "gain": 0.03182626026962612
+    },
+    {
+      "pool_index": 109,
+      "job_id": 109,
+      "case": 38,
+      "step": 220,
+      "band": 2,
+      "band_name": "around_25",
+      "gain": 0.018001219259766554
+    },
+    {
+      "pool_index": 112,
+      "job_id": 112,
+      "case": 6,
+      "step": 400,
+      "band": 3,
+      "band_name": "remaining",
+      "gain": 0.0019201072580514802
+    },
+    {
+      "pool_index": 115,
+      "job_id": 115,
+      "case": 23,
+      "step": 400,
+      "band": 3,
+      "band_name": "remaining",
+      "gain": 0.01912444436961054
+    },
+    {
+      "pool_index": 118,
+      "job_id": 118,
+      "case": 36,
+      "step": 400,
+      "band": 3,
+      "band_name": "remaining",
+      "gain": 0.01391493130674848
+    },
+    {
+      "pool_index": 120,
+      "job_id": 120,
+      "case": 49,
+      "step": 400,
+      "band": 3,
+      "band_name": "remaining",
+      "gain": 0.03547879654101349
+    },
+    {
+      "pool_index": 121,
+      "job_id": 121,
+      "case": 71,
+      "step": 400,
+      "band": 3,
+      "band_name": "remaining",
+      "gain": 0.0709766434557515
+    },
+    {
+      "pool_index": 125,
+      "job_id": 125,
+      "case": 38,
+      "step": 400,
+      "band": 3,
+      "band_name": "remaining",
+      "gain": 0.022733427027633507
+    },
+    {
+      "pool_index": 126,
+      "job_id": 126,
+      "case": 37,
+      "step": 400,
+      "band": 3,
+      "band_name": "remaining",
+      "gain": 0.019716397352347925
+    },
+    {
+      "pool_index": 129,
+      "job_id": 129,
+      "case": 35,
+      "step": 640,
+      "band": 3,
+      "band_name": "remaining",
+      "gain": 0.030854631210044225
+    }
+  ],
+  "quotas": [
+    8,
+    24,
+    8,
+    8
+  ],
+  "max_per_trajectory": 4,
+  "common_sha": "4d46e711821748dbd1966039697424040763bfe05c6c01013e84e98516200893"
+}

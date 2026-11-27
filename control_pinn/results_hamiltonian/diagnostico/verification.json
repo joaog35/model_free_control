@@ -1,0 +1,9 @@
+{
+  "inputs_unchanged": true,
+  "cuts_succeeded": 96,
+  "terminal_checks": 24,
+  "monotone_G_all_cases": true,
+  "ranking_rows": 3600,
+  "nonlinear_and_gradient_tests": "6 passed",
+  "numeric_precision": "float64"
+}

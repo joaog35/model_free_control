@@ -1,0 +1,17 @@
+{
+  "case": "grade_06_14",
+  "group": "grade",
+  "method": "MIONet",
+  "signature": "405ab39197f8f87c905e883c3a6fa316aaadbcebded938ac8daccaf215380a251fb1b548aebb5b7ee305c262c8ce9d86fe61ac6ae02f1129c2e7a5eae6619e95",
+  "status": "executado",
+  "inference_s": 0.010720596590545028,
+  "evaluation_s": 0.016502772050444037,
+  "valid": true,
+  "J": 6.535029530744686,
+  "B_min_T": -1.3070803540110703,
+  "B_max_T": 0.7698244881055745,
+  "abs_B_min_T": 0.00030390944873383025,
+  "abs_B_max_T": 1.3070803540110703,
+  "nu_min": 400.0000007616085,
+  "nu_max": 551.0345626596132
+}

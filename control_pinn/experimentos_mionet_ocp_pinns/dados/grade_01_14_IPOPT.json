@@ -1,0 +1,13 @@
+{
+  "case": "grade_01_14",
+  "method": "IPOPT",
+  "signature": "95c71522fdc46d97ddc1a9da82e3002b9e27bb168ebd5b8c20569a7bea20bfbd",
+  "status": "Solve_Succeeded",
+  "iterations": 4,
+  "solve_s": 0.016956735984422266,
+  "evaluation_s": 0.006210702005773783,
+  "solver_J": 1.3232284419933984,
+  "solver_replay_linf": 1.887379141862766e-15,
+  "valid": true,
+  "J": 1.323228441993402
+}

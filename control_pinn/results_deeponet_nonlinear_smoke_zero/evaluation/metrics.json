@@ -1,0 +1,31 @@
+{
+  "cases": [
+    {
+      "case": 0,
+      "case_id": 3,
+      "network_cost": 1.5622586583805211,
+      "ipopt_cost": 0.8371468515977754,
+      "cost_gap": 0.7251118067827458,
+      "relative_cost_gap": 0.8661703802610021,
+      "stationarity_rms": 0.1537270285073073,
+      "stationarity_l2": 0.5325260477424907,
+      "raw_stationarity_rms": 0.1537270285073073,
+      "ipopt_stationarity_rms": 1.4498948630799871e-09,
+      "control_trajectory_rmse": 0.7137732267858221
+    }
+  ],
+  "mean_network_cost": 1.5622586583805211,
+  "mean_relative_cost_gap": 0.8661703802610021,
+  "stationarity_weight": 0.0,
+  "nonlinear_strength": 0.5,
+  "selected_phase": "rollout",
+  "selected_epoch": 2,
+  "map_case_id": 3,
+  "test_initial_mode_numbers": [
+    3
+  ],
+  "reference_mode_numbers": [
+    1,
+    2
+  ]
+}

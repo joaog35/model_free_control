@@ -1,0 +1,7 @@
+{
+  "independent_reload_metrics_identical": true,
+  "disjoint_initial_conditions": 176,
+  "aggregated_examples": 128000,
+  "test_case_heatmaps": 24,
+  "tests_passed": 2
+}

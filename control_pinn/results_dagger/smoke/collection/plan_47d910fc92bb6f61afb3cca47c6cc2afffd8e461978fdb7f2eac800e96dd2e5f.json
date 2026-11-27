@@ -1,0 +1,44 @@
+{
+  "checkpoint": "/home/joaog35/model_free_control/control_pinn/results_sampling/small/adaptive/mionet.pt",
+  "checkpoint_sha": "47d910fc92bb6f61afb3cca47c6cc2afffd8e461978fdb7f2eac800e96dd2e5f",
+  "dataset_signature": "dfd4ee8c22d8420ac92d9f02b5cc5f86bca81a91880f206ed3ab02f5dbdae888",
+  "settings": {
+    "collection_cases": 2,
+    "steps_per_case": 4,
+    "seed": 701
+  },
+  "jobs": [
+    {
+      "case": 17,
+      "step": 8
+    },
+    {
+      "case": 17,
+      "step": 3
+    },
+    {
+      "case": 17,
+      "step": 1
+    },
+    {
+      "case": 17,
+      "step": 11
+    },
+    {
+      "case": 16,
+      "step": 8
+    },
+    {
+      "case": 16,
+      "step": 5
+    },
+    {
+      "case": 16,
+      "step": 2
+    },
+    {
+      "case": 16,
+      "step": 35
+    }
+  ]
+}

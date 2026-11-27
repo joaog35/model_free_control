@@ -1,0 +1,85 @@
+{
+  "python": "3.12.13",
+  "system": "Linux-7.0.0-43-generic-x86_64-desconhecido-with-glibc2.43",
+  "libraries": {
+    "numpy": "2.5.2",
+    "scipy": "1.18.0",
+    "torch": "2.12.1+cu130",
+    "casadi": "3.8.2",
+    "matplotlib": "3.11.0"
+  },
+  "cuda_build": "13.0",
+  "nvidia_driver": "NVRM version: NVIDIA UNIX Open Kernel Module for x86_64  580.178.04  Release Build  (dvs-builder@U22-I3-AE18-16-4)  Tue Jul  7 12:18:12 UTC 2026",
+  "runs": {
+    "linear": {
+      "mionet": {
+        "Supervisão 2 s": {
+          "device": "cuda:0",
+          "gpu": "NVIDIA GeForce RTX 5090"
+        },
+        "Supervisão 10 s": {
+          "device": "cuda:0",
+          "gpu": "NVIDIA GeForce RTX 5090"
+        },
+        "Refinamento 10 s": {
+          "device": "cuda:0",
+          "gpu": "NVIDIA GeForce RTX 5090"
+        }
+      },
+      "pinn": {
+        "caso_1": {
+          "device": "cuda:0",
+          "gpu": "NVIDIA GeForce RTX 5090"
+        },
+        "caso_2": {
+          "device": "cuda:0",
+          "gpu": "NVIDIA GeForce RTX 5090"
+        },
+        "caso_3": {
+          "device": "cuda:0",
+          "gpu": "NVIDIA GeForce RTX 5090"
+        },
+        "caso_4": {
+          "device": "cuda:0",
+          "gpu": "NVIDIA GeForce RTX 5090"
+        }
+      },
+      "ipopt_and_fem": "cpu"
+    },
+    "brauer": {
+      "mionet": {
+        "Supervisão 2 s": {
+          "device": "cuda:1",
+          "gpu": "NVIDIA GeForce RTX 5090"
+        },
+        "Supervisão 10 s": {
+          "device": "cuda:1",
+          "gpu": "NVIDIA GeForce RTX 5090"
+        },
+        "Refinamento 10 s": {
+          "device": "cuda:1",
+          "gpu": "NVIDIA GeForce RTX 5090"
+        }
+      },
+      "pinn": {
+        "caso_1": {
+          "device": "cuda:1",
+          "gpu": "NVIDIA GeForce RTX 5090"
+        },
+        "caso_2": {
+          "device": "cuda:1",
+          "gpu": "NVIDIA GeForce RTX 5090"
+        },
+        "caso_3": {
+          "device": "cuda:1",
+          "gpu": "NVIDIA GeForce RTX 5090"
+        },
+        "caso_4": {
+          "device": "cuda:1",
+          "gpu": "NVIDIA GeForce RTX 5090"
+        }
+      },
+      "ipopt_and_fem": "cpu"
+    }
+  }
+}

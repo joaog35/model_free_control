@@ -1,0 +1,204 @@
+{
+  "checkpoint": "/home/joaog35/model_free_control/control_pinn/results_sampling/full/adaptive/mionet.pt",
+  "checkpoint_sha": "59f5278edfadcc353c9638232064d7731c323995842794999364eb3dcd10ce9c",
+  "dataset_signature": "80294c86f45620047675a91625009a5ddd6543f951f7f323d4d7b7fe26ca18bd",
+  "settings": {
+    "collection_cases": 12,
+    "steps_per_case": 4,
+    "seed": 701
+  },
+  "jobs": [
+    {
+      "case": 55,
+      "step": 43
+    },
+    {
+      "case": 55,
+      "step": 78
+    },
+    {
+      "case": 55,
+      "step": 10
+    },
+    {
+      "case": 55,
+      "step": 194
+    },
+    {
+      "case": 26,
+      "step": 60
+    },
+    {
+      "case": 26,
+      "step": 41
+    },
+    {
+      "case": 26,
+      "step": 14
+    },
+    {
+      "case": 26,
+      "step": 608
+    },
+    {
+      "case": 64,
+      "step": 6
+    },
+    {
+      "case": 64,
+      "step": 60
+    },
+    {
+      "case": 64,
+      "step": 420
+    },
+    {
+      "case": 64,
+      "step": 632
+    },
+    {
+      "case": 34,
+      "step": 63
+    },
+    {
+      "case": 34,
+      "step": 38
+    },
+    {
+      "case": 34,
+      "step": 42
+    },
+    {
+      "case": 34,
+      "step": 574
+    },
+    {
+      "case": 43,
+      "step": 41
+    },
+    {
+      "case": 43,
+      "step": 9
+    },
+    {
+      "case": 43,
+      "step": 681
+    },
+    {
+      "case": 43,
+      "step": 116
+    },
+    {
+      "case": 20,
+      "step": 38
+    },
+    {
+      "case": 20,
+      "step": 61
+    },
+    {
+      "case": 20,
+      "step": 5
+    },
+    {
+      "case": 20,
+      "step": 736
+    },
+    {
+      "case": 1,
+      "step": 5
+    },
+    {
+      "case": 1,
+      "step": 29
+    },
+    {
+      "case": 1,
+      "step": 321
+    },
+    {
+      "case": 1,
+      "step": 313
+    },
+    {
+      "case": 66,
+      "step": 46
+    },
+    {
+      "case": 66,
+      "step": 51
+    },
+    {
+      "case": 66,
+      "step": 24
+    },
+    {
+      "case": 66,
+      "step": 677
+    },
+    {
+      "case": 25,
+      "step": 33
+    },
+    {
+      "case": 25,
+      "step": 56
+    },
+    {
+      "case": 25,
+      "step": 780
+    },
+    {
+      "case": 25,
+      "step": 177
+    },
+    {
+      "case": 75,
+      "step": 37
+    },
+    {
+      "case": 75,
+      "step": 24
+    },
+    {
+      "case": 75,
+      "step": 430
+    },
+    {
+      "case": 75,
+      "step": 614
+    },
+    {
+      "case": 78,
+      "step": 61
+    },
+    {
+      "case": 78,
+      "step": 57
+    },
+    {
+      "case": 78,
+      "step": 442
+    },
+    {
+      "case": 78,
+      "step": 324
+    },
+    {
+      "case": 77,
+      "step": 10
+    },
+    {
+      "case": 77,
+      "step": 25
+    },
+    {
+      "case": 77,
+      "step": 623
+    },
+    {
+      "case": 77,
+      "step": 448
+    }
+  ]
+}

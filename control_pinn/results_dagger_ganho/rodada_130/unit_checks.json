@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "tests": 33,
+  "coverage": [
+    "general_nonlinear_transition",
+    "discount_and_terminal",
+    "same_selection_quotas_and_caps",
+    "gain_maximum_vs_uniform",
+    "existing_DAgger_mixing",
+    "existing_MIONet_regressions"
+  ]
+}

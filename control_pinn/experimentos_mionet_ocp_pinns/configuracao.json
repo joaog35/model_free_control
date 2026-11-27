@@ -1,0 +1,282 @@
+{
+  "problem": {
+    "length": 0.1,
+    "n_elements": 24,
+    "relative_permeability": 100.0,
+    "conductivity": 6000000.0,
+    "potential_scale": 0.001,
+    "magnetic_field_scale": 0.05,
+    "current_density_scale": 100000.0,
+    "T": 2.0,
+    "dt": 0.02,
+    "gamma": 1.0,
+    "cost_convention": "sum",
+    "q_potential": 0.0,
+    "q_field": 1.0,
+    "r": 0.01,
+    "terminal_weight": 0.03,
+    "action_limit": null,
+    "initial_modes": [
+      1.0,
+      0.25
+    ],
+    "initial_mode_numbers": [
+      1,
+      2
+    ],
+    "reference_modes": [
+      0.3,
+      0.1
+    ],
+    "reference_mode_numbers": [
+      1,
+      2
+    ],
+    "reference_frequencies": [
+      0,
+      1
+    ],
+    "reference_phases": [
+      1.5707963267948966,
+      0.4
+    ],
+    "forcing_amplitude": 0.02,
+    "forcing_mode": 1,
+    "forcing_frequency": 0.0,
+    "include_remaining_time": false,
+    "seed": 10,
+    "ipopt_tol": 1e-09,
+    "ipopt_max_iter": 1000,
+    "ipopt_print_level": 0
+  },
+  "beta": 0.5,
+  "mionet": {
+    "problem": {
+      "n_elements": 24,
+      "T": 2.0,
+      "dt": 0.02,
+      "action_limit": null,
+      "include_remaining_time": false,
+      "reference_modes": [
+        0.3,
+        0.1
+      ],
+      "reference_mode_numbers": [
+        1,
+        2
+      ],
+      "reference_frequencies": [
+        0,
+        1
+      ],
+      "reference_phases": [
+        1.5707963267948966,
+        0.4
+      ],
+      "terminal_weight": 0.03,
+      "gamma": 1.0,
+      "forcing_amplitude": 0.02
+    },
+    "sampling": {
+      "seed": 42,
+      "initial_terms": [
+        {
+          "spatial_modes": [
+            1
+          ],
+          "amplitude": [
+            -1.0,
+            1.0
+          ],
+          "probability": 1.0
+        },
+        {
+          "spatial_modes": [
+            2
+          ],
+          "amplitude": [
+            -0.4,
+            0.4
+          ],
+          "probability": 1.0
+        },
+        {
+          "spatial_modes": [
+            3,
+            4
+          ],
+          "amplitude": [
+            -0.2,
+            0.2
+          ],
+          "probability": 0.8
+        },
+        {
+          "spatial_modes": [
+            5
+          ],
+          "amplitude": [
+            -0.1,
+            0.1
+          ],
+          "probability": 0.5
+        }
+      ],
+      "reference_terms": [
+        {
+          "spatial_modes": [
+            1
+          ],
+          "amplitude": [
+            -0.6,
+            0.6
+          ]
+        },
+        {
+          "spatial_modes": [
+            2
+          ],
+          "amplitude": [
+            -0.2,
+            0.2
+          ]
+        },
+        {
+          "spatial_modes": [
+            3,
+            4
+          ],
+          "amplitude": [
+            -0.1,
+            0.1
+          ],
+          "probability": 0.8
+        }
+      ]
+    },
+    "dataset": {
+      "train_cases": 64,
+      "validation_cases": 12,
+      "test_cases": 12
+    },
+    "training": {
+      "device": "auto",
+      "dtype": "float64",
+      "cpu_threads": 1,
+      "seed": 10,
+      "pretrain_learning_rate": 0.001,
+      "min_learning_rate": 1e-06,
+      "supervised_batch_size": 256,
+      "validate_every": 10,
+      "epochs": 3000,
+      "cases_per_batch": 16
+    },
+    "dagger": {
+      "rounds": 0,
+      "pretrain_epochs": 50,
+      "rollout_epochs": 50
+    },
+    "evaluation": {
+      "initial_modes": [
+        0.8
+      ],
+      "initial_mode_numbers": [
+        3
+      ],
+      "deeponet_checkpoint": "results_deeponet_nonlinear_full_v2/best.pt",
+      "compatible_cases": 3,
+      "gap_floor": 1e-10
+    },
+    "dynamics": {
+      "nonlinear_strength": 0.5
+    },
+    "model": {
+      "latent_dim": 128,
+      "branch_hidden": [
+        128,
+        128,
+        128
+      ],
+      "trunk_hidden": [
+        128,
+        128,
+        128
+      ],
+      "activation": "tanh",
+      "fourier_features": {
+        "enabled": false,
+        "include_coordinates": true,
+        "spatial_modes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "temporal_frequencies_hz": [
+          0.25,
+          0.5,
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ]
+      }
+    },
+    "sensors": {
+      "state_points": null,
+      "reference_points": 33
+    },
+    "normalization": {
+      "enabled": true,
+      "floor": 1e-06
+    },
+    "loss": {
+      "control_scale": 1.0
+    }
+  },
+  "checkpoint": "../results_mionet_supervised_full/best.pt",
+  "checkpoint_sha256": "27b32c651061a86934b25285c142d66801101b356dfa2d63945f64872d9db885",
+  "checkpoint_epoch": 2570,
+  "dataset_sha256": "a8af472dbac923ef2870b9f3ecca50f38e0f957e386721281833c2b753010a57",
+  "evaluation_seed": 20261123,
+  "pinn_seed": 817,
+  "pinn_iterations": 450,
+  "pinn_gradient_tolerance": 1e-06,
+  "cost_floor": 1e-10,
+  "cache_signature": "95c71522fdc46d97ddc1a9da82e3002b9e27bb168ebd5b8c20569a7bea20bfbd",
+  "pinn": {
+    "architecture": [
+      8,
+      64,
+      64,
+      47
+    ],
+    "activation": "tanh",
+    "temporal_exp_start": [
+      2,
+      8,
+      32,
+      128
+    ],
+    "temporal_exp_end": [
+      8,
+      32,
+      128
+    ],
+    "dtype": "float64",
+    "lbfgs_history": 35,
+    "lbfgs_tolerance_grad": 1e-09,
+    "lbfgs_tolerance_change": 1e-13,
+    "state_consistency_weight": 1.0,
+    "line_search": "strong_wolfe"
+  },
+  "versions": {
+    "torch": "2.12.1+cu130",
+    "casadi": "3.8.2",
+    "numpy": "2.5.1"
+  }
+}

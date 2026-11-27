@@ -1,0 +1,355 @@
+{
+  "history": [
+    {
+      "iteration": 10,
+      "mean_cost": 0.17760817071982316,
+      "stationarity_rms": 0.0007098376631715554,
+      "raw_stationarity_rms": 0.0007098376631715554,
+      "elapsed_seconds": 2.7775228500013327
+    },
+    {
+      "iteration": 20,
+      "mean_cost": 0.17747895956789586,
+      "stationarity_rms": 0.0007164458271147634,
+      "raw_stationarity_rms": 0.0007164458271147634,
+      "elapsed_seconds": 5.2659895030010375
+    },
+    {
+      "iteration": 30,
+      "mean_cost": 0.17722902198582427,
+      "stationarity_rms": 0.0006859962699028052,
+      "raw_stationarity_rms": 0.0006859962699028052,
+      "elapsed_seconds": 7.664767127000232
+    },
+    {
+      "iteration": 40,
+      "mean_cost": 0.17702167526576398,
+      "stationarity_rms": 0.0006516296187540211,
+      "raw_stationarity_rms": 0.0006516296187540211,
+      "elapsed_seconds": 10.07087706099992
+    },
+    {
+      "iteration": 50,
+      "mean_cost": 0.17697299979149397,
+      "stationarity_rms": 0.0006612050621810122,
+      "raw_stationarity_rms": 0.0006612050621810122,
+      "elapsed_seconds": 12.438335577000544
+    },
+    {
+      "iteration": 60,
+      "mean_cost": 0.1769349475537339,
+      "stationarity_rms": 0.0006609408497675182,
+      "raw_stationarity_rms": 0.0006609408497675182,
+      "elapsed_seconds": 15.00009086800128
+    },
+    {
+      "iteration": 70,
+      "mean_cost": 0.1769184755393955,
+      "stationarity_rms": 0.0006563903804487877,
+      "raw_stationarity_rms": 0.0006563903804487877,
+      "elapsed_seconds": 17.359937447999982
+    },
+    {
+      "iteration": 80,
+      "mean_cost": 0.17692697164641538,
+      "stationarity_rms": 0.0006422945896402204,
+      "raw_stationarity_rms": 0.0006422945896402204,
+      "elapsed_seconds": 19.92876981700101
+    },
+    {
+      "iteration": 90,
+      "mean_cost": 0.1769375504496547,
+      "stationarity_rms": 0.0006507220610258373,
+      "raw_stationarity_rms": 0.0006507220610258373,
+      "elapsed_seconds": 22.28094061000047
+    },
+    {
+      "iteration": 100,
+      "mean_cost": 0.17694594491838267,
+      "stationarity_rms": 0.0006589076576062091,
+      "raw_stationarity_rms": 0.0006589076576062091,
+      "elapsed_seconds": 24.648419074999765
+    },
+    {
+      "iteration": 110,
+      "mean_cost": 0.17691124813009287,
+      "stationarity_rms": 0.0006498428509811524,
+      "raw_stationarity_rms": 0.0006498428509811524,
+      "elapsed_seconds": 27.21268435500133
+    },
+    {
+      "iteration": 120,
+      "mean_cost": 0.1767751442521257,
+      "stationarity_rms": 0.0006326831500810963,
+      "raw_stationarity_rms": 0.0006326831500810963,
+      "elapsed_seconds": 29.788387213000533
+    },
+    {
+      "iteration": 130,
+      "mean_cost": 0.17673764280032422,
+      "stationarity_rms": 0.0006310556659630736,
+      "raw_stationarity_rms": 0.0006310556659630736,
+      "elapsed_seconds": 32.41209842200078
+    },
+    {
+      "iteration": 140,
+      "mean_cost": 0.176717576788367,
+      "stationarity_rms": 0.0006265157337501257,
+      "raw_stationarity_rms": 0.0006265157337501257,
+      "elapsed_seconds": 35.056123485999706
+    },
+    {
+      "iteration": 150,
+      "mean_cost": 0.17666649296584294,
+      "stationarity_rms": 0.0006230567659840087,
+      "raw_stationarity_rms": 0.0006230567659840087,
+      "elapsed_seconds": 37.45688834599969
+    },
+    {
+      "iteration": 160,
+      "mean_cost": 0.17649296557081218,
+      "stationarity_rms": 0.0006032294876920427,
+      "raw_stationarity_rms": 0.0006032294876920427,
+      "elapsed_seconds": 40.03142377200129
+    },
+    {
+      "iteration": 170,
+      "mean_cost": 0.17643593722039785,
+      "stationarity_rms": 0.000598040330085047,
+      "raw_stationarity_rms": 0.000598040330085047,
+      "elapsed_seconds": 42.8106429390009
+    },
+    {
+      "iteration": 180,
+      "mean_cost": 0.17639975859395562,
+      "stationarity_rms": 0.0006109408303589083,
+      "raw_stationarity_rms": 0.0006109408303589083,
+      "elapsed_seconds": 45.41591506500117
+    },
+    {
+      "iteration": 190,
+      "mean_cost": 0.1763720029689693,
+      "stationarity_rms": 0.0006060669896084376,
+      "raw_stationarity_rms": 0.0006060669896084376,
+      "elapsed_seconds": 47.82024124700001
+    },
+    {
+      "iteration": 200,
+      "mean_cost": 0.17633286433083042,
+      "stationarity_rms": 0.0006022167120311783,
+      "raw_stationarity_rms": 0.0006022167120311783,
+      "elapsed_seconds": 50.414651782000874
+    },
+    {
+      "iteration": 210,
+      "mean_cost": 0.17627977044032153,
+      "stationarity_rms": 0.0005883661866134925,
+      "raw_stationarity_rms": 0.0005883661866134925,
+      "elapsed_seconds": 52.994469995001054
+    },
+    {
+      "iteration": 220,
+      "mean_cost": 0.1762642343166736,
+      "stationarity_rms": 0.0005897924875256111,
+      "raw_stationarity_rms": 0.0005897924875256111,
+      "elapsed_seconds": 55.58209809800064
+    },
+    {
+      "iteration": 230,
+      "mean_cost": 0.17622076649267143,
+      "stationarity_rms": 0.0005976304301272234,
+      "raw_stationarity_rms": 0.0005976304301272234,
+      "elapsed_seconds": 58.191322573000434
+    },
+    {
+      "iteration": 240,
+      "mean_cost": 0.1761909505107806,
+      "stationarity_rms": 0.0005957967573885548,
+      "raw_stationarity_rms": 0.0005957967573885548,
+      "elapsed_seconds": 60.78503208800066
+    },
+    {
+      "iteration": 250,
+      "mean_cost": 0.17611421718531367,
+      "stationarity_rms": 0.000581053948444735,
+      "raw_stationarity_rms": 0.000581053948444735,
+      "elapsed_seconds": 63.4084367180003
+    },
+    {
+      "iteration": 260,
+      "mean_cost": 0.17604580433171738,
+      "stationarity_rms": 0.0005744195374218939,
+      "raw_stationarity_rms": 0.0005744195374218939,
+      "elapsed_seconds": 66.12452833700081
+    },
+    {
+      "iteration": 270,
+      "mean_cost": 0.17601560033876779,
+      "stationarity_rms": 0.0005747991747058537,
+      "raw_stationarity_rms": 0.0005747991747058537,
+      "elapsed_seconds": 68.90678666200074
+    },
+    {
+      "iteration": 280,
+      "mean_cost": 0.17599803569915096,
+      "stationarity_rms": 0.0005799822150899793,
+      "raw_stationarity_rms": 0.0005799822150899793,
+      "elapsed_seconds": 71.5178571460001
+    },
+    {
+      "iteration": 290,
+      "mean_cost": 0.1759090697705993,
+      "stationarity_rms": 0.0005659821633595606,
+      "raw_stationarity_rms": 0.0005659821633595606,
+      "elapsed_seconds": 74.19232653899962
+    },
+    {
+      "iteration": 300,
+      "mean_cost": 0.17591563188059559,
+      "stationarity_rms": 0.0005618894278183054,
+      "raw_stationarity_rms": 0.0005618894278183054,
+      "elapsed_seconds": 76.89975933800088
+    },
+    {
+      "iteration": 310,
+      "mean_cost": 0.1758780070013534,
+      "stationarity_rms": 0.0005509016432650142,
+      "raw_stationarity_rms": 0.0005509016432650142,
+      "elapsed_seconds": 79.40104882699961
+    },
+    {
+      "iteration": 320,
+      "mean_cost": 0.17590267326746722,
+      "stationarity_rms": 0.000558599808912945,
+      "raw_stationarity_rms": 0.000558599808912945,
+      "elapsed_seconds": 82.10908587599988
+    },
+    {
+      "iteration": 330,
+      "mean_cost": 0.1758681840054294,
+      "stationarity_rms": 0.0005510598522003181,
+      "raw_stationarity_rms": 0.0005510598522003181,
+      "elapsed_seconds": 84.78216046000125
+    },
+    {
+      "iteration": 340,
+      "mean_cost": 0.17587726870714532,
+      "stationarity_rms": 0.0005551847541607148,
+      "raw_stationarity_rms": 0.0005551847541607148,
+      "elapsed_seconds": 87.25286564599992
+    },
+    {
+      "iteration": 350,
+      "mean_cost": 0.17584529476958366,
+      "stationarity_rms": 0.0005495360567812071,
+      "raw_stationarity_rms": 0.0005495360567812071,
+      "elapsed_seconds": 89.95399011600057
+    },
+    {
+      "iteration": 360,
+      "mean_cost": 0.17583778660302313,
+      "stationarity_rms": 0.0005481220460940833,
+      "raw_stationarity_rms": 0.0005481220460940833,
+      "elapsed_seconds": 92.67486179400112
+    },
+    {
+      "iteration": 370,
+      "mean_cost": 0.17581653255773924,
+      "stationarity_rms": 0.0005472264271444726,
+      "raw_stationarity_rms": 0.0005472264271444726,
+      "elapsed_seconds": 95.15561627300121
+    },
+    {
+      "iteration": 380,
+      "mean_cost": 0.1758075391628895,
+      "stationarity_rms": 0.0005467603957541046,
+      "raw_stationarity_rms": 0.0005467603957541046,
+      "elapsed_seconds": 97.86543329599954
+    },
+    {
+      "iteration": 390,
+      "mean_cost": 0.17577351225234317,
+      "stationarity_rms": 0.0005437159660349289,
+      "raw_stationarity_rms": 0.0005437159660349289,
+      "elapsed_seconds": 100.5629956720004
+    },
+    {
+      "iteration": 400,
+      "mean_cost": 0.17575791125788676,
+      "stationarity_rms": 0.0005476516343919716,
+      "raw_stationarity_rms": 0.0005476516343919716,
+      "elapsed_seconds": 103.34121405000042
+    },
+    {
+      "iteration": 410,
+      "mean_cost": 0.17573708178673889,
+      "stationarity_rms": 0.0005488414124419302,
+      "raw_stationarity_rms": 0.0005488414124419302,
+      "elapsed_seconds": 105.95106557300096
+    },
+    {
+      "iteration": 420,
+      "mean_cost": 0.17571083888192718,
+      "stationarity_rms": 0.0005533893121915692,
+      "raw_stationarity_rms": 0.0005533893121915692,
+      "elapsed_seconds": 108.5652062019999
+    },
+    {
+      "iteration": 430,
+      "mean_cost": 0.17568235712738525,
+      "stationarity_rms": 0.0005488262037183729,
+      "raw_stationarity_rms": 0.0005488262037183729,
+      "elapsed_seconds": 111.17233124500126
+    },
+    {
+      "iteration": 440,
+      "mean_cost": 0.17558384855338294,
+      "stationarity_rms": 0.0005373223703849966,
+      "raw_stationarity_rms": 0.0005373223703849966,
+      "elapsed_seconds": 113.77404249400024
+    },
+    {
+      "iteration": 450,
+      "mean_cost": 0.1755530872048403,
+      "stationarity_rms": 0.0005337754154854301,
+      "raw_stationarity_rms": 0.0005337754154854301,
+      "elapsed_seconds": 116.37200097499954
+    },
+    {
+      "iteration": 460,
+      "mean_cost": 0.1755413846541068,
+      "stationarity_rms": 0.0005329137168336633,
+      "raw_stationarity_rms": 0.0005329137168336633,
+      "elapsed_seconds": 119.05961443700107
+    },
+    {
+      "iteration": 470,
+      "mean_cost": 0.1755261842078562,
+      "stationarity_rms": 0.0005403964346429104,
+      "raw_stationarity_rms": 0.0005403964346429104,
+      "elapsed_seconds": 121.95700496000063
+    },
+    {
+      "iteration": 480,
+      "mean_cost": 0.17553181508281449,
+      "stationarity_rms": 0.0005449878905569285,
+      "raw_stationarity_rms": 0.0005449878905569285,
+      "elapsed_seconds": 124.549053955001
+    },
+    {
+      "iteration": 490,
+      "mean_cost": 0.1755222719414442,
+      "stationarity_rms": 0.0005417225914623382,
+      "raw_stationarity_rms": 0.0005417225914623382,
+      "elapsed_seconds": 127.15187019400037
+    },
+    {
+      "iteration": 500,
+      "mean_cost": 0.17552733683274657,
+      "stationarity_rms": 0.000544539035794829,
+      "raw_stationarity_rms": 0.000544539035794829,
+      "elapsed_seconds": 129.9709335380012
+    }
+  ],
+  "best_validation_cost": 0.1755222719414442
+}

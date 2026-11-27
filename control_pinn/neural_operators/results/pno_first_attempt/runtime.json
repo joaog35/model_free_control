@@ -1,0 +1,11 @@
+{
+  "seed": 10,
+  "device": "cuda:0",
+  "dtype": "torch.float64",
+  "checks": {
+    "z_vjp_absolute_error": 2.0444979043077183e-11,
+    "u_vjp_absolute_error": 2.458781789282938e-10
+  },
+  "parameters": 50904,
+  "gpu": "NVIDIA GeForce RTX 5090"
+}

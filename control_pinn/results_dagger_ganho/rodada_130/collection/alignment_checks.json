@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "selected_labels_checked": 96,
+  "mixed_samples_checked": 64,
+  "state_before_action": true,
+  "only_first_ipopt_action_is_target": true,
+  "absolute_reference_windows_checked": true,
+  "all_labels_training_split": true
+}

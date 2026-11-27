@@ -1,0 +1,2 @@
+epoch,physical_weight_factor,replay_updates,learning_rate,control_loss,state_loss,cost_loss,cost_gap_loss,costate_loss,adjoint_loss,terminal_loss,boundary_loss,optimality_loss,hamiltonian_mean,hamiltonian_relu,hamiltonian_positive_fraction,actor_loss,critic_loss
+1,1.0,1,1e-05,0.010956742335110903,0.2630915641784668,0.49979114532470703,0.24867922067642212,0.07939371280372143,31.269702563993633,0.0005058440729044378,0.0,0.03180713299661875,0.0,0.0,0.0,0.4643466151319444,3.2068697549402714

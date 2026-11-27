@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "updates": 2600,
+  "dagger_profiles": 0,
+  "normalizations_preserved": true,
+  "scalar_value_critic_created": false,
+  "full_train_and_validation_replay_history": true
+}

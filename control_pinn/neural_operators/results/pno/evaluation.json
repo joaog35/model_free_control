@@ -1,0 +1,58 @@
+{
+  "cases": [
+    {
+      "validation_case_index": 0,
+      "valid": true,
+      "J": 1.756462959587394,
+      "field_rms_T": 0.13663988282371872,
+      "control_peak": 3.2433528832376757,
+      "control_rms": 0.45943576063885977,
+      "inference_mean_ms": 0.393262675252596,
+      "max_dynamics_residual": 0.0,
+      "eta_error_rms": 0.38929968672712,
+      "value_gradient_error_rms": 0.4303558035749992,
+      "eta_next_gradient_rms": 0.1723107999104667,
+      "stationarity_rms": 0.005712867213414411,
+      "adjoint_target_rms": 0.4053825351339082,
+      "terminal_value_absolute_error": 0.1745737563712886,
+      "terminal_gradient_error_rms": 0.0932187594659525
+    },
+    {
+      "validation_case_index": 1,
+      "valid": true,
+      "J": 0.31102900094395963,
+      "field_rms_T": 0.05403342881295911,
+      "control_peak": 2.261663721055852,
+      "control_rms": 0.2594983372886985,
+      "inference_mean_ms": 0.396648633269299,
+      "max_dynamics_residual": 0.0,
+      "eta_error_rms": 0.233220022403861,
+      "value_gradient_error_rms": 0.30784698886125245,
+      "eta_next_gradient_rms": 0.21658848386292756,
+      "stationarity_rms": 0.0034323491383578017,
+      "adjoint_target_rms": 0.22683066619473288,
+      "terminal_value_absolute_error": 0.050426703535810566,
+      "terminal_gradient_error_rms": 0.24514766181412936
+    },
+    {
+      "validation_case_index": 2,
+      "valid": true,
+      "J": 0.6216104061514072,
+      "field_rms_T": 0.07559180562663492,
+      "control_peak": 2.518773733731219,
+      "control_rms": 0.384438682383654,
+      "inference_mean_ms": 0.3916598501076039,
+      "max_dynamics_residual": 0.0,
+      "eta_error_rms": 0.20695170367194504,
+      "value_gradient_error_rms": 0.2819003778942204,
+      "eta_next_gradient_rms": 0.22270499790093862,
+      "stationarity_rms": 0.0030272957581671525,
+      "adjoint_target_rms": 0.20510899804837335,
+      "terminal_value_absolute_error": 0.21324082016016402,
+      "terminal_gradient_error_rms": 0.22686045107857633
+    }
+  ],
+  "valid": 3,
+  "failed": 0,
+  "device": "cuda:0"
+}

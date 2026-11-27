@@ -1,0 +1,16 @@
+{
+  "case": "grade_00_13",
+  "group": "grade",
+  "method": "Sem controle",
+  "signature": "4eb60177a1e917bbfe1b588628eadd51d1b279c5aa397cf57eaf687a491f559e",
+  "status": "executado",
+  "evaluation_s": 0.0012140990002080798,
+  "valid": true,
+  "J": 97.32121949694398,
+  "B_min_T": -1.1593992908135262,
+  "B_max_T": 0.6351363525010117,
+  "abs_B_min_T": 0.0003188456843358778,
+  "abs_B_max_T": 1.1593992908135262,
+  "nu_min": 400.0,
+  "nu_max": 400.0
+}

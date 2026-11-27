@@ -1,0 +1,14 @@
+{
+  "case": 69,
+  "step": 266,
+  "first_action_max_error": 5.007799730449847e-14,
+  "suffix_cost": 0.005314463473765379,
+  "original_tail_cost": 0.005314463473765421,
+  "cost_error": 4.2500725161431774e-17,
+  "start_time": 0.665,
+  "terminal_time": 2.0,
+  "reference_frequencies": [
+    0.0,
+    0.23207777154090922
+  ]
+}
