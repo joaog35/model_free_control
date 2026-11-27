@@ -1,0 +1,2 @@
+transitions,failures,cost,score,seconds,critic_rounds,critic_updates,actor_updates,actor_parameters,critic_parameters,online_parameters,parameters_with_targets
+10000,0,557.4961213489153,587.2911850397602,56.60142322600586,9001,18002,4500,123205,122101,367407,734814

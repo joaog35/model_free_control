@@ -1,0 +1,19 @@
+{
+  "source": "results_pendulum_ablation/confirm/tau_fast/12",
+  "seconds": 191.15588422698784,
+  "timing_method": "cron\u00f4metro do treino hist\u00f3rico",
+  "device": "cuda:1",
+  "hardware": "NVIDIA GeForce RTX 5090",
+  "best_step": 50000,
+  "critic_rounds": 99001,
+  "critic_updates": 198002,
+  "actor_updates": 49500,
+  "actor_parameters": 123607,
+  "critic_parameters": 122501,
+  "online_parameters": 368609,
+  "parameters_with_targets": 737218,
+  "sha256": {
+    "best": "c8dc998cd1a7017b5ba3e3717e32301a76ec9076c22ac68a166ce907bf240de1",
+    "last": "38421a9c66caaf1071a3894d3b8a8e750022c5591c8ace97d21de47d3fc39338"
+  }
+}

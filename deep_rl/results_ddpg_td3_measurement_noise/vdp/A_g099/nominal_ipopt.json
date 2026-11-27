@@ -1,0 +1,48 @@
+{
+  "specification": {
+    "mu": 1.0,
+    "dt": 0.01,
+    "horizon": 80.0,
+    "u_max": 4.0,
+    "gamma": 0.99,
+    "Q": [
+      [
+        2.0,
+        0.0
+      ],
+      [
+        0.0,
+        2.0
+      ]
+    ],
+    "R": 1.0,
+    "initial": [
+      -0.8280103975542268,
+      -1.1823360008383332
+    ],
+    "terminal_cost": 0.0
+  },
+  "attempts": [
+    {
+      "start": "refer\u00eancia hist\u00f3rica \u03b3=1",
+      "status": "Solve_Succeeded",
+      "iterations": 7,
+      "cost": 3.2091023908109477,
+      "initial_error": 0.0,
+      "dynamic_error": 4.1957756713451033e-14,
+      "max_action": 1.3874868447356261,
+      "accepted": true
+    },
+    {
+      "start": "pol\u00edtica DDPG",
+      "status": "Solve_Succeeded",
+      "iterations": 22,
+      "cost": 3.20910239081051,
+      "initial_error": 0.0,
+      "dynamic_error": 2.9333646954868026e-12,
+      "max_action": 1.3874868446556998,
+      "accepted": true
+    }
+  ],
+  "selected": "pol\u00edtica DDPG"
+}

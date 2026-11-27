@@ -1,0 +1,113 @@
+{
+  "plant": {
+    "m": 1.0,
+    "l": 1.0,
+    "g": 9.81,
+    "b": 0.1,
+    "u_max": 2.0,
+    "dt": 0.02,
+    "T": 10.0,
+    "q_theta": 1.0,
+    "q_omega": 0.1,
+    "r": 0.01,
+    "gamma": 0.98
+  },
+  "initial": [
+    2.65,
+    -3.5
+  ],
+  "terminal_cost": 0,
+  "attempts": [
+    {
+      "start": "zero",
+      "status": "Solve_Succeeded",
+      "iterations": 72,
+      "objective": 3.411768425425963,
+      "dynamic_error": 3.8747671737837663e-11,
+      "initial_error": 0.0,
+      "torque_violation": 0.0,
+      "torque_correction": 2.0233612563202996e-09,
+      "replay_error": 2.409636934430637e-10,
+      "replay_cost": 3.41176842542309,
+      "accepted": true,
+      "precise_cost": 3.4117684254230887,
+      "precise_error": 6.511638866164359e-06
+    },
+    {
+      "start": "LQR",
+      "status": "Solve_Succeeded",
+      "iterations": 89,
+      "objective": 3.4117684255188494,
+      "dynamic_error": 5.1178616899960616e-11,
+      "initial_error": 0.0,
+      "torque_violation": 0.0,
+      "torque_correction": 2.664175990929607e-09,
+      "replay_error": 3.228679545941304e-10,
+      "replay_cost": 3.4117684255150325,
+      "accepted": true,
+      "precise_cost": 3.4117684255150302,
+      "precise_error": 1.319193782901996e-05
+    },
+    {
+      "start": "energia_-1",
+      "status": "Solve_Succeeded",
+      "iterations": 57,
+      "objective": 3.4117684254259633,
+      "dynamic_error": 3.8748559916257364e-11,
+      "initial_error": 0.0,
+      "torque_violation": 0.0,
+      "torque_correction": 2.0233641429001636e-09,
+      "replay_error": 2.409636934430637e-10,
+      "replay_cost": 3.41176842542309,
+      "accepted": true,
+      "precise_cost": 3.411768425423089,
+      "precise_error": 8.136730623704545e-06
+    },
+    {
+      "start": "energia_+1",
+      "status": "Solve_Succeeded",
+      "iterations": 38,
+      "objective": 3.4117684254259624,
+      "dynamic_error": 3.8748559916257364e-11,
+      "initial_error": 0.0,
+      "torque_violation": 0.0,
+      "torque_correction": 2.023363032677139e-09,
+      "replay_error": 2.409636934430637e-10,
+      "replay_cost": 3.4117684254230896,
+      "accepted": true,
+      "precise_cost": 3.4117684254230896,
+      "precise_error": 1.1868971586309362e-05
+    },
+    {
+      "start": "IPOPT gamma 0.99",
+      "status": "Solve_Succeeded",
+      "iterations": 23,
+      "objective": 3.4117684259504704,
+      "dynamic_error": 7.912070998372656e-11,
+      "initial_error": 0.0,
+      "torque_violation": 0.0,
+      "torque_correction": 4.142236331716731e-09,
+      "replay_error": 4.864473268639813e-10,
+      "replay_cost": 3.4117684259446155,
+      "accepted": true,
+      "precise_cost": 3.411768425944616,
+      "precise_error": 1.0335820561805149e-06
+    },
+    {
+      "start": "IPOPT gamma 1",
+      "status": "Solve_Succeeded",
+      "iterations": 27,
+      "objective": 3.4117684253330722,
+      "dynamic_error": 3.2878588740459236e-11,
+      "initial_error": 0.0,
+      "torque_violation": 0.0,
+      "torque_correction": 1.7140040498020426e-09,
+      "replay_error": 2.0601476080628345e-10,
+      "replay_cost": 3.4117684253306284,
+      "accepted": true,
+      "precise_cost": 3.4117684253306253,
+      "precise_error": 1.2426560490146956e-05
+    }
+  ],
+  "selected": "IPOPT gamma 1"
+}

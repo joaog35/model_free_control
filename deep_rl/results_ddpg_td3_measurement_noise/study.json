@@ -1,0 +1,39 @@
+{
+  "conditions": {
+    "A_g1": [
+      1.0,
+      false
+    ],
+    "A_g099": [
+      0.99,
+      false
+    ],
+    "B_g099": [
+      0.99,
+      true
+    ],
+    "B_g098": [
+      0.98,
+      true
+    ]
+  },
+  "sigma": {
+    "vdp": [
+      0.02,
+      0.02
+    ],
+    "pendulum": [
+      0.02,
+      0.05
+    ]
+  },
+  "seeds": [
+    10,
+    11,
+    12
+  ],
+  "validation_seed": 81021,
+  "test_seed": 91021,
+  "validation_replicates": 3,
+  "test_replicates": 12
+}
