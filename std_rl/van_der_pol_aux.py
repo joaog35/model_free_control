@@ -1,5 +1,5 @@
 import numpy as np
-from scipy.optimize import minimize
+from scipy.optimize import OptimizeResult
 from scipy import signal
 from scipy.interpolate import BarycentricInterpolator
 
@@ -226,10 +226,12 @@ def solve_vdp_chebyshev(
     maxiter=1000,
     ftol=1e-10,
     disp=False,
+    u_clip=None,
+    collocate_endpoints=False,
 ):
     """
     Resolve o problema de controle ótimo do Van der Pol pelo método
-    pseudoespectral de Chebyshev, usando a formulação escalar de segunda ordem.
+    pseudoespectral de Chebyshev com IPOPT, usando a formulação escalar de segunda ordem.
 
     O estado final fica livre. As únicas condições de contorno impostas são:
         x(0) = x0,  v(0) = v0.
@@ -281,72 +283,64 @@ def solve_vdp_chebyshev(
         u = z[N + 1 :]
         return x, u
 
-    def running_cost(x, xd, u):
-        v = (2.0 / T) * xd
-        return (
-            Q[0, 0] * x**2
-            + 2.0 * Q[0, 1] * x * v
-            + Q[1, 1] * v**2
-            + R_scalar * u**2
-        )
+    import casadi as ca
 
-    def continuous_cost_from_arrays(x, u):
-        if not np.isfinite(gamma) or not 0.0 < gamma <= 1.0:
-            raise ValueError("gamma deve estar em (0, 1].")
+    if not np.isfinite(gamma) or not 0.0 < gamma <= 1.0:
+        raise ValueError("gamma deve estar em (0, 1].")
+    if dt_for_discrete_cost is None:
+        if gamma != 1.0:
+            raise ValueError("Informe dt_for_discrete_cost para aplicar desconto.")
+        discount = np.ones_like(s)
+    else:
         if not np.isfinite(dt_for_discrete_cost) or dt_for_discrete_cost <= 0.0:
-            raise ValueError("dt_discount deve ser positivo.")
+            raise ValueError("dt_for_discrete_cost deve ser positivo.")
+        discount = gamma ** ((T / 2.0) * (s + 1.0) / dt_for_discrete_cost)
 
-        xd = D @ x
+    # Pesos da quadratura trapezoidal nos nós em ordem decrescente.
+    spacing = s[:-1] - s[1:]
+    weights = (T / 4.0) * (np.r_[spacing, 0.0] + np.r_[0.0, spacing])
 
-        # Tempo físico de cada nó de Chebyshev.
-        tau = (T / 2.0) * (s + 1.0)
-
-        discount = gamma ** (tau / dt_for_discrete_cost)
-        integrand = discount * running_cost(x, xd, u)
-
-        idx = np.argsort(s)
-        return float(
-            (T / 2.0) * np.trapezoid(integrand[idx], s[idx])
-        )
-
-    def objective(z):
-        x, u = unpack(z)
-        return continuous_cost_from_arrays(x, u)
-
-    def dynamics_constraint(z):
-        x, u = unpack(z)
-        xd = D @ x
-        xdd = D2 @ x
-
-        residual = (
-            xdd
-            - 0.5 * mu * T * (1.0 - x**2) * xd
-            + 0.25 * T**2 * (omega**2 * x - u)
-        )
-
-        return residual[1:N]
-
-    def boundary_constraint(z):
-        x, _ = unpack(z)
-        xd = D @ x
-
-        return np.array(
-            [
-                x[-1] - x0,       # s=-1 -> tau=0
-                xd[-1] - dx0_ds,  # x_s(-1) = (T/2) v0
-            ],
-            dtype=float,
-        )
-
-    def constraints(z):
-        return np.concatenate([dynamics_constraint(z), boundary_constraint(z)])
-
-    res = minimize(
-        objective,
-        z0,
-        method="SLSQP",
-        constraints={"type": "eq", "fun": constraints},
-        options={"maxiter": maxiter, "ftol": ftol, "disp": disp},
+    z = ca.SX.sym("z", 2 * (N + 1))
+    x, u = unpack(z)
+    xd = ca.DM(D) @ x
+    v = (2.0 / T) * xd
+    integrand = (
+        Q[0, 0] * x**2 + 2.0 * Q[0, 1] * x * v
+        + Q[1, 1] * v**2 + R_scalar * u**2
+    )
+    residual = (
+        ca.DM(D2) @ x
+        - 0.5 * mu * T * (1.0 - x**2) * xd
+        + 0.25 * T**2 * (omega**2 * x - u)
+    )
+    dynamics = residual if collocate_endpoints else residual[1:N]
+    nlp = {
+        "x": z,
+        "f": ca.dot(ca.DM(weights * discount), integrand),
+        "g": ca.vertcat(dynamics, x[-1] - x0, xd[-1] - dx0_ds),
+    }
+    solver = ca.nlpsol("vdp_chebyshev", "ipopt", nlp, {
+        "ipopt.max_iter": maxiter,
+        "ipopt.bound_relax_factor": 0.0,
+        "ipopt.tol": ftol,
+        "ipopt.print_level": 5 if disp else 0,
+        "ipopt.sb": "no" if disp else "yes",
+        "print_time": disp,
+    })
+    lbx = np.full_like(z0, -np.inf)
+    ubx = np.full_like(z0, np.inf)
+    if u_clip is not None:
+        lbx[N + 1:], ubx[N + 1:] = u_clip
+    solution = solver(x0=np.clip(z0, lbx, ubx), lbx=lbx, ubx=ubx, lbg=0.0, ubg=0.0)
+    constraints = solution["g"].full().ravel()
+    stats = solver.stats()
+    res = OptimizeResult(
+        x=solution["x"].full().ravel(),
+        fun=float(solution["f"]),
+        success=stats["success"],
+        message=stats["return_status"],
+        nit=stats["iter_count"],
+        constr_violation=float(np.max(np.abs(constraints))),
     )
 
     x_opt, u_opt = unpack(res.x)
@@ -384,6 +378,8 @@ def solve_vdp_chebyshev(
         "v_physical": v_opt,
         "u": u_opt,
         "result": res,
+        "dynamics_residual_inf": float(np.max(np.abs(constraints[:-2]), initial=0.0)),
+        "initial_residual_inf": float(np.max(np.abs(constraints[-2:]))),
         # Convenção usada pelo orquestrador/plots.
         "t": t_inc,
         "X": X_inc,
@@ -408,6 +404,8 @@ def rollout_vdp_rk4(
     u_clip=None,
     reference_fun=None,
     b=1.0,
+    control_fun=None,
+    gamma=1.0,
 ):
     """
     Simula o Van der Pol em malha fechada usando RK4.
@@ -415,7 +413,8 @@ def rollout_vdp_rk4(
     Convenção:
         u_k = K (x_k - x_ref_k)
 
-    O custo retornado em J é o somatório discreto sem multiplicar por dt,
+    Com control_fun, aplica u_k = control_fun(t_k) em malha aberta.
+    O custo retornado em J é descontado e sem multiplicar por dt,
     compatível com a convenção usada no RLS/data_gen.py.
     """
     if Q is None:
@@ -447,13 +446,11 @@ def rollout_vdp_rk4(
     for k in range(num_steps):
         tk = t[k]
 
-        if reference_fun is None:
-            x_ref = np.zeros((n, 1))
+        if control_fun is not None:
+            u = _as_col(control_fun(tk), rows=m)
         else:
-            x_ref = _as_col(reference_fun(tk), rows=n)
-
-        e = x - x_ref
-        u = K @ e
+            x_ref = np.zeros((n, 1)) if reference_fun is None else _as_col(reference_fun(tk), rows=n)
+            u = K @ (x - x_ref)
 
         if u_clip is not None:
             u_min, u_max = u_clip
@@ -465,7 +462,7 @@ def rollout_vdp_rk4(
         x_hist[k + 1, :] = x.ravel()
         u_hist[k, :] = u.ravel()
 
-    J = float(np.sum(cost_hist))
+    J = float(gamma ** np.arange(num_steps) @ cost_hist)
 
     return {
         "t": t,

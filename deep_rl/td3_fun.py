@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import copy
 import math
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 from typing import Dict, Optional, Sequence
 
@@ -19,6 +19,16 @@ import torch
 import torch.nn.functional as F
 
 from ddpg_fun import AgenteDDPG, ConfiguracaoDDPG, Critico, ReplayBuffer
+
+
+def bellman_target(rewards, terminated, q1, q2, gamma):
+    continuation = torch.where(terminated.bool(), 0.0, torch.minimum(q1, q2))
+    return rewards + gamma * continuation
+
+
+def gradient_norm(parameters):
+    norms = [p.grad.detach().norm() for p in parameters if p.grad is not None]
+    return float(torch.stack(norms).norm())
 
 
 @dataclass(frozen=True)
@@ -41,8 +51,18 @@ class TD3Config:
     policy_noise: float = 0.2
     noise_clip: float = 0.5
     policy_delay: int = 2
+    origin_radius: float = 0.0
+    noise_radius: float = 0.0
+    fixed_actor_bn: bool = False
+    centered_actor: bool = False
+    odd_actor: bool = False
+    fixed_critic_scales: bool = False
 
     def __post_init__(self) -> None:
+        if self.centered_actor and self.odd_actor:
+            raise ValueError("Centered and odd policies are mutually exclusive")
+        if (self.centered_actor or self.odd_actor) and (not self.fixed_actor_bn or self.origin_radius):
+            raise ValueError("Centering requires fixed actor BatchNorm and zero origin_radius")
         if not 0.0 <= self.gamma <= 1.0:
             raise ValueError("gamma must be in [0, 1]")
         if not 0.0 < self.tau <= 1.0:
@@ -51,7 +71,7 @@ class TD3Config:
             value = getattr(self, name)
             if not math.isfinite(value) or value <= 0.0:
                 raise ValueError(f"{name} must be finite and positive")
-        for name in ("critic_weight_decay", "policy_noise", "noise_clip"):
+        for name in ("critic_weight_decay", "policy_noise", "noise_clip", "origin_radius", "noise_radius"):
             value = getattr(self, name)
             if not math.isfinite(value) or value < 0.0:
                 raise ValueError(f"{name} must be finite and nonnegative")
@@ -65,12 +85,15 @@ class TD3Config:
             raise ValueError("replay_capacity must be at least batch_size")
 
 
-class TD3Agent(AgenteDDPG):
-    """Twin Delayed DDPG with the original DDPG actor architecture.
+class DeterministicAgent(AgenteDDPG):
+    """Deterministic actor-critic training with shared network infrastructure.
 
     Use act(), update(), and save() from the new training script. The original
     Portuguese attributes remain available because they belong to AgenteDDPG.
     """
+
+    twin_critics = True
+    algorithm = "TD3"
 
     def __init__(
         self,
@@ -91,6 +114,8 @@ class TD3Agent(AgenteDDPG):
             or not np.all(high > low)
         ):
             raise ValueError("Action bounds must be finite, ordered 1D arrays")
+        if (config.centered_actor or config.odd_actor) and not np.array_equal(low, -high):
+            raise ValueError("Centering requires symmetric action limits and zero observation at equilibrium")
         if state_dim <= 0:
             raise ValueError("state_dim must be positive")
 
@@ -112,21 +137,41 @@ class TD3Agent(AgenteDDPG):
         self.action_high = self.acao_maxima
         self.actor = self.ator
         self.actor_target = self.ator_alvo
+        for actor in (self.actor, self.actor_target):
+            actor.origin_radius = config.origin_radius
+            actor.centered_actor = config.centered_actor
+            actor.odd_actor = config.odd_actor
+            actor.fixed_actor_bn = config.fixed_actor_bn
+            actor.train(actor.training)
         self.critic1 = self.critico
         self.critic1_target = self.critico_alvo
         self.actor_optimizer = self.otimizador_ator
         self.critic1_optimizer = self.otimizador_critico
 
-        # Initialize Q2 independently; copying Q1 would give identical critics.
-        self.critic2 = Critico(state_dim, low.size).to(device)
-        self.critic2_target = copy.deepcopy(self.critic2).to(device)
-        self.critic2_target.requires_grad_(False)
-        self.critic2_target.eval()
-        self.critic2_optimizer = torch.optim.Adam(
-            self.critic2.parameters(),
-            lr=config.critic_lr,
-            weight_decay=config.critic_weight_decay,
-        )
+        if self.twin_critics:
+            # Initialize Q2 independently; copying Q1 would give identical critics.
+            self.critic2 = Critico(state_dim, low.size).to(device)
+            self.critic2_target = copy.deepcopy(self.critic2).to(device)
+            self.critic2_target.requires_grad_(False)
+            self.critic2_target.eval()
+            self.critic2_optimizer = torch.optim.Adam(
+                self.critic2.parameters(),
+                lr=config.critic_lr,
+                weight_decay=config.critic_weight_decay,
+            )
+
+        if config.fixed_critic_scales:
+            # Retain the linear layers and their initialization in both critics.
+            critics = [self.critic1, self.critic1_target]
+            if self.twin_critics:
+                critics.extend((self.critic2, self.critic2_target))
+            for critic in critics:
+                critic.use_fixed_input_scales()
+            self.critic1_optimizer = self.otimizador_critico = torch.optim.Adam(
+                self.critic1.parameters(), lr=config.critic_lr, weight_decay=config.critic_weight_decay)
+            if self.twin_critics:
+                self.critic2_optimizer = torch.optim.Adam(
+                    self.critic2.parameters(), lr=config.critic_lr, weight_decay=config.critic_weight_decay)
 
         self._action_low = torch.as_tensor(low, device=device)
         self._action_high = torch.as_tensor(high, device=device)
@@ -140,47 +185,74 @@ class TD3Agent(AgenteDDPG):
         """Reuse DDPG action selection, including BatchNorm eval mode and clipping."""
         return self.agir(state, ruido=noise)
 
-    def update(self, replay: ReplayBuffer) -> Dict[str, float | bool | None]:
-        """Update both critics; update the actor and targets every policy_delay calls."""
+    def update(self, replay: ReplayBuffer, *, diagnostics: bool = False) -> Dict[str, float | bool | None]:
+        """Update the critics, then the actor and targets on the configured schedule."""
         states, actions, rewards, next_states, dones = replay.amostrar(
             self.config.batch_size, self.device
         )
         self.total_updates += 1
 
-        # 1. Smooth the target policy and use the smaller target Q estimate.
+        # 1. Compute the algorithm-specific Bellman target.
         with torch.no_grad():
             next_actions = self.actor_target(next_states)
-            noise = (
-                torch.randn_like(next_actions)
-                * self.config.policy_noise
-                * self._action_scale
-            )
-            noise_limit = self.config.noise_clip * self._action_scale
-            noise = torch.clamp(noise, min=-noise_limit, max=noise_limit)
-            next_actions = torch.clamp(
-                next_actions + noise, min=self._action_low, max=self._action_high
-            )
-            target_q1 = self.critic1_target(next_states, next_actions)
-            target_q2 = self.critic2_target(next_states, next_actions)
-            target_q = rewards + self.config.gamma * (1.0 - dones) * torch.minimum(
-                target_q1, target_q2
-            )
+            if self.twin_critics:
+                noise = (
+                    torch.randn_like(next_actions)
+                    * self.config.policy_noise
+                    * self._action_scale
+                )
+                noise_limit = self.config.noise_clip * self._action_scale
+                noise = torch.clamp(noise, min=-noise_limit, max=noise_limit)
+                if self.config.noise_radius:
+                    noise *= (next_states[:, :2].norm(dim=1, keepdim=True)
+                              / self.config.noise_radius).clamp(max=1.0)
+                next_actions = torch.clamp(
+                    next_actions + noise, min=self._action_low, max=self._action_high
+                )
+                target_q1 = self.critic1_target(next_states, next_actions)
+                target_q2 = self.critic2_target(next_states, next_actions)
+                target_q = bellman_target(rewards, dones, target_q1, target_q2, self.config.gamma)
+            else:
+                target = self.critic1_target(next_states, next_actions)
+                target_q = rewards + self.config.gamma * torch.where(dones.bool(), 0.0, target)
 
-        # 2. Fit both independent critics to the same Bellman target.
+        # 2. Fit the online critics to the Bellman target.
         self.critic1.train()
-        self.critic2.train()
         self.critic1_optimizer.zero_grad(set_to_none=True)
-        self.critic2_optimizer.zero_grad(set_to_none=True)
         q1 = self.critic1(states, actions)
-        q2 = self.critic2(states, actions)
         critic1_loss = F.mse_loss(q1, target_q)
-        critic2_loss = F.mse_loss(q2, target_q)
-        critic_loss = critic1_loss + critic2_loss
+        critic_loss = critic1_loss
+        critic2_loss = None
+        q2 = None
+        if self.twin_critics:
+            self.critic2.train()
+            self.critic2_optimizer.zero_grad(set_to_none=True)
+            q2 = self.critic2(states, actions)
+            critic2_loss = F.mse_loss(q2, target_q)
+            critic_loss = critic1_loss + critic2_loss
         critic_loss.backward()
+        details = {}
+        if diagnostics:
+            norm = states.detach().norm(dim=1).cpu().numpy()
+            counts = np.histogram(norm, bins=[0, .001, .01, .1, .15, .5, 1., 2., 3., np.inf])[0]
+            details = {**{f"replay_bin_{i}": int(n) for i, n in enumerate(counts)},
+                "q1_abs_max": float(q1.detach().abs().max()),
+                "target_abs_max": float(target_q.abs().max()),
+                "td1_abs_mean": float((q1.detach() - target_q).abs().mean()),
+                "critic1_grad_norm": gradient_norm(self.critic1.parameters()),
+            }
+            if q2 is not None:
+                details.update(
+                    q2_abs_max=float(q2.detach().abs().max()),
+                    td2_abs_mean=float((q2.detach() - target_q).abs().mean()),
+                    q_disagreement=float((q1.detach() - q2.detach()).abs().mean()),
+                    critic2_grad_norm=gradient_norm(self.critic2.parameters()),
+                )
         self.critic1_optimizer.step()
-        self.critic2_optimizer.step()
+        if self.twin_critics:
+            self.critic2_optimizer.step()
 
-        # 3. Delay the actor AND all target updates, counting critic updates.
+        # 3. Use the same cadence for the actor and target updates.
         actor_updated = self.total_updates % self.config.policy_delay == 0
         actor_loss_value: Optional[float] = None
         if actor_updated:
@@ -191,6 +263,8 @@ class TD3Agent(AgenteDDPG):
                 self.actor_optimizer.zero_grad(set_to_none=True)
                 actor_loss = -self.critic1(states, self.actor(states)).mean()
                 actor_loss.backward()
+                if diagnostics:
+                    details["actor_grad_norm"] = gradient_norm(self.actor.parameters())
                 self.actor_optimizer.step()
             finally:
                 self.critic1.requires_grad_(True)
@@ -201,42 +275,45 @@ class TD3Agent(AgenteDDPG):
             # Reuse DDPG Polyak averaging, including its BatchNorm buffers.
             self._atualizar_suavemente(self.actor_target, self.actor)
             self._atualizar_suavemente(self.critic1_target, self.critic1)
-            self._atualizar_suavemente(self.critic2_target, self.critic2)
+            if self.twin_critics:
+                self._atualizar_suavemente(self.critic2_target, self.critic2)
 
         return {
+            **details,
             "critic_loss": float(critic_loss.item()),
             "critic1_loss": float(critic1_loss.item()),
-            "critic2_loss": float(critic2_loss.item()),
+            "critic2_loss": None if critic2_loss is None else float(critic2_loss.item()),
             "actor_loss": actor_loss_value,
             "actor_updated": actor_updated,
             "q1_mean": float(q1.detach().mean().item()),
-            "q2_mean": float(q2.detach().mean().item()),
+            "q2_mean": None if q2 is None else float(q2.detach().mean().item()),
             "target_q_mean": float(target_q.mean().item()),
         }
 
     def save(
         self, path: str | Path, metadata: Optional[dict] = None
     ) -> None:
-        """Save both critics while keeping the evaluator's actor keys unchanged."""
+        """Save the agent while keeping the evaluator's actor keys unchanged."""
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
         checkpoint = {
-            "algorithm": "TD3",
+            "algorithm": self.algorithm,
             "ator": self.actor.state_dict(),
             "ator_alvo": self.actor_target.state_dict(),
             "critico": self.critic1.state_dict(),
             "critico_alvo": self.critic1_target.state_dict(),
-            "critic2": self.critic2.state_dict(),
-            "critic2_target": self.critic2_target.state_dict(),
             "otimizador_ator": self.actor_optimizer.state_dict(),
             "otimizador_critico": self.critic1_optimizer.state_dict(),
-            "critic2_optimizer": self.critic2_optimizer.state_dict(),
             "configuracao": asdict(self.cfg),
             "config": asdict(self.config),
             "total_updates": self.total_updates,
             "last_actor_loss": self.last_actor_loss,
             "metadata": {} if metadata is None else metadata,
         }
+        if self.twin_critics:
+            checkpoint.update(critic2=self.critic2.state_dict(),
+                              critic2_target=self.critic2_target.state_dict(),
+                              critic2_optimizer=self.critic2_optimizer.state_dict())
         torch.save(checkpoint, path)
 
     # Override inherited entry points so legacy code cannot accidentally use
@@ -254,3 +331,18 @@ class TD3Agent(AgenteDDPG):
         }
 
     salvar = save
+
+
+class TD3Agent(DeterministicAgent):
+    """Twin critics, target smoothing, and delayed policy updates."""
+
+
+class MatchedDDPGAgent(DeterministicAgent):
+    """Single critic and policy/target updates on every critic update."""
+
+    twin_critics = False
+    algorithm = "DDPG"
+
+    def __init__(self, state_dim, action_low, action_high, config, device):
+        config = replace(config, policy_delay=1, policy_noise=0., noise_clip=0., noise_radius=0.)
+        super().__init__(state_dim, action_low, action_high, config, device)

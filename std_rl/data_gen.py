@@ -89,7 +89,8 @@ def load_data_general(filename):
     
     return states, actions,costs, next_states
 
-def generate_exploration_data(Ad, Bd,S,R, K_play, T_steps, sigma_eta, x0=None):
+def generate_exploration_data(Ad, Bd,S,R, K_play, T_steps, sigma_eta, x0=None, rng=None):
+    """Coleta linear; rng opcional preserva a API e o gerador legado."""
     n = Ad.shape[0]
     m = Bd.shape[1]
     
@@ -100,7 +101,7 @@ def generate_exploration_data(Ad, Bd,S,R, K_play, T_steps, sigma_eta, x0=None):
     x = np.random.randn(n, 1) * 0.1 if x0 is None else x0.reshape(-1, 1)
     
     for t in range(T_steps):
-        noise = np.random.normal(0, sigma_eta, size=(m, 1))
+        noise = (np.random if rng is None else rng).normal(0, sigma_eta, size=(m, 1))
         u = K_play @ x + noise
         x_next = Ad @ x + Bd @ u
         

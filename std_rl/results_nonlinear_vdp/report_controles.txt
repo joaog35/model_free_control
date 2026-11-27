@@ -1,0 +1,29 @@
+Van der Pol não linear — controles de Riccati e LQR model-free
+
+Avaliação por RK4 a 0,01 s por passo, em [0, 15] s, com μ = 1.
+Condição inicial (0,5; −0,5), Q = 2I e R = 1.
+Aplica-se u = clip(Kx, −4, 4), com ação constante durante o passo.
+
+γ = 1
+  Riccati da linearização
+    K = [-0.705301703, -3.083803696]
+    u = clip((-0.705301703) x₁ + (-3.083803696) x₂, −4, 4)
+    Custo descontado J = 149.783249
+  LQR model-free
+    K = [-0.537906909, -2.828796668]
+    u = clip((-0.537906909) x₁ + (-2.828796668) x₂, −4, 4)
+    Custo descontado J = 149.820208
+  Janela RLS 401–500, 100 ganhos usados.
+
+γ = 0.99
+  Riccati da linearização
+    K = [0.012741638, -1.981517345]
+    u = clip((0.012741638) x₁ + (-1.981517345) x₂, −4, 4)
+    Custo descontado J = 94.466039
+  LQR model-free
+    K = [0.172210472, -1.274979697]
+    u = clip((0.172210472) x₁ + (-1.274979697) x₂, −4, 4)
+    Custo descontado J = 102.521080
+  Janela RLS 401–500, 100 ganhos usados.
+
+Ações aplicadas a cada amostra em controles_riccati_model_free.csv.

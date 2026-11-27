@@ -38,6 +38,7 @@ def train_rls_vdp(
     u_clip=None,
     b=1.0,
     verbose=True,
+    rng=None,
 ):
     """
     Treina um ganho linear u = Kx por RLS/Q-learning para o Van der Pol.
@@ -80,8 +81,11 @@ def train_rls_vdp(
     diff_vec = []
     K_hist = [K_now.copy()]
 
+    if rng is None:
+        rng = np.random
+
     if x0_train is None:
-        x_t = np.random.randn(n, 1) * 0.1
+        x_t = rng.standard_normal((n, 1)) * 0.1
     else:
         x_t = np.asarray(x0_train, dtype=float).reshape(n, 1)
 
@@ -89,7 +93,7 @@ def train_rls_vdp(
         P = beta * np.eye(dim_theta)
 
         for _ in range(N):
-            eta_t = np.random.normal(0.0, noise_std, size=(m, 1))
+            eta_t = rng.normal(0.0, noise_std, size=(m, 1))
             u_t = K_now @ x_t + eta_t
 
             if u_clip is not None:
@@ -122,6 +126,11 @@ def train_rls_vdp(
             x_t = x_t1
 
         H_matrix = vector_to_symmetric_matrix(theta_estim, total_dim=dim_H)
+        if not np.isfinite(H_matrix).all():
+            K_now = np.full_like(K_now, np.nan)
+            K_hist.append(K_now.copy())
+            diff_vec.append(np.nan)
+            break
         H_matrix = project_matrix_mu(H_matrix, mu=mu)
 
         H_ux = H_matrix[n:, :n]
@@ -129,7 +138,8 @@ def train_rls_vdp(
 
         K_new = -np.linalg.solve(H_uu, H_ux)
 
-        matrix_diff = float(np.linalg.norm(K_new - K_now, ord=2))
+        finite_gain = np.isfinite(K_new).all()
+        matrix_diff = float(np.linalg.norm(K_new - K_now, ord=2)) if finite_gain else np.nan
         diff_vec.append(matrix_diff)
         K_hist.append(K_new.copy())
 
@@ -138,7 +148,10 @@ def train_rls_vdp(
 
         K_now = K_new
 
-        if matrix_diff < tolerance:
+        if not finite_gain:
+            break
+
+        if tolerance is not None and matrix_diff < tolerance:
             if verbose:
                 print("Convergência do RLS atingida.")
             break
