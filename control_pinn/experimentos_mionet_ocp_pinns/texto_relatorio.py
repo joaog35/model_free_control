@@ -291,7 +291,6 @@ def render(settings, model, results, all_rows, gaps, stats, late, window, negati
              '```bash\n'
              'python experimentos_mionet_ocp_pinns/avaliar.py --parte ipopt\n'
              'python experimentos_mionet_ocp_pinns/avaliar.py --parte pinn --pinn-device cuda:0\n'
-             'python experimentos_mionet_ocp_pinns/ablacao.py\n'
              'python experimentos_mionet_ocp_pinns/relatorio.py\n'
              '```\n',
              'Use `--pinn-device cpu` para reproduzir os resultados OCP-PINN registrados em CPU. '

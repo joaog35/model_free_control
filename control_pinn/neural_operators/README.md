@@ -26,3 +26,7 @@ Os alvos são gerados novamente a cada rodada, a partir de trajetórias da polí
 ## FNO em realimentação
 
 Os normalizadores dos perfis e ações são ajustados somente nos 64 casos completos de treino. Os 12 casos de validação ficam separados por trajetória. A perda supervisionada usa a ação normalizada por elemento. O refinamento por janelas fechadas pode ser ligado em `fno.refinement.epochs`, com comprimento, quantidade de casos, taxa e peso supervisionado configuráveis. As janelas começam em estados arquivados do treino e usam a política para todas as ações subsequentes. Em avaliação, a FNO recebe somente o estado corrente, a referência e o relógio.
+
+## Avaliação por JSON e comparação
+
+Os exemplos de `--mode eval`, `train` e `train_eval`, os checkpoints originais e os gráficos regenerados estão no [README da comparação Brauer](../comparacao_operadores_brauer/README.md). O notebook `reproducao_operadores_brauer.ipynb` usa o bundle `pesos_operadores_brauer_3_seeds.pt` que o acompanha nesta pasta. Os presets de comparação leem os checkpoints individuais indicados no catálogo local.

@@ -1,0 +1,227 @@
+{
+  "linear:treino_T2:mionet": {
+    "path": "linear/treino_T2/best.pt",
+    "sha256": "ab9883f6fd548005a310e201909373aae14dd84058eeff7ef814b33039e6e0b4",
+    "evidence": "control_pinn/experimentos_linear_brauer/linear/identificacao_checkpoints.json",
+    "training_plant": "linear",
+    "selected": {
+      "epoch": 900,
+      "train_mse": 0.0013245155399919776,
+      "validation_valid": true,
+      "validation_mse": 0.009752545904330839,
+      "validation_loss": 0.009752545904330839,
+      "validation_cost": 1.4529692725864396,
+      "teacher_cost": 1.408201814711289,
+      "validation_gap": 0.04476745787515063,
+      "elapsed_seconds": 39.601806758961175
+    },
+    "seeds": {
+      "pilot": 86431,
+      "train": 52731,
+      "validation": 69433,
+      "test": 20261123,
+      "network": 10,
+      "pinn": 817,
+      "refinement": 51
+    }
+  },
+  "linear:treino_T10:mionet": {
+    "path": "linear/treino_T10/best.pt",
+    "sha256": "dc7260a2d902f3e7dbdb5577fe85ae902486bc28ff2250f3c9078561531550dd",
+    "evidence": "control_pinn/experimentos_linear_brauer/linear/identificacao_checkpoints.json",
+    "training_plant": "linear",
+    "selected": {
+      "epoch": 65,
+      "train_mse": 0.07303443603716103,
+      "validation_mse": 0.03187138044785002,
+      "validation_loss": 0.03187138044785002,
+      "validation_cost": 8.880169276342258,
+      "teacher_cost": 1.0828465848394617,
+      "validation_gap": 7.797322691502797,
+      "elapsed_seconds": 10.754989412031136
+    },
+    "seeds": {
+      "pilot": 86431,
+      "train": 52731,
+      "validation": 69433,
+      "test": 20261123,
+      "network": 10,
+      "pinn": 817,
+      "refinement": 51
+    }
+  },
+  "linear:treino_T10/refined:mionet": {
+    "path": "linear/treino_T10/refined/best.pt",
+    "sha256": "a1f046176cf769823135cb2474f5954cf765d773835a4a070e787d787728ff7d",
+    "evidence": "control_pinn/experimentos_linear_brauer/linear/identificacao_checkpoints.json",
+    "training_plant": "linear",
+    "selected": {
+      "epoch": 15,
+      "objective": 2.4030844646743676,
+      "middle_start": 189,
+      "validation_mse": 0.030928210556064012,
+      "validation_loss": 0.030928210556064012,
+      "validation_cost": 7.722920156536768,
+      "teacher_cost": 1.0828465848394617,
+      "validation_gap": 6.640073571697306,
+      "elapsed_seconds": 1.6288577870000154
+    },
+    "seeds": {
+      "pilot": 86431,
+      "train": 52731,
+      "validation": 69433,
+      "test": 20261123,
+      "network": 10,
+      "pinn": 817,
+      "refinement": 51
+    }
+  },
+  "linear:mionet": {
+    "path": "linear/treino_T2/best.pt",
+    "sha256": "ab9883f6fd548005a310e201909373aae14dd84058eeff7ef814b33039e6e0b4",
+    "evidence": "control_pinn/experimentos_linear_brauer/linear/identificacao_checkpoints.json",
+    "training_plant": "linear"
+  },
+  "linear:caso_1:ocp-pinn": {
+    "path": "linear/dados/caso_1_OCP-PINN.pt",
+    "sha256": "c944cc05a0906d9be759f50002c38b2d487f949903b072976c43e3ccecd424bf",
+    "metadata": "linear/dados/caso_1_OCP-PINN.caso.json",
+    "evidence": "control_pinn/experimentos_linear_brauer/linear/dados/caso_1_OCP-PINN.json",
+    "training_plant": "linear"
+  },
+  "linear:caso_2:ocp-pinn": {
+    "path": "linear/dados/caso_2_OCP-PINN.pt",
+    "sha256": "6811765a8e915dd2574db7c3addae4b47ac22303eb5a852ef29a51a883bf2a69",
+    "metadata": "linear/dados/caso_2_OCP-PINN.caso.json",
+    "evidence": "control_pinn/experimentos_linear_brauer/linear/dados/caso_2_OCP-PINN.json",
+    "training_plant": "linear"
+  },
+  "linear:caso_3:ocp-pinn": {
+    "path": "linear/dados/caso_3_OCP-PINN.pt",
+    "sha256": "f3df3f2e76ec306b671bc1b56ded6b3ed16ea3d8fa2d487b1d4aa614692d1b85",
+    "metadata": "linear/dados/caso_3_OCP-PINN.caso.json",
+    "evidence": "control_pinn/experimentos_linear_brauer/linear/dados/caso_3_OCP-PINN.json",
+    "training_plant": "linear"
+  },
+  "linear:caso_4:ocp-pinn": {
+    "path": "linear/dados/caso_4_OCP-PINN.pt",
+    "sha256": "0e69a02bc6f02667bc7314b5c9df2a7259bce1f8cf178b5a9f417eeafb0d92af",
+    "metadata": "linear/dados/caso_4_OCP-PINN.caso.json",
+    "evidence": "control_pinn/experimentos_linear_brauer/linear/dados/caso_4_OCP-PINN.json",
+    "training_plant": "linear"
+  },
+  "brauer:treino_T2:mionet": {
+    "path": "brauer/treino_T2/best.pt",
+    "sha256": "1fb1b548aebb5b7ee305c262c8ce9d86fe61ac6ae02f1129c2e7a5eae6619e95",
+    "evidence": "control_pinn/experimentos_linear_brauer/brauer/identificacao_checkpoints.json",
+    "training_plant": "brauer",
+    "selected": {
+      "epoch": 630,
+      "train_mse": 0.0023258204967801913,
+      "validation_valid": true,
+      "validation_mse": 0.00779070156893524,
+      "validation_loss": 0.00779070156893524,
+      "validation_cost": 1.4641949513422443,
+      "teacher_cost": 1.4079401518524446,
+      "validation_gap": 0.05625479948979979,
+      "elapsed_seconds": 28.63476891099708
+    },
+    "seeds": {
+      "pilot": 86431,
+      "train": 52731,
+      "validation": 69433,
+      "test": 20261123,
+      "network": 10,
+      "pinn": 817,
+      "refinement": 51
+    }
+  },
+  "brauer:treino_T10:mionet": {
+    "path": "brauer/treino_T10/best.pt",
+    "sha256": "43b726ff45862a88834cc67687d5df3173bd441d9eae9a79ffef3f25528f2273",
+    "evidence": "control_pinn/experimentos_linear_brauer/brauer/identificacao_checkpoints.json",
+    "training_plant": "brauer",
+    "selected": {
+      "epoch": 65,
+      "train_mse": 0.07261707451225184,
+      "validation_valid": true,
+      "validation_mse": 0.03250650943221668,
+      "validation_loss": 0.03250650943221668,
+      "validation_cost": 8.804626560583653,
+      "teacher_cost": 1.082755902935799,
+      "validation_gap": 7.721870657647855,
+      "elapsed_seconds": 10.71161525696516
+    },
+    "seeds": {
+      "pilot": 86431,
+      "train": 52731,
+      "validation": 69433,
+      "test": 20261123,
+      "network": 10,
+      "pinn": 817,
+      "refinement": 51
+    }
+  },
+  "brauer:treino_T10/refined:mionet": {
+    "path": "brauer/treino_T10/refined/best.pt",
+    "sha256": "46aa290daa938d2fac1f3341581d92f2bef2ca4bd7f3e6d5d5501711214a3b65",
+    "evidence": "control_pinn/experimentos_linear_brauer/brauer/identificacao_checkpoints.json",
+    "training_plant": "brauer",
+    "selected": {
+      "epoch": 10,
+      "objective": 2.4012202090544363,
+      "middle_start": 361,
+      "skipped_updates": 0,
+      "validation_valid": true,
+      "validation_mse": 0.029901457078125408,
+      "validation_loss": 0.029901457078125408,
+      "validation_cost": 7.419943210159639,
+      "teacher_cost": 1.082755902935799,
+      "validation_gap": 6.337187307223839,
+      "elapsed_seconds": 1.4116975030046888
+    },
+    "seeds": {
+      "pilot": 86431,
+      "train": 52731,
+      "validation": 69433,
+      "test": 20261123,
+      "network": 10,
+      "pinn": 817,
+      "refinement": 51
+    }
+  },
+  "brauer:mionet": {
+    "path": "brauer/treino_T2/best.pt",
+    "sha256": "1fb1b548aebb5b7ee305c262c8ce9d86fe61ac6ae02f1129c2e7a5eae6619e95",
+    "evidence": "control_pinn/experimentos_linear_brauer/brauer/identificacao_checkpoints.json",
+    "training_plant": "brauer"
+  },
+  "brauer:caso_1:ocp-pinn": {
+    "path": "brauer/dados/caso_1_OCP-PINN.pt",
+    "sha256": "319ce9d03495eb0097f5f00421b0a29c4c9281fc76d188de1a4a23c0cd608762",
+    "metadata": "brauer/dados/caso_1_OCP-PINN.caso.json",
+    "evidence": "control_pinn/experimentos_linear_brauer/brauer/dados/caso_1_OCP-PINN.json",
+    "training_plant": "brauer"
+  },
+  "brauer:caso_2:ocp-pinn": {
+    "path": "brauer/dados/caso_2_OCP-PINN.pt",
+    "sha256": "9a2fd792a383d4796c31ace1bb63b92ba17b7f982eae9d301eb311d5eaffd7a7",
+    "metadata": "brauer/dados/caso_2_OCP-PINN.caso.json",
+    "evidence": "control_pinn/experimentos_linear_brauer/brauer/dados/caso_2_OCP-PINN.json",
+    "training_plant": "brauer"
+  },
+  "brauer:caso_3:ocp-pinn": {
+    "path": "brauer/dados/caso_3_OCP-PINN.pt",
+    "sha256": "f2052552bfdd5c310a551b123435e160c7680f6ed8d997dc356a87a73cf32d61",
+    "metadata": "brauer/dados/caso_3_OCP-PINN.caso.json",
+    "evidence": "control_pinn/experimentos_linear_brauer/brauer/dados/caso_3_OCP-PINN.json",
+    "training_plant": "brauer"
+  },
+  "brauer:caso_4:ocp-pinn": {
+    "path": "brauer/dados/caso_4_OCP-PINN.pt",
+    "sha256": "9bee930ffd4378ba73b39adbdea4363dcc19e4822b3eb12200fc7aa77e71908b",
+    "metadata": "brauer/dados/caso_4_OCP-PINN.caso.json",
+    "evidence": "control_pinn/experimentos_linear_brauer/brauer/dados/caso_4_OCP-PINN.json",
+    "training_plant": "brauer"
+  }
+}

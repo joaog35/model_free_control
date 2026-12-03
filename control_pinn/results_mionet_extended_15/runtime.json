@@ -1,8 +1,0 @@
-{
-  "device": "cuda:1",
-  "dtype": "torch.float64",
-  "gpu": "NVIDIA GeForce RTX 5090",
-  "torch_version": "2.12.1+cu130",
-  "cuda_version": "13.0",
-  "parameters": 156417
-}

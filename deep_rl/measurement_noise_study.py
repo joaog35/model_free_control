@@ -32,8 +32,8 @@ def mseed(system, seed):
     return 71000 + 100 * SYSTEMS.index(system) + seed
 
 
-def sampler(system, seed, sigma):
-    rng = np.random.default_rng(mseed(system, seed))
+def sampler(system, seed, sigma, *, noise_seed=None):
+    rng = np.random.default_rng(mseed(system, seed) if noise_seed is None else noise_seed)
 
     def vdp(x):
         return x + rng.normal(scale=sigma).astype(np.float32)
@@ -45,10 +45,10 @@ def sampler(system, seed, sigma):
     return vdp if system == "vdp" else pendulum
 
 
-def noise_bank(system, stage, noisy, sigma, steps, cases):
+def noise_bank(system, stage, noisy, sigma, steps, cases, *, seed=None, replicates=None):
     root = VAL_SEED if stage == "validation" else TEST_SEED
-    seed = root + SYSTEMS.index(system)
-    reps = (VAL_REPS if stage == "validation" else TEST_REPS) if noisy else 1
+    seed = root + SYSTEMS.index(system) if seed is None else seed
+    reps = (replicates or (VAL_REPS if stage == "validation" else TEST_REPS)) if noisy else 1
     bank = None
     if noisy:
         bank = np.random.default_rng(seed).normal(size=(steps, reps, cases, 2)) * sigma
@@ -80,24 +80,35 @@ def train(system, condition, algorithm, seed, output, device, sigma):
     gamma, noisy = CONDITIONS[condition]
     source = source_config(system, seed, algorithm)
     original = read_json(source / "run.json")
+    fit_condition(path, system, condition, algorithm, seed, device, sigma, original, gamma, noisy,
+                  source=source, inherited=read_json(pend.SOURCE) if system == 'pendulum' else None)
+
+
+def fit_condition(path, system, condition, algorithm, seed, device, sigma, original, gamma, noisy,
+                  *, source=None, inherited=None, noise_settings=None, agent_factory=None):
+    if not np.isfinite(sigma).all() or sigma.shape != (2,) or (sigma < 0).any():
+        raise ValueError('sigma deve conter dois desvios padrão de medição finitos e não negativos')
+    noise_settings = {} if noise_settings is None else noise_settings
     val_seed, reps, bank = noise_bank(
         system, "validation", noisy, sigma,
         round(original["validation_seconds"] / original["metadata"]["dt"]) if system == "vdp"
         else pend.Pendulum(**original["plant"]).steps,
-        len(original["validation"]["points"] if system == "vdp" else original["validation"]))
+        len(original["validation"]["points"] if system == "vdp" else original["validation"]),
+        seed=noise_settings.get('validation_seed'), replicates=noise_settings.get('validation_replicates'))
+    training_seed = noise_settings.get('training_seed', mseed(system, seed))
     metadata = dict(condition=condition, measurement=dict(enabled=noisy, sigma=sigma.tolist(),
-                    training_seed=mseed(system, seed), validation_seed=val_seed,
-                    test_seed=TEST_SEED + SYSTEMS.index(system), validation_replicates=reps,
-                    test_replicates=TEST_REPS if noisy else 1),
-                    baseline=str(source.relative_to(ROOT)), process_noise=False)
-    factory = AGENTS[algorithm]
-    measurement = sampler(system, seed, sigma) if noisy else None
+                    training_seed=training_seed, validation_seed=val_seed,
+                    test_seed=noise_settings.get('test_seed', TEST_SEED + SYSTEMS.index(system)),
+                    validation_replicates=reps,
+                    test_replicates=noise_settings.get('test_replicates', TEST_REPS) if noisy else 1),
+                    baseline=str(source.relative_to(ROOT)) if source else None, process_noise=False)
+    factory = AGENTS[algorithm] if agent_factory is None else agent_factory
+    measurement = sampler(system, seed, sigma, noise_seed=training_seed) if noisy else None
     if system == "pendulum":
         plant = replace(pend.Pendulum(**original["plant"]), gamma=gamma)
         initial = np.tile(np.asarray(original["validation"]), (reps, 1))
         selection = "mean discounted validation cost across fixed measurement replicates"
         metadata.update(validation=original["validation"], selection=selection)
-        inherited = read_json(pend.SOURCE)
         pend.train(path, device, seed, plant, inherited, original["budget"], original["variant"],
                    agent_factory=factory, on_validation=lambda a, x, u: counts(a),
                    observe_state=measurement or pend.observe,

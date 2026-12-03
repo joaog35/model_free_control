@@ -1,6 +1,9 @@
 """Perfis compartilhados, piloto independente e metadados."""
-from plantas import *
-from avaliar import ILLUSTRATIVE, dump, profile, sha
+if __package__:
+    from .plantas import *
+else:
+    from plantas import *
+from experimentos_mionet_ocp_pinns.avaliar import ILLUSTRATIVE, dump, profile, sha
 from operator_config import sample_problem
 import json
 import platform
@@ -13,8 +16,9 @@ SEEDS = dict(pilot=86431, train=52731, validation=69433, test=20261123,
 OUT = ROOT / 'protocolo.json'
 
 
-def sample(seed, index):
-    settings = {**BASE, 'sampling': {**BASE['sampling'], 'seed': seed}}
+def sample(seed, index, config=None):
+    config = BASE if config is None else config
+    settings = {**config, 'sampling': {**config['sampling'], 'seed': seed}}
     p = sample_problem(settings, index)
     return dict(zip(p.initial_mode_numbers, p.initial_modes)), dict(zip(p.reference_mode_numbers, p.reference_modes))
 

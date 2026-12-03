@@ -1,0 +1,28 @@
+{
+  "plant": {
+    "m": 1.0,
+    "l": 1.0,
+    "g": 9.81,
+    "b": 0.1,
+    "u_max": 2.0,
+    "dt": 0.02,
+    "T": 0.2,
+    "q_theta": 1.0,
+    "q_omega": 0.1,
+    "r": 0.01,
+    "gamma": 1.0
+  },
+  "initial": [
+    2.65,
+    -3.5
+  ],
+  "methods": [
+    "td3",
+    "ddpg"
+  ],
+  "weights": {
+    "td3": "results_ddpg_td3:pendulum:10:best:td3",
+    "ddpg": "results_ddpg_td3:pendulum:10:best:ddpg"
+  },
+  "training_config": "pendulum_td3_treino_config.json"
+}

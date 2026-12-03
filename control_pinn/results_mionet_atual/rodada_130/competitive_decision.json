@@ -1,8 +1,0 @@
-{
-  "margin": 0.02,
-  "seed": 10,
-  "cost_A": 2.0271864533424377,
-  "best_B_C": 2.0271864533424377,
-  "A_competitive": true,
-  "extra_state_ablation": true
-}

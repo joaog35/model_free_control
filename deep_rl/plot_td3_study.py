@@ -169,14 +169,23 @@ def seed_summary(rows, seeds):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("reference")
-    parser.add_argument("candidate")
-    parser.add_argument("--also", action="append", default=[])
-    parser.add_argument("--evaluate", action="store_true")
-    parser.add_argument("--output", type=Path, default=OUT / "comparison")
-    args = parser.parse_args()
-    import torch
-    torch.set_num_threads(1)
-    args.output.mkdir(parents=True, exist_ok=True)
-    summarize(args.reference, args.candidate, args.also, args.evaluate, args.output)
+    import sys
+    from pathlib import Path
+
+    if any(arg == "--results" or arg.startswith("--results=") for arg in sys.argv[1:]):
+        sys.path.insert(0, str((Path(__file__).resolve().parent / '../control_pinn').resolve()))
+        from figuras_execucao import main as render_saved
+
+        render_saved()
+    else:
+        parser = argparse.ArgumentParser(description=__doc__)
+        parser.add_argument("reference")
+        parser.add_argument("candidate")
+        parser.add_argument("--also", action="append", default=[])
+        parser.add_argument("--evaluate", action="store_true")
+        parser.add_argument("--output", type=Path, default=OUT / "comparison")
+        args = parser.parse_args()
+        import torch
+        torch.set_num_threads(1)
+        args.output.mkdir(parents=True, exist_ok=True)
+        summarize(args.reference, args.candidate, args.also, args.evaluate, args.output)

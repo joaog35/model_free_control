@@ -1,0 +1,14 @@
+{
+  "formats": [
+    "png",
+    "pdf"
+  ],
+  "dpi": 160,
+  "window": {
+    "time": [
+      0.2,
+      0.6
+    ],
+    "position": 0.05
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "plant": {
+    "dt": 0.01,
+    "action_limit": 4.0,
+    "gamma": 1.0,
+    "mu": 1.0,
+    "T": 0.2
+  },
+  "initial": [
+    1.0,
+    0.0
+  ],
+  "methods": [
+    "td3",
+    "ddpg"
+  ],
+  "weights": {
+    "td3": "results_ddpg_td3:vdp:10:best:td3",
+    "ddpg": "results_ddpg_td3:vdp:10:best:ddpg"
+  },
+  "training_config": "vanderpol_td3_treino_config.json"
+}

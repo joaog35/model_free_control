@@ -1,6 +1,10 @@
 """Treino supervisionado e refinamento com os professores próprios de cada planta."""
-from protocolo import BASE, ROOT, SEEDS, Plant, DifferentiablePlant, Benchmark, problem
-from protocolo import pilot, training_profiles, check_disjoint, test_profiles, dump, sha
+if __package__:
+    from .protocolo import BASE, ROOT, SEEDS, Plant, DifferentiablePlant, Benchmark, problem, ProblemConfig, record, sample
+    from .protocolo import pilot, check_disjoint, test_profiles, dump, sha
+else:
+    from protocolo import BASE, ROOT, SEEDS, Plant, DifferentiablePlant, Benchmark, problem, ProblemConfig, record, sample
+    from protocolo import pilot, check_disjoint, test_profiles, dump, sha
 from dataclasses import asdict
 from pathlib import Path
 from time import perf_counter
@@ -36,8 +40,9 @@ def model_config(protocol, material, horizon):
 
 def setup(config, device='auto'):
     target, dtype = runtime(config['training'], device)
-    from plantas import ProblemConfig
-    model = Plant(ProblemConfig(**config['problem']), config['dynamics']['material'])
+    dynamics = config['dynamics']
+    options = {key: dynamics[key] for key in ('brauer_coefficients',) if key in dynamics}
+    model = Plant(ProblemConfig(**config['problem']), dynamics['material'], **options)
     net = SupervisedMIONet(config, model).to(device=target, dtype=dtype)
     plant = DifferentiablePlant(model).to(device=target, dtype=dtype)
     return net, plant, model
@@ -59,7 +64,11 @@ def dataset(root, config, model, protocol):
             if str(cached['signature']) != signature:
                 raise ValueError(f'Dataset incompatível em {path}')
             return dict(cached)
-    rows = training_profiles(model, protocol, model.config.T)
+    rows = {
+        split: [record(model, split, f'{split}_{i:03}', *sample(config.get('seeds', SEEDS)[split], i, config))
+                for i in range(config['dataset'][f'{split}_cases'])]
+        for split in ('train', 'validation')
+    }
     check_disjoint(protocol['pilot_profiles'], *rows.values(), test_profiles(model))
     dump(root/'perfis_treino_validacao.json', rows)
     arrays = {'signature': np.asarray(signature), 'times': model.t}
@@ -87,8 +96,7 @@ def dataset(root, config, model, protocol):
 
 
 def model_reluctivity(model, field):
-    from plantas import reluctivity
-    return reluctivity(field, model.material)
+    return model.constitutive_reluctivity(field)
 
 
 def validate_or_record(net, plant, sample, scale):
@@ -114,7 +122,7 @@ def record_training(root, net, config, history, best, row, signature, **source):
     print(json.dumps(row), flush=True)
 
 
-def supervised(root, config, protocol, target):
+def supervised(root, config, protocol, target, initial_checkpoint=None):
     settings = config['training']
     torch.manual_seed(settings['seed'])
     net, plant, model = setup(config, target)
@@ -122,7 +130,18 @@ def supervised(root, config, protocol, target):
     signature = str(arrays['signature'])
     train_z, train_r, train_u, _ = split_tensors(net, arrays, 'train')
     val = split_tensors(net, arrays, 'validation')
-    net.fit_normalization(train_z[:, :-1], train_r[:, 0], config['normalization'])
+    if initial_checkpoint is None:
+        net.fit_normalization(train_z[:, :-1], train_r[:, 0], config['normalization'])
+    else:
+        old, _, trained, _ = load_model(initial_checkpoint, target)
+        if (old.positions.shape != net.positions.shape or
+                not torch.equal(old.positions, net.positions) or
+                not torch.equal(old.state_sensors, net.state_sensors) or
+                not torch.equal(old.reference_sensors, net.reference_sensors) or
+                trained.config.potential_scale != model.config.potential_scale or
+                trained.config.current_density_scale != model.config.current_density_scale):
+            raise ValueError('Malha, sensores ou escalas incompatíveis com o ajuste da MIONet')
+        net.load_state_dict(dict(old.state_dict(), times=net.times), strict=True)
     dump(root/'sensores_normalizadores.json', {key: getattr(net, key).detach().cpu().tolist()
          for key in ('state_sensors', 'reference_sensors', 'state_mean', 'state_scale',
                      'reference_mean', 'reference_scale', 'positions', 'times')})
@@ -131,11 +150,13 @@ def supervised(root, config, protocol, target):
         optimizer, settings['epochs'], eta_min=settings['min_learning_rate'])
     count = len(net.times)
     time_count = min(count, settings.get('snapshots_per_case_epoch', count))
-    edge = settings.get('edge_snapshots', 0)
+    edge = min(settings.get('edge_snapshots', 0), time_count // 2)
     all_steps = torch.arange(count, device=net.bias.device)
     case_batch = settings['cases_per_batch']
     time_batch = settings['supervised_batch_size']//case_batch
     scale = config['loss']['control_scale']
+    if settings['epochs'] < 1 or time_batch < 1 or not np.isfinite(scale) or scale <= 0:
+        raise ValueError('Exigidos epochs positivo, lote por caso não vazio e control_scale positivo')
     best, history = None, []
     started = perf_counter()
     for epoch in range(1, settings['epochs']+1):
@@ -145,7 +166,7 @@ def supervised(root, config, protocol, target):
             time_order = torch.randperm(count, device=net.bias.device)
             if time_count < count:
                 interior = time_order[(time_order >= edge) & (time_order < count-edge)]
-                time_order = torch.cat((all_steps[:edge], interior[:time_count-2*edge], all_steps[-edge:]))
+                time_order = torch.cat((all_steps[:edge], interior[:time_count-2*edge], all_steps[count-edge:]))
                 time_order = time_order[torch.randperm(time_count, device=net.bias.device)]
             for times in time_order.split(time_batch):
                 z = train_z[indices[:, None], times]
@@ -261,4 +282,19 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    import sys
+    from pathlib import Path
+
+    if "--mode" in sys.argv[1:] or any(
+            arg.startswith("--mode" + "=") for arg in sys.argv[1:]):
+        import argparse
+
+        here = Path(__file__).resolve().parent
+        sys.path[:0] = [str((here / path).resolve()) for path in ['..']]
+        import avaliacao_fem as backend
+        from execucao import run
+
+        run(argparse.ArgumentParser(description=__doc__), backend, 'diffusion_ocp_mionet',
+                ('mionet', 'ocp-pinn', 'ipopt', 'uncontrolled'), here / 'brauer.json', here / 'pesos.json', sys.argv[1:])
+    else:
+        main()

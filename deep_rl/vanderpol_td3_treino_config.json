@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "dt": 0.01,
+    "mu": 1.0,
+    "seed": 10,
+    "exploration": "ou",
+    "action_limit": 4.0,
+    "gamma": 1.0,
+    "steps_per_episode": 30,
+    "episodes": 1,
+    "horizon": "infinite",
+    "random_steps": 6,
+    "learning_starts": 8,
+    "ou_sigma": 0.5,
+    "ou_theta": 0.15,
+    "exploration_noise": 0.1,
+    "near_fraction": 0.0,
+    "exploration_end": 1.0,
+    "reward_scale": 1.0
+  },
+  "config": {
+    "gamma": 1.0,
+    "tau": 0.001,
+    "actor_lr": 3e-05,
+    "critic_lr": 0.001,
+    "critic_weight_decay": 0.0,
+    "batch_size": 8,
+    "replay_capacity": 1000000,
+    "policy_noise": 0.0,
+    "noise_clip": 0.5,
+    "policy_delay": 2,
+    "origin_radius": 0.0,
+    "noise_radius": 0.0,
+    "fixed_actor_bn": true,
+    "centered_actor": true,
+    "odd_actor": false,
+    "fixed_critic_scales": true
+  },
+  "budget": 30,
+  "base": "fixed",
+  "variant": "slow",
+  "validation_interval": 30,
+  "validation_seconds": 0.2,
+  "validation": [
+    [
+      1.0,
+      0.0
+    ]
+  ]
+}

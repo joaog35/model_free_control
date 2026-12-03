@@ -13,3 +13,6 @@ venv/
 
 # Temporary files
 *.tmp
+# Execuções locais
+/runs/
+*.egg-info/

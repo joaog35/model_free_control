@@ -4,7 +4,6 @@ Execute da raiz: python std_rl/section3_lqr.py
 A configuração segue os argumentos nomeados dos orquestradores em std_rl.
 """
 import argparse
-import json
 from pathlib import Path
 
 import matplotlib
@@ -43,15 +42,17 @@ def evaluate(A, B, Q, R, K):
 
 
 def run_experiment(N=400, max_iter=20, beta=1e6, tolerance=1e-3,
-                   gamma=1., noise_std=.2, seed=123, dt=.1, T=15.):
-    Q, R = 2 * np.eye(2), np.eye(1)
-    plant = linearized_vdp_lqr(dt=dt, mu=1., Q=Q, R=R)
+                   gamma=1., noise_std=.2, seed=123, dt=.1, T=15., mu=1.,
+                   Q=None, R=None, initial_gain=None, initial=None):
+    Q = 2 * np.eye(2) if Q is None else np.asarray(Q, dtype=float)
+    R = np.eye(1) if R is None else np.asarray(R, dtype=float)
+    if min(N, max_iter, round(T / dt)) < 1 or beta <= 0 or not 0 < gamma <= 1:
+        raise ValueError('Número de amostras, iterações, horizonte, beta ou desconto inválido')
+    plant = linearized_vdp_lqr(dt=dt, mu=mu, Q=Q, R=R)
     A, B, Kstar = plant['Ad'], plant['Bd'], plant['K_lqr']
-    np.testing.assert_allclose(plant['Ac'], [[0, 1], [-1, 1]])
-    np.testing.assert_allclose(Kstar, [[-.48257, -2.83842]], atol=5e-6)
     rng = np.random.default_rng(seed)
-    K = np.array([[0., -1.5]])
-    x0 = np.array([1., 0.])
+    K = np.asarray([[0., -1.5]] if initial_gain is None else initial_gain, dtype=float).reshape(1, 2)
+    x0 = np.asarray([1., 0.] if initial is None else initial, dtype=float).reshape(2)
     x = x0.copy()
     theta = np.zeros((6, 1))
     gains, evaluations, batches = [K.copy()], [evaluate(A, B, Q, R, K)], []
@@ -94,7 +95,8 @@ def run_experiment(N=400, max_iter=20, beta=1e6, tolerance=1e-3,
         responses.append((np.vstack([s, sn[-1]]), u))
     summary = {'config': dict(N=N, max_iter=max_iter, beta=beta, tolerance=tolerance,
                               gamma=gamma, noise_std=noise_std, seed=seed, dt=dt, T=T,
-                              mu=1., Q=Q.tolist(), R=R.tolist(), forgetting_factor=1.),
+                              mu=mu, Q=Q.tolist(), R=R.tolist(), forgetting_factor=1.,
+                              initial_gain=gains[0].tolist(), initial=x0.tolist()),
                'A': A.tolist(), 'B': B.tolist(), 'K_star': Kstar.tolist(),
                'reference': evaluate(A, B, Q, R, Kstar), 'gains': np.array(gains).tolist(),
                'evaluations': evaluations, 'batches': batches, 'diagnostics': diagnostics,
@@ -157,14 +159,23 @@ def plot_results(result, responses, output):
 
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output-dir', type=Path, default=Path(__file__).resolve().parent / 'results_section3')
-    args = parser.parse_args()
-    args.output_dir.mkdir(parents=True, exist_ok=True)
-    result, responses, psi, psi_zero = run_experiment()
-    result['figures'] = plot_results(result, responses, args.output_dir)
-    np.savez(args.output_dir / 'dados.npz', gains=result['gains'], Psi_exploration=psi,
-             Psi_zero=psi_zero, states=np.array([r[0] for r in responses]),
-             controls=np.array([r[1] for r in responses]))
-    (args.output_dir / 'resumo.json').write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n')
-    print(json.dumps(result, indent=2, ensure_ascii=False))
+    import sys
+
+    here = Path(__file__).resolve().parent
+    sys.path.insert(0, str(here.parent / 'control_pinn'))
+    import ajuste_lqr
+    from execucao import compare, run
+
+    argv = sys.argv[1:]
+    cli = argparse.ArgumentParser(description=__doc__)
+    preset = here / 'rls.json'
+    catalog = here / 'pesos.json'
+    methods = ('rls', 'riccati')
+    if any(arg == '--results' or arg.startswith('--results=') for arg in argv):
+        from figuras_execucao import main as render_saved
+
+        render_saved(argv)
+    elif '--compare' in argv:
+        compare(cli, ajuste_lqr, 'lqr', methods, preset, catalog, argv)
+    else:
+        run(cli, ajuste_lqr, 'lqr', methods, preset, catalog, argv)

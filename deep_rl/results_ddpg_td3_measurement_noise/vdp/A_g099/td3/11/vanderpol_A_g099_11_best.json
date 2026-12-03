@@ -1,0 +1,36 @@
+{
+  "plant": {
+    "dt": 0.01,
+    "action_limit": 4.0,
+    "gamma": 0.99,
+    "mu": 1.0,
+    "T": 80.0
+  },
+  "initial": [
+    -0.8280103975542268,
+    -1.1823360008383332
+  ],
+  "methods": [
+    "td3",
+    "ddpg"
+  ],
+  "weights": {
+    "td3": "results_ddpg_td3_measurement_noise:vdp/A_g099:11:best:td3",
+    "ddpg": "results_ddpg_td3_measurement_noise:vdp/A_g099:11:best:ddpg"
+  },
+  "measurement": {
+    "sigma": [
+      0,
+      0
+    ],
+    "seed": 91021,
+    "cases": 38,
+    "replicates": 1
+  },
+  "cases": "../../evaluation/protocol.json",
+  "training_config": {
+    "td3": "run.json",
+    "ddpg": "../../ddpg/11/run.json"
+  },
+  "variant": "A_g099"
+}

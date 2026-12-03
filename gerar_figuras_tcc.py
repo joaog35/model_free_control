@@ -164,4 +164,13 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    from pathlib import Path
+
+    if any(arg == "--results" or arg.startswith("--results=") for arg in sys.argv[1:]):
+        sys.path.insert(0, str((Path(__file__).resolve().parent / 'control_pinn').resolve()))
+        from figuras_execucao import main as render_saved
+
+        render_saved()
+    else:
+        main()

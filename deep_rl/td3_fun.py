@@ -290,6 +290,28 @@ class DeterministicAgent(AgenteDDPG):
             "target_q_mean": float(target_q.mean().item()),
         }
 
+    def load_initial_weights(self, path: str | Path) -> None:
+        """Initialize online and target networks with fresh training state."""
+        saved = torch.load(path, map_location='cpu', weights_only=True)
+        if saved.get('algorithm', '').upper() != self.algorithm:
+            raise ValueError(f'O checkpoint de ajuste deve pertencer a {self.algorithm}')
+        for name in ('centered_actor', 'odd_actor', 'origin_radius'):
+            if saved['config'].get(name, False) != getattr(self.config, name):
+                raise ValueError(f'Checkpoint incompatível com a configuração do ator: {name}')
+        networks = {
+            'ator': self.actor, 'ator_alvo': self.actor_target,
+            'critico': self.critic1, 'critico_alvo': self.critic1_target,
+        }
+        if self.twin_critics:
+            networks.update(critic2=self.critic2, critic2_target=self.critic2_target)
+        if not networks.keys() <= saved.keys():
+            raise ValueError('O ajuste requer os atores e críticos, online e alvo')
+        for key in ('centro_acao', 'escala_acao'):
+            if not torch.equal(saved['ator'][key], self.actor.state_dict()[key].cpu()):
+                raise ValueError('Limites de ação incompatíveis com o checkpoint de ajuste')
+        for key, model in networks.items():
+            model.load_state_dict(saved[key], strict=True)
+
     def save(
         self, path: str | Path, metadata: Optional[dict] = None
     ) -> None:

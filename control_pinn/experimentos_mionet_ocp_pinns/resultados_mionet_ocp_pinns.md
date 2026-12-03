@@ -270,7 +270,6 @@ Execute em control_pinn com NumPy, SciPy, PyTorch, CasADi/IPOPT e Matplotlib.
 ```bash
 python experimentos_mionet_ocp_pinns/avaliar.py --parte ipopt
 python experimentos_mionet_ocp_pinns/avaliar.py --parte pinn --pinn-device cuda:0
-python experimentos_mionet_ocp_pinns/ablacao.py
 python experimentos_mionet_ocp_pinns/relatorio.py
 ```
 

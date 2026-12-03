@@ -60,7 +60,9 @@ class NonlinearMagneticModel(LinearMagneticModel):
 def solve_nonlinear_ipopt(model, initial, start=0, initial_controls=None):
     """Original absolute clock/terminal T; suffix discounts relative to start."""
     if model.beta == 0:
-        return solve_magnetic_ipopt(model.config, initial, initial_controls, start)
+        original = LinearMagneticModel(model.config)
+        if np.array_equal(model.reference_states, original.reference_states):
+            return solve_magnetic_ipopt(model.config, initial, initial_controls, start)
     import casadi as ca
     c = model.config
     if not isinstance(start, (int, np.integer)) or not 0 <= start < c.n_steps:

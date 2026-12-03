@@ -1,0 +1,203 @@
+{
+  "problem": {
+    "length": 0.1,
+    "n_elements": 24,
+    "relative_permeability": 1989.4367886486916,
+    "conductivity": 6000000.0,
+    "potential_scale": 0.022,
+    "magnetic_field_scale": 1.0999999999999999,
+    "current_density_scale": 100000.0,
+    "T": 2,
+    "dt": 0.02,
+    "gamma": 1.0,
+    "cost_convention": "sum",
+    "q_potential": 0.0,
+    "q_field": 1.0,
+    "r": 0.01,
+    "terminal_weight": 0.03,
+    "action_limit": null,
+    "initial_modes": [
+      1.0,
+      0.25
+    ],
+    "initial_mode_numbers": [
+      1,
+      2
+    ],
+    "reference_modes": [
+      0.5,
+      0.15
+    ],
+    "reference_mode_numbers": [
+      1,
+      2
+    ],
+    "reference_frequencies": [],
+    "reference_phases": [],
+    "forcing_amplitude": 0.02,
+    "forcing_mode": 1,
+    "forcing_frequency": 0.0,
+    "include_remaining_time": false,
+    "seed": 10,
+    "ipopt_tol": 1e-09,
+    "ipopt_max_iter": 1000,
+    "ipopt_print_level": 0
+  },
+  "sampling": {
+    "seed": 52731,
+    "initial_terms": [
+      {
+        "spatial_modes": [
+          1
+        ],
+        "amplitude": [
+          -1.0,
+          1.0
+        ],
+        "probability": 1.0
+      },
+      {
+        "spatial_modes": [
+          2
+        ],
+        "amplitude": [
+          -0.4,
+          0.4
+        ],
+        "probability": 1.0
+      },
+      {
+        "spatial_modes": [
+          3,
+          4
+        ],
+        "amplitude": [
+          -0.2,
+          0.2
+        ],
+        "probability": 0.8
+      },
+      {
+        "spatial_modes": [
+          5
+        ],
+        "amplitude": [
+          -0.1,
+          0.1
+        ],
+        "probability": 0.5
+      }
+    ],
+    "reference_terms": [
+      {
+        "spatial_modes": [
+          1
+        ],
+        "amplitude": [
+          -0.6,
+          0.6
+        ]
+      },
+      {
+        "spatial_modes": [
+          2
+        ],
+        "amplitude": [
+          -0.2,
+          0.2
+        ]
+      },
+      {
+        "spatial_modes": [
+          3,
+          4
+        ],
+        "amplitude": [
+          -0.1,
+          0.1
+        ],
+        "probability": 0.8
+      }
+    ]
+  },
+  "dataset": {
+    "train_cases": 2,
+    "validation_cases": 2
+  },
+  "training": {
+    "device": "auto",
+    "dtype": "float64",
+    "cpu_threads": 1,
+    "seed": 10,
+    "pretrain_learning_rate": 0.001,
+    "min_learning_rate": 1e-06,
+    "supervised_batch_size": 256,
+    "validate_every": 1,
+    "epochs": 1,
+    "cases_per_batch": 2
+  },
+  "dagger": {
+    "rounds": 0,
+    "pretrain_epochs": 50,
+    "rollout_epochs": 50
+  },
+  "dynamics": {
+    "material": "brauer"
+  },
+  "model": {
+    "latent_dim": 128,
+    "branch_hidden": [
+      128,
+      128,
+      128
+    ],
+    "trunk_hidden": [
+      128,
+      128,
+      128
+    ],
+    "activation": "tanh",
+    "fourier_features": {
+      "enabled": false,
+      "include_coordinates": true,
+      "spatial_modes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "temporal_frequencies_hz": [
+        0.25,
+        0.5,
+        1,
+        2,
+        4,
+        8,
+        16,
+        32
+      ]
+    }
+  },
+  "sensors": {
+    "state_points": null,
+    "reference_points": 33
+  },
+  "normalization": {
+    "enabled": true,
+    "floor": 1e-06
+  },
+  "loss": {
+    "control_scale": 1.0
+  },
+  "seeds": {
+    "pilot": 86431,
+    "train": 52731,
+    "validation": 69433,
+    "test": 20261123,
+    "network": 10,
+    "pinn": 817,
+    "refinement": 51
+  }
+}

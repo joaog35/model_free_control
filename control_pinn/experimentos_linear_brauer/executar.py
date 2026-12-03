@@ -210,4 +210,20 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    import sys
+    from pathlib import Path
+
+    selectors = ('--compare', '--config', '--output-dir', '--case')
+    if any(arg.split('=', 1)[0] in selectors or arg.split('=', 1)[0].endswith('-weights')
+           for arg in sys.argv[1:]):
+        import argparse
+
+        here = Path(__file__).resolve().parent
+        sys.path[:0] = [str((here / path).resolve()) for path in ['..']]
+        import avaliacao_fem as backend
+        from execucao import compare
+
+        compare(argparse.ArgumentParser(description=__doc__), backend, 'diffusion_ocp_mionet',
+                ('mionet', 'ocp-pinn', 'ipopt', 'uncontrolled'), here / 'brauer.json', here / 'pesos.json', sys.argv[1:])
+    else:
+        main()

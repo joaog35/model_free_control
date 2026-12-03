@@ -32,17 +32,17 @@ def save(fig, folder, name):
 def illustration(data, folder):
     x, t = data['x_nodes'], data['t']
     fig, axes = plt.subplots(1, 3, figsize=(12, 3.4), layout='constrained')
-    for key, label in [('z0', r'$z_0$'), ('r', r'$r$')]:
+    for key, label in [('z0', r'Initial condition $z_0$'), ('r', r'Reference $r$')]:
         axes[0].plot(x, np.r_[0, data[key], 0], label=label)
-    axes[0].set(xlabel='x [m]', ylabel='Potencial normalizado')
+    axes[0].set(xlabel='Position [m]', ylabel='Normalized potential')
     axes[0].legend()
     axes[1].stairs(data['B_ref'], x, baseline=None, color='0.15')
-    axes[1].set(xlabel='x [m]', ylabel=r'$B_{ref}$ [T]')
+    axes[1].set(xlabel='Position [m]', ylabel=r'Reference magnetic field $B_{ref}$ [T]')
     for m in METHODS:
         key = f'{m}_magnetic_field'
         if key in data:
             axes[2].stairs(data[key][-1], x, baseline=None, label=m, color=COLORS[m])
-    axes[2].set(xlabel='x [m]', ylabel=r'$B_y(x,T)$ [T]')
+    axes[2].set(xlabel='Position [m]', ylabel=r'Final magnetic field $B_y(x,T)$ [T]')
     axes[2].legend(fontsize=8)
     for ax in axes:
         ax.set_xlim(x[0], x[-1])
@@ -53,7 +53,7 @@ def illustration(data, folder):
         key = f'{m}_cumulative_cost'
         if key in data:
             ax.step(t, data[key], where='post', label=m, color=COLORS[m])
-    ax.set(xlim=(0, t[-1]), xlabel='t [s]', ylabel='Custo acumulado J')
+    ax.set(xlim=(0, t[-1]), xlabel='Time [s]', ylabel='Cumulative cost J')
     ax.legend()
     ax.grid(alpha=.2)
     save(fig, folder, 'custo_acumulado')
@@ -63,8 +63,8 @@ def illustration(data, folder):
 
 def trajectory_maps(data, folder):
     x, t = data['x_nodes'], data['t']
-    for key, label, name in [('magnetic_field', r'$B_y$ [T]', 'campo'),
-                             ('U', r'$u$ [$10^5$ A/m²]', 'controle')]:
+    for key, label, name in [('magnetic_field', r'Magnetic field $B_y$ [T]', 'campo'),
+                             ('U', r'Control $u$ [$10^5$ A/m²]', 'controle')]:
         fields = {m: data[f'{m}_{key}'] for m in METHODS if f'{m}_{key}' in data}
         scale = max((np.abs(values).max() for values in fields.values()), default=0) or 1
         norm = TwoSlopeNorm(vmin=-scale, vcenter=0, vmax=scale)
@@ -75,24 +75,24 @@ def trajectory_maps(data, folder):
                 ax.pcolormesh(x, t, fields[m][:len(t)-1],
                               cmap='RdBu_r', norm=norm, shading='flat')
             else:
-                ax.text(.5, .5, 'Trajetória inválida', ha='center', transform=ax.transAxes)
-            ax.set(title=m, xlabel='x [m]', xlim=(x[0], x[-1]), ylim=(t[0], t[-1]))
+                ax.text(.5, .5, 'Invalid trajectory', ha='center', transform=ax.transAxes)
+            ax.set(title=m, xlabel='Position [m]', xlim=(x[0], x[-1]), ylim=(t[0], t[-1]))
             ax.tick_params(labelbottom=True)
-        axes[0, 0].set_ylabel('t [s]')
+        axes[0, 0].set_ylabel('Time [s]')
         fig.colorbar(plt.cm.ScalarMappable(norm=norm, cmap='RdBu_r'), ax=axes[0], label=label)
 
         errors = {m: np.abs(fields[m][:len(t)-1] - fields['IPOPT'][:len(t)-1])
                   for m in MODELS if m in fields and 'IPOPT' in fields}
-        error_title = 'Erro absoluto'
-        error_label = f'Erro absoluto de {label}'
+        error_title = 'Absolute error'
+        error_label = r'Absolute error in $B_y$ [T]'
         if key == 'U':
-            error_title = 'Erro percentual absoluto'
-            error_label = 'Erro percentual absoluto [%]'
+            error_title = 'Absolute percentage error'
+            error_label = 'Absolute percentage error [%]'
             if errors:
                 reference = np.ma.masked_equal(np.abs(fields['IPOPT'][:len(t)-1]), 0)
                 errors = {m: 100 * error / reference for m, error in errors.items()}
         axes[1, 0].set_axis_off()
-        axes[1, 0].text(.5, .5, f'{error_title}\nem relação ao IPOPT',
+        axes[1, 0].text(.5, .5, f'{error_title}\nrelative to IPOPT',
                         ha='center', va='center', transform=axes[1, 0].transAxes)
         max_error = max((np.ma.asarray(error).compressed().max(initial=0)
                          for error in errors.values()), default=0)
@@ -100,13 +100,13 @@ def trajectory_maps(data, folder):
         if key == 'U':
             error_norm = SymLogNorm(linthresh=1, vmin=0, vmax=max_error or 1)
         for m, ax in zip(MODELS, axes[1, 1:]):
-            ax.set_xlabel('x [m]')
+            ax.set_xlabel('Position [m]')
             if m in errors:
                 plot = ax.pcolormesh(x, t, errors[m], cmap='magma',
                                      norm=error_norm, shading='flat')
             else:
-                ax.text(.5, .5, 'Erro indisponível', ha='center', transform=ax.transAxes)
-        axes[1, 1].set_ylabel('t [s]')
+                ax.text(.5, .5, 'Error unavailable', ha='center', transform=ax.transAxes)
+        axes[1, 1].set_ylabel('Time [s]')
         axes[1, 1].tick_params(labelleft=True)
         if errors:
             fig.colorbar(plot, ax=axes[1], label=error_label,
@@ -133,24 +133,29 @@ def distribution(rows, folder):
                 ecdf.step(np.r_[xmin, gaps, xmax], np.r_[0, np.arange(1, len(gaps)+1)/n, len(gaps)/n],
                           where='post', color=COLORS[m])
             failed = sum(not r['valid'] and r['denominator_valid'] for r in selected)
-            ecdf.plot([], [], color=COLORS[m], label=f'{m} · {failed}/{n} falhas')
-        ecdf.set(title=GROUPS[group], ylim=(0, 1.03), ylabel='Fração acumulada' if col == 0 else '',
-                 xlabel='Gap de custo [%]', xlim=(xmin, xmax), xscale='symlog')
+            ecdf.plot([], [], color=COLORS[m], label=f'{m} · {failed}/{n} failures')
+        title = {'ID': 'In-distribution (ID)', 'amplitude': 'Amplitude extrapolation',
+                 'frequencia': 'Frequency extrapolation'}[group]
+        ecdf.set(title=title, ylim=(0, 1.03), ylabel='Cumulative fraction' if col == 0 else '',
+                 xlabel='Relative cost difference\nrelative to IPOPT [%]',
+                 xlim=(xmin, xmax), xscale='symlog')
         ecdf.legend(loc='lower right', fontsize=8)
         ecdf.axvline(10, color='0.45', linestyle=':', linewidth=1)
         ecdf.grid(axis='x', alpha=.2)
     save(fig, folder, 'distribuicao')
 
 
-def grid(rows, folder, output, a_limit, c_limit):
+def grid(rows, folder, output, a_limit, c_limit, *, cmap=None):
     a = np.array(sorted({r['A'] for r in rows}))
     c = np.array(sorted({r['C'] for r in rows}))
     assert len(a) == len(c) == 15
     gaps = values(rows, 'gap_pct')
-    scale = max(1., np.abs(gaps).max()) if gaps.size else 1.
-    norm = SymLogNorm(linthresh=1, vmin=-scale, vmax=scale)
-    cmap = LinearSegmentedColormap.from_list(
-        'blue_light_green', [(0, '#071c3b'), (.5, '#17466d'), (.75, '#458f8a'), (1, '#c5f3a2')])
+    lower = min(0., gaps.min()) if gaps.size else 0.
+    upper = max(1., gaps.max()) if gaps.size else 1.
+    norm = SymLogNorm(linthresh=1, vmin=lower, vmax=upper)
+    if cmap is None:
+        cmap = LinearSegmentedColormap.from_list(
+            'blue_light_green', [(0, '#071c3b'), (.5, '#17466d'), (.75, '#458f8a'), (1, '#c5f3a2')])
     fig, axes = plt.subplots(1, 3, sharex=True, sharey=True,
                              figsize=(12, 4.4), layout='constrained')
     matrices = {'A': a, 'C': c}
@@ -174,12 +179,12 @@ def grid(rows, folder, output, a_limit, c_limit):
         for mask, marker in [(~benchmark, 's'), (benchmark & ~valid, 'x'),
                              (benchmark & valid & ~denominator, 'o')]:
             ax.scatter(xx[mask], yy[mask], marker=marker, color='0.25', s=19)
-        ax.set(title=m, xlabel=r'$A$ · condição inicial')
-    axes[0].set_ylabel(r'$C$ · referência')
-    fig.colorbar(plot, ax=axes, label='Gap de custo [%]')
-    handles = [Patch(facecolor='none', edgecolor='0.12', linestyle='--', label='Limites de treino'),
+        ax.set(title=m, xlabel=r'$A$ · initial condition')
+    axes[0].set_ylabel(r'$C$ · reference')
+    fig.colorbar(plot, ax=axes, label='Relative cost difference relative to IPOPT [%]')
+    handles = [Patch(facecolor='none', edgecolor='0.12', linestyle='--', label='Training bounds'),
                *[Line2D([], [], color='0.25', marker=marker, linestyle='none', label=label)
-                 for marker, label in [('s', 'IPOPT inválido'), ('x', 'Falha da rede'), ('o', 'Gap indefinido')]]]
+                 for marker, label in [('s', 'Invalid IPOPT solution'), ('x', 'Neural operator failure'), ('o', 'Undefined relative difference')]]]
     fig.legend(handles=handles, loc='outside lower center', ncols=4, fontsize=8)
     save(fig, folder, 'grade')
     np.savez_compressed(output / 'grade.npz', **matrices)
@@ -375,7 +380,7 @@ O eixo de gaps é logarítmico simétrico, com zero preservado. A linha pontilha
 
 ## 4. Grade de condição inicial e referência
 
-A grade usa 15 valores uniformes de A em [−1,5, 1,5] na horizontal e 15 de C em [−0,9, 0,9] na vertical. Os perfis são z₀ = A s₁ + 0,2 s₂ e r = C s₁ − 0,15 s₂. O retângulo tracejado marca os limites de treino [−1, 1] e [−0,6, 0,6]. As matrizes usam linha C e coluna A. A barra de cor comum usa `SymLogNorm`, linear entre −1% e 1% e logarítmica simétrica fora desse intervalo. Os limites incluem todos os gaps, sem recorte visual.
+A grade usa 15 valores uniformes de A em [−1,5, 1,5] na horizontal e 15 de C em [−0,9, 0,9] na vertical. Os perfis são z₀ = A s₁ + 0,2 s₂ e r = C s₁ − 0,15 s₂. O retângulo tracejado marca os limites de treino [−1, 1] e [−0,6, 0,6]. As matrizes usam linha C e coluna A. A barra de cor comum usa `SymLogNorm`, com trecho linear até 1% nesta grade e logarítmico acima. A escala começa em zero nesta avaliação e inclui todos os gaps observados.
 
 {embedded('grade', 'Mapas de calor de gap percentual na grade')}
 
@@ -417,3 +422,16 @@ python control_pinn/comparacao_operadores_brauer/avaliar_operadores.py --report-
 A avaliação valida os caches pelo problema, assinatura, par de perfis, status e custo do replay. As temporizações do solver sempre fazem novas resoluções. [Configuração](configuracao.json) · [Casos com IDs e coeficientes](casos.json) · [Métricas CSV](metricas.csv) · [Métricas JSON](metricas.json) · [Trajetórias FEM](figuras/trajetorias_ilustrativo.npz) · [Matrizes da grade](grade.npz).
 """
     (output / 'report.md').write_text(text, encoding='utf-8')
+
+
+if __name__ == "__main__":
+    import sys
+    from pathlib import Path
+
+    if any(arg == "--results" or arg.startswith("--results=") for arg in sys.argv[1:]):
+        sys.path.insert(0, str((Path(__file__).resolve().parent / '..').resolve()))
+        from figuras_execucao import main as render_saved
+
+        render_saved()
+    else:
+        raise SystemExit('Informe --results ou use avaliar_operadores.py --report-only')

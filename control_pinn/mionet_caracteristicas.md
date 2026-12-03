@@ -2,7 +2,7 @@
 
 A MIONet prevê o controle distribuído de corrente \(u(x,t)\) a partir do potencial normalizado atual \(z=a/a_s\), da referência estática de potencial \(z_{\mathrm{ref}}\) e das coordenadas de consulta. Em malha fechada, a planta avança um passo com a ação prevista e a rede recebe o novo estado para calcular a próxima ação. A saída da rede é exclusivamente o controle. O treinamento usa ações do IPOPT e, no refinamento, o custo físico do rollout.
 
-O caso de 2 s usa 24 elementos FEM lineares em \(L=0{,}1\,\mathrm m\), passo de \(0{,}02\,\mathrm s\), Euler semi-implícito com difusividade avaliada no estado corrente e potencial nulo nas bordas. O refinamento para 10, 15 e 20 s mantém a planta e o passo de tempo. [Configuração de 2 s](config_mionet_supervised.json) · [Experimentos em horizontes longos](MIONET_HORIZONTES_LONGOS.md)
+O caso de 2 s usa 24 elementos FEM lineares em \(L=0{,}1\,\mathrm m\), passo de \(0{,}02\,\mathrm s\), Euler semi-implícito com difusividade avaliada no estado corrente e potencial nulo nas bordas. O refinamento para 10, 15 e 20 s mantém a planta e o passo de tempo. [Configuração de 2 s](config_mionet_supervised.json)
 
 ## Funções de treino e entradas dos branches
 

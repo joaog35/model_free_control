@@ -120,7 +120,7 @@ def rollout(plant, initials, policy, step=None):
 
 def train(dest, device_name, seed, plant, source, budget, variant=None, diagnostics=None,
           agent_factory=TD3Agent, on_validation=None, observe_state=observe,
-          validation_rollout=None, run_metadata=None):
+          validation_rollout=None, run_metadata=None, validation_initials=None):
     if budget <= 0:
         raise ValueError("O orçamento de interações deve ser positivo.")
     device = torch.device(device_name)
@@ -131,7 +131,10 @@ def train(dest, device_name, seed, plant, source, budget, variant=None, diagnost
     meta = source["metadata"]
     block = meta["steps_per_episode"]
     dest.mkdir(parents=True)
-    validation = symmetric(VALIDATION)
+    validation = (symmetric(VALIDATION) if validation_initials is None
+                  else np.asarray(validation_initials, dtype=float))
+    if validation.ndim != 2 or validation.shape[1] != 2 or not np.isfinite(validation).all() or not len(validation):
+        raise ValueError('validation deve conter condições iniciais [theta, omega]')
     interval = source["validation_interval"]
     hold = round(options.get("hold_seconds", 0.)/plant.dt)
     sigma = meta["ou_sigma"]/plant.u_max
@@ -275,4 +278,19 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    from pathlib import Path
+
+    if "--mode" in sys.argv[1:] or any(
+            arg.startswith("--mode" + "=") for arg in sys.argv[1:]):
+        import argparse
+
+        here = Path(__file__).resolve().parent
+        sys.path[:0] = [str((here / path).resolve()) for path in ['../control_pinn']]
+        import politicas as backend
+        from execucao import run
+
+        run(argparse.ArgumentParser(description=__doc__), backend, 'pendulum',
+                ('td3', 'ddpg', 'ipopt'), here / 'pendulo.json', here / 'pesos.json', sys.argv[1:])
+    else:
+        main()

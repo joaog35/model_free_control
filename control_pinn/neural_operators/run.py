@@ -10,9 +10,9 @@ import torch
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent), str(HERE.parent / 'experimentos_pontryagin')]
-from plantas import DifferentiablePlant, Plant, ProblemConfig
+from experimentos_pontryagin.plantas import DifferentiablePlant, Plant, ProblemConfig
 from mionet_supervised import rollout_cost
-from models import FNO, PNO, input_pullback
+from neural_operators.models import FNO, PNO, input_pullback
 
 
 def write(path, data):
@@ -410,4 +410,19 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    import sys
+    from pathlib import Path
+
+    if "--mode" in sys.argv[1:] or any(
+            arg.startswith("--mode" + "=") for arg in sys.argv[1:]):
+        import argparse
+
+        here = Path(__file__).resolve().parent
+        sys.path[:0] = [str((here / path).resolve()) for path in ['..', '../comparacao_operadores_brauer', '../experimentos_linear_brauer']]
+        import operadores as backend
+        from execucao import run
+
+        run(argparse.ArgumentParser(description=__doc__), backend, 'diffusion_operators',
+                ('mionet', 'pno', 'fno', 'ipopt', 'uncontrolled'), here / '../comparacao_operadores_brauer/operadores.json', here / '../comparacao_operadores_brauer/pesos.json', sys.argv[1:])
+    else:
+        main()

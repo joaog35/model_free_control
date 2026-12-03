@@ -1,0 +1,36 @@
+{
+  "polynomial:mionet": {
+    "path": "../results_mionet_supervised_full/best.pt",
+    "sha256": "27b32c651061a86934b25285c142d66801101b356dfa2d63945f64872d9db885",
+    "evidence": "control_pinn/experimentos_mionet_ocp_pinns/configuracao.json",
+    "training_plant": "polynomial"
+  },
+  "polynomial:caso_1:ocp-pinn": {
+    "path": "dados/caso_1_OCP-PINN.pt",
+    "sha256": "90c973656e0089eb2f3929d4a82a057e89fff85b19032d97016a9b0b5424fe28",
+    "metadata": "dados/caso_1_OCP-PINN.caso.json",
+    "evidence": "control_pinn/experimentos_mionet_ocp_pinns/dados/caso_1_OCP-PINN.json",
+    "training_plant": "polynomial"
+  },
+  "polynomial:caso_2:ocp-pinn": {
+    "path": "dados/caso_2_OCP-PINN.pt",
+    "sha256": "9f787d954ab9703e25b278c4850c15e4e882208b45f48111c91a6f7f103d7227",
+    "metadata": "dados/caso_2_OCP-PINN.caso.json",
+    "evidence": "control_pinn/experimentos_mionet_ocp_pinns/dados/caso_2_OCP-PINN.json",
+    "training_plant": "polynomial"
+  },
+  "polynomial:caso_3:ocp-pinn": {
+    "path": "dados/caso_3_OCP-PINN.pt",
+    "sha256": "130ba4801c4b77a59da8fde9a9017f09c70c5d734ee43e74d021c53d883fa1da",
+    "metadata": "dados/caso_3_OCP-PINN.caso.json",
+    "evidence": "control_pinn/experimentos_mionet_ocp_pinns/dados/caso_3_OCP-PINN.json",
+    "training_plant": "polynomial"
+  },
+  "polynomial:caso_4:ocp-pinn": {
+    "path": "dados/caso_4_OCP-PINN.pt",
+    "sha256": "34e529c42cc643d4d6ab7674dfeec86a5a4b4e02dd6d812bf2c40021e42c0246",
+    "metadata": "dados/caso_4_OCP-PINN.caso.json",
+    "evidence": "control_pinn/experimentos_mionet_ocp_pinns/dados/caso_4_OCP-PINN.json",
+    "training_plant": "polynomial"
+  }
+}

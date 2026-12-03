@@ -1,7 +1,0 @@
-{
-  "config_mionet_full_additive.json": "0c486f6be6a36b589c597f4115d4cf28651c1aa8e232c1c292ed81eedcb2fa18",
-  "config_mionet_full_reconstructed.json": "3644ee1de95e29fb87210a6d1100ca348c493d15cd0dff6b55b10f1d0c46a210",
-  "results_mionet/dataset.npz": "185b68d76718120997a962dc22c569b8fb2ca249aa462443ce41c51811cb957e",
-  "results_additive/full/mionet.pt": "9b4dd3662cb7b90df1e853fcf1041c736635bb1fb56dba8d8d586e692eea1399",
-  "results_stage1/full_reconstructed/mionet.pt": "16d360b8461d706d460ec8833e98ae1905b0248c3a7cc950dc5fb59b7b7c3a1d"
-}

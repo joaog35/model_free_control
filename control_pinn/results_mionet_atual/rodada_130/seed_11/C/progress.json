@@ -1,8 +1,0 @@
-{
-  "epoch": 130,
-  "actor_updates": 2600,
-  "best_epoch": 20,
-  "best_cost": 2.021324456979831,
-  "validation_cost": 2.1214267822603383,
-  "elapsed_seconds": 699.6700391889899
-}

@@ -1,0 +1,40 @@
+{
+  "dtype": "float64",
+  "cpu_threads": 1,
+  "seed": 10,
+  "pno": {
+    "width": 64,
+    "reference_sensors": 33,
+    "rounds": 1,
+    "cases_per_round": 2,
+    "passes_per_round": 1,
+    "batch_size": 256,
+    "learning_rate": 0.0003,
+    "weights": {
+      "value": 1.0,
+      "eta": 2.0,
+      "gradient": 1.0,
+      "terminal_value": 1.0,
+      "terminal_gradient": 1.0,
+      "consistency": 0.1
+    },
+    "backtracking_attempts": 10
+  },
+  "fno": {
+    "width": 16,
+    "blocks": 4,
+    "modes": 8,
+    "padding": 4,
+    "epochs": 1,
+    "batch_size": 128,
+    "learning_rate": 0.002,
+    "refinement": {
+      "epochs": 0,
+      "steps": 24,
+      "cases_per_batch": 8,
+      "learning_rate": 6e-05,
+      "teacher_mse_weight": 1.0,
+      "grad_clip": 1.0
+    }
+  }
+}

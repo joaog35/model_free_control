@@ -1,0 +1,138 @@
+{
+  "material": "polynomial",
+  "problem": {
+    "length": 0.1,
+    "n_elements": 24,
+    "relative_permeability": 100.0,
+    "conductivity": 6000000.0,
+    "potential_scale": 0.001,
+    "magnetic_field_scale": 0.05,
+    "current_density_scale": 100000.0,
+    "T": 2.0,
+    "dt": 0.02,
+    "gamma": 1.0,
+    "cost_convention": "sum",
+    "q_potential": 0.0,
+    "q_field": 1.0,
+    "r": 0.01,
+    "terminal_weight": 0.03,
+    "action_limit": null,
+    "initial_modes": [
+      1.0,
+      0.25
+    ],
+    "initial_mode_numbers": [
+      1,
+      2
+    ],
+    "reference_modes": [
+      0.3,
+      0.1
+    ],
+    "reference_mode_numbers": [
+      1,
+      2
+    ],
+    "reference_frequencies": [
+      0,
+      1
+    ],
+    "reference_phases": [
+      1.5707963267948966,
+      0.4
+    ],
+    "forcing_amplitude": 0.02,
+    "forcing_mode": 1,
+    "forcing_frequency": 0.0,
+    "include_remaining_time": false,
+    "seed": 10,
+    "ipopt_tol": 1e-09,
+    "ipopt_max_iter": 1000,
+    "ipopt_print_level": 0
+  },
+  "initial": [
+    0.1820666673067975,
+    0.35705523608201656,
+    0.5182787802480361,
+    0.6598076211353315,
+    0.7767868910936969,
+    0.8656854249492381,
+    0.9244604201197086,
+    0.9526279441628825,
+    0.9512356603649937,
+    0.9227406610312547,
+    0.8708016026298048,
+    0.8,
+    0.7155101755682921,
+    0.6227406610312548,
+    0.5269715916530653,
+    0.4330127018922195,
+    0.34490492434626796,
+    0.26568542494923814,
+    0.19723139532025624,
+    0.14019237886466862,
+    0.0940147115361076,
+    0.05705523608201682,
+    0.02677524024528513
+  ],
+  "reference": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "methods": [
+    "ipopt",
+    "mionet",
+    "ocp-pinn",
+    "uncontrolled"
+  ],
+  "weights": {
+    "mionet": "polynomial:mionet",
+    "ocp-pinn": "polynomial:caso_1:ocp-pinn"
+  },
+  "plots": {
+    "formats": [
+      "png",
+      "pdf"
+    ],
+    "dpi": 160
+  },
+  "beta": 0.5,
+  "cases": "casos.json",
+  "case_weights": {
+    "caso_1": {
+      "ocp-pinn": "polynomial:caso_1:ocp-pinn"
+    },
+    "caso_2": {
+      "ocp-pinn": "polynomial:caso_2:ocp-pinn"
+    },
+    "caso_3": {
+      "ocp-pinn": "polynomial:caso_3:ocp-pinn"
+    },
+    "caso_4": {
+      "ocp-pinn": "polynomial:caso_4:ocp-pinn"
+    }
+  },
+  "training_config": "mionet_polinomial_treino_curto.json",
+  "algorithm": "mionet"
+}

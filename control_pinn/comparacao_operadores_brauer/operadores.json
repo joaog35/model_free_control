@@ -1,0 +1,119 @@
+{
+  "problem": {
+    "length": 0.1,
+    "n_elements": 24,
+    "relative_permeability": 1989.4367886486916,
+    "conductivity": 6000000.0,
+    "potential_scale": 0.022,
+    "magnetic_field_scale": 1.0999999999999999,
+    "current_density_scale": 100000.0,
+    "T": 2,
+    "dt": 0.02,
+    "gamma": 1.0,
+    "cost_convention": "sum",
+    "q_potential": 0.0,
+    "q_field": 1.0,
+    "r": 0.01,
+    "terminal_weight": 0.03,
+    "action_limit": null,
+    "initial_modes": [
+      1.0,
+      0.25
+    ],
+    "initial_mode_numbers": [
+      1,
+      2
+    ],
+    "reference_modes": [
+      0.5,
+      0.15
+    ],
+    "reference_mode_numbers": [
+      1,
+      2
+    ],
+    "reference_frequencies": [],
+    "reference_phases": [],
+    "forcing_amplitude": 0.02,
+    "forcing_mode": 1,
+    "forcing_frequency": 0.0,
+    "include_remaining_time": false,
+    "seed": 10,
+    "ipopt_tol": 1e-09,
+    "ipopt_max_iter": 1000,
+    "ipopt_print_level": 0
+  },
+  "material": "brauer",
+  "initial": [
+    0.08417775510004852,
+    0.16312125325999874,
+    0.23259664141280065,
+    0.2901923788646684,
+    0.33581332519694906,
+    0.37175144212722017,
+    0.4023074392010311,
+    0.4330127018922193,
+    0.46956907679830173,
+    0.5166746438532723,
+    0.576928245691599,
+    0.65,
+    0.7322196727531115,
+    0.8166746438532725,
+    0.8938331455102301,
+    0.9526279441628825,
+    0.9818629349744721,
+    0.9717514421272202,
+    0.9153688209703902,
+    0.809807621135332,
+    0.6568607101247292,
+    0.46312125325999975,
+    0.2394691821615619
+  ],
+  "reference": [
+    0.06041865906419156,
+    0.12195907554608448,
+    0.1852290275231151,
+    0.24990381056766575,
+    0.3144830829459455,
+    0.3762741699796952,
+    0.4316155354706471,
+    0.4763139720814413,
+    0.506232504771704,
+    0.5179388730105512,
+    0.5093111639158053,
+    0.48000000000000004,
+    0.431665450385049,
+    0.3679388730105512,
+    0.2941004704157399,
+    0.2165063509461098,
+    0.14183778758392684,
+    0.07627416997969527,
+    0.024705335059225203,
+    -0.009903810567665691,
+    -0.026903006832849186,
+    -0.028040924453915463,
+    -0.01722705446656481
+  ],
+  "methods": [
+    "ipopt",
+    "mionet",
+    "pno",
+    "fno"
+  ],
+  "weights": {
+    "mionet": "operators:mionet",
+    "pno": "operators:pno",
+    "fno": "operators:fno"
+  },
+  "cases": "casos.json",
+  "dataset": "../experimentos_pontryagin/brauer/treino_T2/dataset.npz",
+  "dataset_signature": "5b45ab653337f81c04514a34cfb582839c8b6bac03b964ac02fc90cf228deebb",
+  "normalization_floor": 1e-06,
+  "training_config": {
+    "pno": "../neural_operators/results/pno/config.json",
+    "fno": "../neural_operators/results/fno/config.json",
+    "mionet": "../experimentos_pontryagin/brauer/treino_T2/config.json"
+  },
+  "training_protocol": "../experimentos_pontryagin/protocolo.json",
+  "algorithm": "mionet"
+}

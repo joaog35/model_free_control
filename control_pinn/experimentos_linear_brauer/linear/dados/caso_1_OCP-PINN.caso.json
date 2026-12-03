@@ -1,0 +1,103 @@
+{
+  "case": {
+    "material": "linear",
+    "problem": {
+      "length": 0.1,
+      "n_elements": 24,
+      "relative_permeability": 1989.4367886486916,
+      "conductivity": 6000000.0,
+      "potential_scale": 0.022,
+      "magnetic_field_scale": 1.0999999999999999,
+      "current_density_scale": 100000.0,
+      "T": 2,
+      "dt": 0.02,
+      "gamma": 1.0,
+      "cost_convention": "sum",
+      "q_potential": 0.0,
+      "q_field": 1.0,
+      "r": 0.01,
+      "terminal_weight": 0.03,
+      "action_limit": null,
+      "initial_modes": [
+        1.0,
+        0.25
+      ],
+      "initial_mode_numbers": [
+        1,
+        2
+      ],
+      "reference_modes": [
+        0.5,
+        0.15
+      ],
+      "reference_mode_numbers": [
+        1,
+        2
+      ],
+      "reference_frequencies": [],
+      "reference_phases": [],
+      "forcing_amplitude": 0.02,
+      "forcing_mode": 1,
+      "forcing_frequency": 0.0,
+      "include_remaining_time": false,
+      "seed": 10,
+      "ipopt_tol": 1e-09,
+      "ipopt_max_iter": 1000,
+      "ipopt_print_level": 0
+    },
+    "beta": 0.0,
+    "initial": [
+      0.1820666673067975,
+      0.35705523608201656,
+      0.5182787802480361,
+      0.6598076211353315,
+      0.7767868910936969,
+      0.8656854249492381,
+      0.9244604201197086,
+      0.9526279441628825,
+      0.9512356603649937,
+      0.9227406610312547,
+      0.8708016026298048,
+      0.8,
+      0.7155101755682921,
+      0.6227406610312548,
+      0.5269715916530653,
+      0.4330127018922195,
+      0.34490492434626796,
+      0.26568542494923814,
+      0.19723139532025624,
+      0.14019237886466862,
+      0.0940147115361076,
+      0.05705523608201682,
+      0.02677524024528513
+    ],
+    "reference": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "pinn": {
+    "seed": 817
+  }
+}

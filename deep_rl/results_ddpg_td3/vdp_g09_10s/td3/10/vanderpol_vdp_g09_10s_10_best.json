@@ -1,0 +1,26 @@
+{
+  "plant": {
+    "dt": 0.01,
+    "action_limit": 4.0,
+    "gamma": 0.9,
+    "mu": 1.0,
+    "T": 20.0
+  },
+  "initial": [
+    0.5,
+    -0.5
+  ],
+  "methods": [
+    "td3",
+    "ddpg"
+  ],
+  "weights": {
+    "td3": "results_ddpg_td3:vdp_g09_10s:10:best:td3",
+    "ddpg": "results_ddpg_td3:vdp_g09_10s:10:best:ddpg"
+  },
+  "cases": "../../evaluation/protocol.json",
+  "training_config": {
+    "td3": "run.json",
+    "ddpg": "../../ddpg/10/run.json"
+  }
+}

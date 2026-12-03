@@ -1,0 +1,8 @@
+{
+  "lqr:rls:secao3": {
+    "path": "results_section3/dados.npz",
+    "sha256": "41e228a7f105986ee99ce39879d03c349e3bd222a17d5fc3b954f57d50041580",
+    "evidence": "std_rl/results_section3/resumo.json",
+    "seed": 123
+  }
+}

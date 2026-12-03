@@ -1,0 +1,139 @@
+{
+  "material": "linear",
+  "problem": {
+    "length": 0.1,
+    "n_elements": 24,
+    "relative_permeability": 1989.4367886486916,
+    "conductivity": 6000000.0,
+    "potential_scale": 0.022,
+    "magnetic_field_scale": 1.0999999999999999,
+    "current_density_scale": 100000.0,
+    "T": 2,
+    "dt": 0.02,
+    "gamma": 1.0,
+    "cost_convention": "sum",
+    "q_potential": 0.0,
+    "q_field": 1.0,
+    "r": 0.01,
+    "terminal_weight": 0.03,
+    "action_limit": null,
+    "initial_modes": [
+      1.0,
+      0.25
+    ],
+    "initial_mode_numbers": [
+      1,
+      2
+    ],
+    "reference_modes": [
+      0.5,
+      0.15
+    ],
+    "reference_mode_numbers": [
+      1,
+      2
+    ],
+    "reference_frequencies": [],
+    "reference_phases": [],
+    "forcing_amplitude": 0.02,
+    "forcing_mode": 1,
+    "forcing_frequency": 0.0,
+    "include_remaining_time": false,
+    "seed": 10,
+    "ipopt_tol": 1e-09,
+    "ipopt_max_iter": 1000,
+    "ipopt_print_level": 0
+  },
+  "initial": [
+    0.2667213909283588,
+    0.4874693037323037,
+    0.6302971173165937,
+    0.6864101615137754,
+    0.6712962185998953,
+    0.6176955262170046,
+    0.5631778718371033,
+    0.536935750346352,
+    0.5504897402142017,
+    0.5953572088139767,
+    0.6480399453232152,
+    0.6799999999999999,
+    0.6686304227719547,
+    0.6051648299493085,
+    0.49693634962092814,
+    0.3637306695894645,
+    0.23021495869256955,
+    0.11769552621700469,
+    0.0383333054553613,
+    -0.0064101615137754225,
+    -0.02325627327668006,
+    -0.022338317403027927,
+    -0.01268813162290161
+  ],
+  "reference": [
+    0.05686131051163993,
+    0.10218920616432614,
+    0.1278731841497993,
+    0.13169872981077807,
+    0.118177626209692,
+    0.09748737341529161,
+    0.08278479515857208,
+    0.08660254037844384,
+    0.11729181920096818,
+    0.1764714988227299,
+    0.2581828447154553,
+    0.35,
+    0.4358285582462117,
+    0.4996765795796177,
+    0.5294238535569324,
+    0.5196152422706632,
+    0.4725625430452927,
+    0.39748737341529167,
+    0.3079553740964126,
+    0.21830127018922213,
+    0.1400052185057636,
+    0.07898412540743868,
+    0.034507024042396285
+  ],
+  "methods": [
+    "ipopt",
+    "mionet",
+    "ocp-pinn",
+    "uncontrolled"
+  ],
+  "weights": {
+    "mionet": "linear:mionet",
+    "ocp-pinn": "linear:caso_4:ocp-pinn"
+  },
+  "plots": {
+    "formats": [
+      "png",
+      "pdf"
+    ],
+    "dpi": 160,
+    "window": {
+      "time": [
+        0.54,
+        2
+      ],
+      "position": 0.05
+    }
+  },
+  "cases": "linear/casos.json",
+  "case_weights": {
+    "caso_1": {
+      "ocp-pinn": "linear:caso_1:ocp-pinn"
+    },
+    "caso_2": {
+      "ocp-pinn": "linear:caso_2:ocp-pinn"
+    },
+    "caso_3": {
+      "ocp-pinn": "linear:caso_3:ocp-pinn"
+    },
+    "caso_4": {
+      "ocp-pinn": "linear:caso_4:ocp-pinn"
+    }
+  },
+  "algorithm": "mionet",
+  "training_config": "linear/treino_T2/config.json",
+  "training_protocol": "protocolo.json"
+}

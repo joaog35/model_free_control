@@ -275,11 +275,27 @@ def plots(out, system, initials, dt, limit, traces, curves, cases):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("root", type=Path)
-    parser.add_argument("--system", choices=SYSTEMS, action="append")
-    args = parser.parse_args()
-    torch.set_num_threads(1)
-    for name in args.system or SYSTEMS:
-        measure(name, args.root)
-        print(f"{name}: avaliação concluída", flush=True)
+    import sys
+    from pathlib import Path
+
+    selectors = ('--compare', '--config', '--output-dir', '--case')
+    if any(arg.split('=', 1)[0] in selectors or arg.split('=', 1)[0].endswith('-weights')
+           for arg in sys.argv[1:]):
+        import argparse
+
+        here = Path(__file__).resolve().parent
+        sys.path[:0] = [str((here / path).resolve()) for path in ['../control_pinn']]
+        import politicas as backend
+        from execucao import compare
+
+        compare(argparse.ArgumentParser(description=__doc__), backend, 'vanderpol',
+                ('td3', 'ddpg', 'ipopt'), here / 'vanderpol.json', here / 'pesos.json', sys.argv[1:])
+    else:
+        parser = argparse.ArgumentParser(description=__doc__)
+        parser.add_argument("root", type=Path)
+        parser.add_argument("--system", choices=SYSTEMS, action="append")
+        args = parser.parse_args()
+        torch.set_num_threads(1)
+        for name in args.system or SYSTEMS:
+            measure(name, args.root)
+            print(f"{name}: avaliação concluída", flush=True)

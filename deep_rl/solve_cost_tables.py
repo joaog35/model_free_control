@@ -46,9 +46,9 @@ class VdpReference:
             "bound_relax_factor": 0., "max_iter": 400,
         })
 
-    def solve(self, initial, guesses):
+    def solve(self, initial, guesses, *, return_trace=False):
         self.opt.set_value(self.initial, initial)
-        self.opt.set_value(self.scale, 1 / min(1., np.dot(self.q, np.square(initial))))
+        self.opt.set_value(self.scale, 1 / max(1e-12, min(1., np.dot(self.q, np.square(initial)))))
         candidates = []
         for name, (xs, us) in guesses.items():
             if not (np.isfinite(xs).all() and np.isfinite(us).all()):
@@ -66,8 +66,9 @@ class VdpReference:
             if (np.isfinite(cost) and defect < 1e-8 and
                     np.max(np.abs(x[:, 0] - initial)) < 1e-9 and
                     np.max(np.abs(u)) <= self.limit + 1e-9):
-                candidates.append((cost, name))
-        return min(candidates) if candidates else None
+                trace = (x.T, u) if return_trace else ()
+                candidates.append((cost, name, *trace))
+        return min(candidates, key=lambda row: (row[0], row[1])) if candidates else None
 
 
 def checked_archive(ev, case, noise_root):

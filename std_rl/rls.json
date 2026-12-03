@@ -1,0 +1,52 @@
+{
+  "dt": 0.1,
+  "steps": 150,
+  "initial": [
+    1.0,
+    0.0
+  ],
+  "weights": {
+    "rls": "lqr:rls:secao3"
+  },
+  "training": {
+    "N": 400,
+    "max_iter": 20,
+    "beta": 1000000.0,
+    "tolerance": 0.001,
+    "noise_std": 0.2,
+    "seed": 123
+  },
+  "methods": [
+    "rls",
+    "riccati"
+  ],
+  "algorithm": "rls",
+  "mu": 1.0,
+  "gamma": 1.0,
+  "reference": [
+    0.0,
+    0.0
+  ],
+  "Q": [
+    [
+      2.0,
+      0.0
+    ],
+    [
+      0.0,
+      2.0
+    ]
+  ],
+  "R": [
+    [
+      1.0
+    ]
+  ],
+  "plots": {
+    "formats": [
+      "png",
+      "pdf"
+    ],
+    "dpi": 160
+  }
+}

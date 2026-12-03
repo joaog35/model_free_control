@@ -1,0 +1,36 @@
+{
+  "plant": {
+    "dt": 0.01,
+    "action_limit": 4.0,
+    "gamma": 0.98,
+    "mu": 1.0,
+    "T": 80.0
+  },
+  "initial": [
+    -0.8280103975542268,
+    -1.1823360008383332
+  ],
+  "methods": [
+    "td3",
+    "ddpg"
+  ],
+  "weights": {
+    "td3": "results_ddpg_td3_measurement_noise:vdp/B_g098:10:best:td3",
+    "ddpg": "results_ddpg_td3_measurement_noise:vdp/B_g098:10:best:ddpg"
+  },
+  "measurement": {
+    "sigma": [
+      0.02,
+      0.02
+    ],
+    "seed": 91021,
+    "cases": 38,
+    "replicates": 12
+  },
+  "cases": "results_ddpg_td3_measurement_noise/vdp/B_g098/evaluation/protocol.json",
+  "training_config": {
+    "td3": "results_ddpg_td3_measurement_noise/vdp/B_g098/td3/10/run.json",
+    "ddpg": "results_ddpg_td3_measurement_noise/vdp/B_g098/ddpg/10/run.json"
+  },
+  "variant": "B_g098"
+}

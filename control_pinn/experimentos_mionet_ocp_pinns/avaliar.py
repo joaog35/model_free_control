@@ -158,10 +158,13 @@ class Benchmark:
             print_level=c.ipopt_print_level, bound_relax_factor=0., sb='yes'))
         self.opti = opti
 
+    def reference_for_solver(self, model):
+        return model.reference_states[0]
+
     def solve(self, model, initial, guess):
         opti = self.opti
         opti.set_value(self.initial, initial)
-        opti.set_value(self.ref, model.reference_states[0])
+        opti.set_value(self.ref, self.reference_for_solver(model))
         opti.set_initial(self.x, guess['X'].T)
         opti.set_initial(self.u, guess['U'].T)
         start = perf_counter()
@@ -183,16 +186,21 @@ class Benchmark:
 
 
 @torch.no_grad()
-def feedback(net, model, initial):
+def feedback(net, model, initial, *, evaluation_clock=False):
     start = perf_counter()
-    reference = net.encode('reference', net.tensor(model.reference_states[0]))
-    trunk = net.trunk_grid(net.times)
+    static = np.array_equal(model.reference_states,
+                            np.broadcast_to(model.reference_states[0], model.reference_states.shape))
+    reference = net.encode('reference', net.tensor(model.reference_states[0])) if static else None
+    t = net.tensor(model.t[:-1]) if evaluation_clock else net.times
+    trunk = net.trunk_grid(t)
     states, controls = [initial], []
     inference = perf_counter() - start
     for k in range(model.config.n_steps):
         start_action = perf_counter()
+        if not static:
+            reference = net.encode('reference', net.tensor(model.reference_states[k]))
         latent = net.encode('state', net.tensor(states[-1])) * reference
-        action = net.bound(net.bias + latent @ trunk[k].T).numpy()
+        action = net.bound(net.bias + latent @ trunk[k].T).cpu().numpy()
         inference += perf_counter() - start_action
         controls.append(model.bounded_action(action))
         states.append(model.transition(states[-1], controls[-1], k))
@@ -200,28 +208,49 @@ def feedback(net, model, initial):
     return result, inference
 
 
-def pinn(plant, model, initial, device):
-    """OCP-PINN discreta com rollout diferenciável e cabeça auxiliar de estado."""
-    torch.manual_seed(PINN_SEED)
-    steps = model.config.n_steps
+def pinn_network(model, device, settings):
     t = torch.as_tensor(model.t / model.config.T, device=device)
-    coordinate = torch.column_stack([t, *[torch.exp(-a*t) for a in (2, 8, 32, 128)],
-                                     *[torch.exp(-a*(1-t)) for a in (8, 32, 128)]])
-    net = nn.Sequential(nn.Linear(8, 64), nn.Tanh(), nn.Linear(64, 64), nn.Tanh(),
-                        nn.Linear(64, model.m + model.n)).double().to(device)
+    start = settings.get('t_exp_start', (2, 8, 32, 128))
+    end = settings.get('t_exp_end', (8, 32, 128))
+    coordinate = torch.column_stack([t, *[torch.exp(-a*t) for a in start],
+                                     *[torch.exp(-a*(1-t)) for a in end]])
+    widths = [coordinate.shape[1], *settings.get('hidden', (64, 64)), model.m + model.n]
+    layers = []
+    for index, (width_in, width_out) in enumerate(zip(widths, widths[1:])):
+        layers.append(nn.Linear(width_in, width_out))
+        if index < len(widths) - 2:
+            layers.append(nn.Tanh())
+    return nn.Sequential(*layers).double().to(device), coordinate
+
+
+def pinn_control(prediction, action_size, limit):
+    u = prediction[:-1, :action_size]
+    return u if limit is None else limit * torch.tanh(u / limit)
+
+
+def pinn(plant, model, initial, device, settings=None, initial_checkpoint=None):
+    """OCP-PINN discreta com rollout diferenciável e cabeça auxiliar de estado."""
+    settings = {} if settings is None else settings
+    torch.manual_seed(settings.get('seed', PINN_SEED))
+    iterations = settings.get('max_iter', PINN_ITERATIONS)
+    grad_tol = settings.get('reporting_gradient_tol', PINN_GRAD_TOL)
+    net, coordinate = pinn_network(model, device, settings)
+    if initial_checkpoint is not None:
+        saved = torch.load(initial_checkpoint, map_location='cpu', weights_only=True)
+        net.load_state_dict(saved.get('state_dict', saved), strict=True)
     z0 = torch.as_tensor(initial, device=device)
     parameters = list(net.parameters())
-    optim = torch.optim.LBFGS(parameters, max_iter=PINN_ITERATIONS, history_size=35,
-                              line_search_fn='strong_wolfe', tolerance_grad=1e-9,
-                              tolerance_change=1e-13)
+    optim = torch.optim.LBFGS(parameters, max_iter=iterations,
+                              lr=settings.get('lr', 1.),
+                              history_size=settings.get('history_size', 35),
+                              line_search_fn=settings.get('line_search', 'strong_wolfe'),
+                              tolerance_grad=settings.get('tolerance_grad', 1e-9),
+                              tolerance_change=settings.get('tolerance_change', 1e-13))
     history = []
 
     def outputs():
         prediction = net(coordinate)
-        u = prediction[:-1, :model.m]
-        if model.config.action_limit is not None:
-            limit = model.config.action_limit
-            u = limit * torch.tanh(u / limit)
+        u = pinn_control(prediction, model.m, model.config.action_limit)
         z = torch.cat((z0[None], prediction[1:, model.m:]))
         return z, u
 
@@ -232,7 +261,7 @@ def pinn(plant, model, initial, device):
         objective = plant.cost(z[None], u[None])[0]
         error = predicted - z
         consistency = ((error @ plant.mass * error).sum(-1) / model.config.length).mean()
-        loss = objective + consistency
+        loss = objective + settings.get('consistency_weight', 1.) * consistency
         loss.backward()
         gradient = max(float(p.grad.abs().max()) for p in parameters)
         if not np.isfinite(gradient) or not torch.isfinite(loss):
@@ -253,8 +282,8 @@ def pinn(plant, model, initial, device):
     result = model.replay(u, initial)
     evaluation = perf_counter() - start
     grad = history[-1]['grad_linf']
-    status = ('gradiente_atingido' if grad <= PINN_GRAD_TOL else
-              'limite_iteracoes' if state['n_iter'] >= PINN_ITERATIONS else 'parada_lbfgs')
+    status = ('gradiente_atingido' if grad <= grad_tol else
+              'limite_iteracoes' if state['n_iter'] >= iterations else 'parada_lbfgs')
     return result, predicted, net, history, dict(
         status=status, iterations=state['n_iter'], training_s=training, evaluation_s=evaluation,
         training_device=str(device),
@@ -367,4 +396,28 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    import sys
+    from pathlib import Path
+
+    if '--compare' in sys.argv[1:]:
+        here = Path(__file__).resolve().parent
+        sys.path.insert(0, str(here.parent))
+        from experimentos_linear_brauer import avaliacao_fem
+        from execucao import compare
+
+        compare(argparse.ArgumentParser(description=__doc__), avaliacao_fem, 'diffusion_ocp_mionet',
+                ('mionet', 'ocp-pinn', 'ipopt', 'uncontrolled'), here / 'polynomial.json',
+                here / 'pesos.json', sys.argv[1:])
+    elif "--mode" in sys.argv[1:] or any(
+            arg.startswith("--mode" + "=") for arg in sys.argv[1:]):
+        import argparse
+
+        here = Path(__file__).resolve().parent
+        sys.path[:0] = [str((here / path).resolve()) for path in ['..', '../experimentos_linear_brauer']]
+        import avaliacao_fem as backend
+        from execucao import run
+
+        run(argparse.ArgumentParser(description=__doc__), backend, 'diffusion_ocp_mionet',
+                ('mionet', 'ocp-pinn', 'ipopt', 'uncontrolled'), here / 'polynomial.json', here / 'pesos.json', sys.argv[1:])
+    else:
+        main()

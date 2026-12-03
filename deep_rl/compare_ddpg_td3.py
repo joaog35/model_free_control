@@ -155,4 +155,19 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    from pathlib import Path
+
+    if "--mode" in sys.argv[1:] or any(
+            arg.startswith("--mode" + "=") for arg in sys.argv[1:]):
+        import argparse
+
+        here = Path(__file__).resolve().parent
+        sys.path[:0] = [str((here / path).resolve()) for path in ['../control_pinn']]
+        import politicas as backend
+        from execucao import run
+
+        run(argparse.ArgumentParser(description=__doc__), backend, 'vanderpol',
+                ('td3', 'ddpg', 'ipopt'), here / 'vanderpol.json', here / 'pesos.json', sys.argv[1:])
+    else:
+        main()

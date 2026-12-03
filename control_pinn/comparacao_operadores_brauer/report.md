@@ -342,7 +342,7 @@ O eixo de gaps é logarítmico simétrico, com zero preservado. A linha pontilha
 
 ## 4. Grade de condição inicial e referência
 
-A grade usa 15 valores uniformes de A em [−1,5, 1,5] na horizontal e 15 de C em [−0,9, 0,9] na vertical. Os perfis são z₀ = A s₁ + 0,2 s₂ e r = C s₁ − 0,15 s₂. O retângulo tracejado marca os limites de treino [−1, 1] e [−0,6, 0,6]. As matrizes usam linha C e coluna A. A barra de cor comum usa `SymLogNorm`, linear entre −1% e 1% e logarítmica simétrica fora desse intervalo. Os limites incluem todos os gaps, sem recorte visual.
+A grade usa 15 valores uniformes de A em [−1,5, 1,5] na horizontal e 15 de C em [−0,9, 0,9] na vertical. Os perfis são z₀ = A s₁ + 0,2 s₂ e r = C s₁ − 0,15 s₂. O retângulo tracejado marca os limites de treino [−1, 1] e [−0,6, 0,6]. As matrizes usam linha C e coluna A. A barra de cor comum usa `SymLogNorm`, com trecho linear até 1% nesta grade e logarítmico acima. A escala começa em zero nesta avaliação e inclui todos os gaps observados.
 
 ![Mapas de calor de gap percentual na grade](figuras/grade.png)
 
